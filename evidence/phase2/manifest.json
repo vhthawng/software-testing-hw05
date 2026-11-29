@@ -1,0 +1,120 @@
+{
+  "purpose": "Phase 2 implementation checks only; no EShop performance results",
+  "files": [
+    {
+      "path": "evidence/phase2/fixture/missing_token/console.log",
+      "sha256": "e84354d0998081d34831f005d51cccd8d82a5a1eb0f5548fbba4ebc3d2819d2e",
+      "bytes": 7735
+    },
+    {
+      "path": "evidence/phase2/fixture/missing_token/raw.ndjson",
+      "sha256": "586a5dc50f1aa1acdb8f65e61a1d1ed80a5cb6aaccedce9f63b4a4511b36e2af",
+      "bytes": 12827
+    },
+    {
+      "path": "evidence/phase2/fixture/missing_token/summary.json",
+      "sha256": "73f34aef9e6f8570af572574aeb3d15c66747898086e8c7a194fef037025365c",
+      "bytes": 7237
+    },
+    {
+      "path": "evidence/phase2/fixture/results.json",
+      "sha256": "f44d3dfb07d411d4452bf32b4a8faad8d59963d5e22949936cce8c799054e14b",
+      "bytes": 665
+    },
+    {
+      "path": "evidence/phase2/fixture/success/console.log",
+      "sha256": "7f0c446339566cd8b2e9f0cd087d086e8fd89b76554fca307031b97e072b0510",
+      "bytes": 14431
+    },
+    {
+      "path": "evidence/phase2/fixture/success/raw.ndjson",
+      "sha256": "29a4938b024a8447eb0d411b321cfc2487b6808f3d2753a55a346f3c0b081397",
+      "bytes": 44325
+    },
+    {
+      "path": "evidence/phase2/fixture/success/summary.json",
+      "sha256": "298082f4fc0c46a26b9e1737bc0ec99f04573b599d42ec6886c1717fe3b5ddde",
+      "bytes": 13862
+    },
+    {
+      "path": "evidence/phase2/fixture/uncleared_cart/console.log",
+      "sha256": "4c7ffa7afdb3d6002b8e8a5002bf4071c85b2e27d22ecc17a47b2b60c17b8331",
+      "bytes": 14771
+    },
+    {
+      "path": "evidence/phase2/fixture/uncleared_cart/raw.ndjson",
+      "sha256": "07868ed4662d6533d99a63eaf76d428a387597eca4f64a0cb43b3a43da6092a7",
+      "bytes": 44682
+    },
+    {
+      "path": "evidence/phase2/fixture/uncleared_cart/summary.json",
+      "sha256": "ce347693f24b8672756daeb8d9c6ff7cdd08bdd87cd6f05d0c4afe348d1aefd3",
+      "bytes": 14070
+    },
+    {
+      "path": "evidence/phase2/inspect/calibration.json",
+      "sha256": "4b848f02a314b666709ef42905b6f8d134df2cdc449066b30570d29e0aaaf132",
+      "bytes": 2792
+    },
+    {
+      "path": "evidence/phase2/inspect/calibration.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/inspect/load.json",
+      "sha256": "5e6d89daa83f958271b2e466a5c73810bc403b30e6d72273e6c3489912776022",
+      "bytes": 2652
+    },
+    {
+      "path": "evidence/phase2/inspect/load.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/inspect/smoke.json",
+      "sha256": "281989c68a060f3ba8f1899aba70788d157f8a5a7e4ed307b3b515a74a19ef2a",
+      "bytes": 1830
+    },
+    {
+      "path": "evidence/phase2/inspect/smoke.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/inspect/soak.json",
+      "sha256": "50e158d5bb33739e2a5d94bc5267adc71b3ebfb21d8dc6ba32c115c78cfe8e41",
+      "bytes": 2600
+    },
+    {
+      "path": "evidence/phase2/inspect/soak.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/inspect/spike.json",
+      "sha256": "38d3fcebd099fb86b5b66b04947e8db1f9701136c75a67cc5f712a6295fa2228",
+      "bytes": 2862
+    },
+    {
+      "path": "evidence/phase2/inspect/spike.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/inspect/stress.json",
+      "sha256": "8a3736bfec2b8f3281a73009f9e8b9e27bca389a2ca9071d15c0efdb923950e8",
+      "bytes": 3199
+    },
+    {
+      "path": "evidence/phase2/inspect/stress.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/phase2/node-tests.log",
+      "sha256": "2da4d5ce2245488741f34c9e1cd642dbf7e663d2f5b6e46cb6baffbb7bb10f81",
+      "bytes": 1081
+    }
+  ]
+}

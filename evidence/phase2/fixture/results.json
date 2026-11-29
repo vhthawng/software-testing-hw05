@@ -1,0 +1,30 @@
+{
+  "synthetic_fixture_only": true,
+  "sut_test": false,
+  "cases": [
+    {
+      "fixture": "success",
+      "exit_code": 0,
+      "http_requests": 10,
+      "purchase_completion_rate": 1,
+      "business_correct_rate": 1,
+      "passed": true
+    },
+    {
+      "fixture": "uncleared_cart",
+      "exit_code": 99,
+      "http_requests": 10,
+      "purchase_completion_rate": 1,
+      "business_correct_rate": 0,
+      "passed": true
+    },
+    {
+      "fixture": "missing_token",
+      "exit_code": 99,
+      "http_requests": 2,
+      "purchase_completion_rate": 0,
+      "business_correct_rate": 0,
+      "passed": true
+    }
+  ]
+}

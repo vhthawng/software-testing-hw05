@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Testing with k6"
+  short_description: "Design, run, and analyze reliable k6 performance tests"
+  default_prompt: "Use $k6-performance-testing to design, validate, and analyze a performance test for this system."

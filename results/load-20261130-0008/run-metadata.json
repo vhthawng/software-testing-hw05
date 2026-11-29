@@ -1,0 +1,26 @@
+{
+  "run_id": "load-20261130-0008",
+  "type": "real-eshop-load",
+  "hostname": "DESKTOP-3TLJCRH",
+  "started_at_utc": "2026-11-29T17:03:31.8650720Z",
+  "backend_pid": 10140,
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "script_revision": "c0484cde2aa4d97ee8ce4256ee2529a03f82c791",
+  "script": "D:\\university\\software-testing\\HW05\\performance\\scripts\\load.js",
+  "planned_seconds": 660,
+  "graceful_stop_seconds": 30,
+  "preallocated_vus": 64,
+  "max_vus": 128,
+  "target_workflows": 3030,
+  "base_url": "http://127.0.0.1:3000",
+  "safety_stop": null,
+  "input_sha256": {
+    "performance/workflows/csv.js": "B9736644E2062666D780B1AB087F954D3CC39483271632B3E2D06D77F506B251",
+    "performance/config/profiles.js": "949CA19B65D9DC367600E0116C3E8A8B9C17A40760387C701E19FFFB4174079F",
+    "performance/workflows/new-customer.js": "E9AEB5D6853A95089564F7970B3A35A9914B74C17F5F4D7D305FD1F38EA1A847",
+    "performance/data/load.csv": "E45E9E3DCA05465C84C60C5655AEB17A6EDEFE5014089B0CA40E9B707F55548A",
+    "performance/workflows/new-customer-core.js": "B8DFFE5874EA3D9E472C360A79BD690E189A7D836005DBB58EF8869CE3234C39"
+  },
+  "finished_at_utc": "2026-11-29T17:14:33.0783754Z",
+  "exit_code": 99
+}

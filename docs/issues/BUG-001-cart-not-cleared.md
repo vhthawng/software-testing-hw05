@@ -26,3 +26,7 @@ Mong đợi: giỏ trả mảng rỗng. Thực tế: vẫn còn sản phẩm qua
 Nguyên nhân phù hợp code đã đọc: handler checkout insert order nhưng không xóa `userCarts[userId]`. Đây là đối chiếu source hỗ trợ quan sát, chưa có sửa code SUT.
 
 Ảnh/GitHub Issue chưa được tạo trong phase này; file này là nội dung tái hiện và liên kết evidence để dùng khi lập issue. Không dùng ảnh giả lập thay bằng chứng.
+
+## Xác nhận lại trong Phase 5 Load
+
+Run `load-20261130-0008`, ngày 30/11/2026, khởi tạo 3.029 workflow và tạo/xác minh 3.029 đơn. Cả 3.029 lần kiểm tra giỏ sau checkout đều thất bại `cart_not_cleared`, trong khi 30.290 HTTP request không có HTTP failure. k6 exit 99, chỉ threshold `business_correct_rate` thất bại. [Báo cáo Phase 5](../phase5-report.md) và [raw đầy đủ nén lossless](../../results/load-20261130-0008/raw.ndjson.gz). Chưa sửa source SUT.

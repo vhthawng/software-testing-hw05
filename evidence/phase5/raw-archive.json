@@ -1,0 +1,8 @@
+{
+  "raw_bytes": 121597371,
+  "gzip_bytes": 3951662,
+  "raw_sha256": "4ce6d4b05906249f835050b1d8eed9f9a7e9d98764ec96297e623bbbd366c98b",
+  "gzip_sha256": "7b204e65966cdd8875900b01c098cd975b516eaf7b563d4cc3c0e8604a2717c8",
+  "lossless_roundtrip_verified": true,
+  "original_retained_locally": true
+}

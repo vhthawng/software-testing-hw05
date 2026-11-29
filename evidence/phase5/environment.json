@@ -1,0 +1,18 @@
+{
+  "captured_at_utc": "2026-11-29T17:12:44.3642846Z",
+  "timezone": "Asia/Bangkok",
+  "host": "DESKTOP-3TLJCRH",
+  "os": "Microsoft Windows 11 Home Single Language",
+  "os_version": "10.0.26200",
+  "logical_processors": 16,
+  "total_physical_memory_bytes": 7893950464,
+  "node": "v24.20.0",
+  "k6": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "topology": "SUT and k6 on same Windows machine",
+  "backend_pid": 10140,
+  "screenshot": "Omitted at user request; report files retained",
+  "dashboard_export": "evidence/phase5/k6-dashboard.html",
+  "dashboard_browser_connection": "Firefox launch was not approved; no browser connected to dashboard",
+  "measurement_background_work": "Lightweight file/process inspection, audit watcher and report-source editing; no analysis/test suite during measurement"
+}

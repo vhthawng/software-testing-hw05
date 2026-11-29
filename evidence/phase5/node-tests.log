@@ -1,0 +1,21 @@
+✔ complete purchase correlates user/token/order and records time (3.8598ms)
+✔ HTTP 200 with missing login token stops before any cart/checkout (0.3343ms)
+✔ wrong login user is rejected (0.2139ms)
+✔ 403 is recorded as forbidden/lockout without retry (0.1977ms)
+✔ non-JSON error and malformed success bodies are classified (0.2568ms)
+✔ HTTP 200 empty product never reaches checkout (0.2354ms)
+✔ wrong cart prevents creating an order (0.2682ms)
+✔ history must contain the new order with correct owner/total/address/status (0.5328ms)
+✔ uncleared cart exposes functional failure while purchase stays completed (0.3252ms)
+✔ HTTP failure after order verification still fails correctness (0.3795ms)
+✔ CSV supports commas/newlines/escaped quotes, validates password and no wrap (1.2164ms)
+✔ all prepared CSVs parse using the exact parser used by k6 (654.7987ms)
+✔ profiles match planned durations, arrivals and VU caps (2.0208ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 883.86

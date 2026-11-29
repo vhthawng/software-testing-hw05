@@ -1,0 +1,6 @@
+{
+  "purpose": "Phase 1 reset verification only; not performance data",
+  "email": "phase1-reset-canary@example.com",
+  "users_before_insertion": 2,
+  "users_after_insertion": 3
+}

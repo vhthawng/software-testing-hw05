@@ -1,0 +1,12 @@
+eshop-sut/
+tmp/
+**/node_modules/
+**/__pycache__/
+performance/runtime/
+performance/config/machine.local.json
+evidence/phase1/snapshots/
+ai-audit/backups/
+ai-audit/.sync.lock
+ai-audit/watch-status.json
+ai-audit/watcher.log
+*.tmp

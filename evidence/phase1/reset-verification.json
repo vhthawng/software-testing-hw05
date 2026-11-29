@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "counts_after_restart": {
+    "users": 2,
+    "categories": 3,
+    "products": 5,
+    "orders": 0,
+    "coupons": 4,
+    "coupon_usage": 0
+  },
+  "reset_canary_remaining": 0,
+  "prepared_test_customers_in_db": 0,
+  "performance_tests_run": false,
+  "purchase_workflows_run": 0
+}

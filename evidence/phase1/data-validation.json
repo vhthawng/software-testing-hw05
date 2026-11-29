@@ -1,0 +1,72 @@
+{
+  "valid": true,
+  "unique_emails": 68100,
+  "datasets": {
+    "smoke": {
+      "rows": 100,
+      "product_distribution": {
+        "1": 20,
+        "2": 20,
+        "3": 20,
+        "4": 20,
+        "5": 20
+      },
+      "sha256": "562069327caf366d7150ccfeb525634f9088955e392099e573905990b34ff921"
+    },
+    "calibration": {
+      "rows": 2000,
+      "product_distribution": {
+        "1": 400,
+        "2": 400,
+        "3": 400,
+        "4": 400,
+        "5": 400
+      },
+      "sha256": "de72fcac818536e1fa938fe210f9fab368a8e7aa76546a3b2be51be358ad3d67"
+    },
+    "load": {
+      "rows": 5000,
+      "product_distribution": {
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 1000
+      },
+      "sha256": "e45e9e3dca05465c84c60c5655aeb17a6edefe5014089b0ca40e9b707f55548a"
+    },
+    "stress": {
+      "rows": 15000,
+      "product_distribution": {
+        "1": 3000,
+        "2": 3000,
+        "3": 3000,
+        "4": 3000,
+        "5": 3000
+      },
+      "sha256": "570ac7a531628c2c9ef3928989e026fc9780e537ac79f5d860e7888bcdbb432d"
+    },
+    "spike": {
+      "rows": 6000,
+      "product_distribution": {
+        "1": 1200,
+        "2": 1200,
+        "3": 1200,
+        "4": 1200,
+        "5": 1200
+      },
+      "sha256": "a6b1bb16b8c2c88942486322aff4c4953c56cb9649759ea16116e384c647d5a2"
+    },
+    "soak": {
+      "rows": 40000,
+      "product_distribution": {
+        "1": 8000,
+        "2": 8000,
+        "3": 8000,
+        "4": 8000,
+        "5": 8000
+      },
+      "sha256": "b3c6dc24c6cd7b0ce85a820859eb410437684d770a5534ae90159bda6fa9b357"
+    }
+  }
+}

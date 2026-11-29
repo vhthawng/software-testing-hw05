@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-11-29T15:04:33.3991704+07:00",
+  "hostname": "DESKTOP-3TLJCRH",
+  "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+  "physical_cores": 8,
+  "logical_processors": 16,
+  "ram_bytes": 7893950464,
+  "os": "Microsoft Windows 11 Home Single Language",
+  "os_version": "10.0.26200",
+  "disk_D_free_bytes": 84560355328,
+  "battery_status": 2,
+  "charge_percent": 49,
+  "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "node": "v24.20.0",
+  "npm": "11.19.0",
+  "k6": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "topology": "SUT and k6 on same machine"
+}

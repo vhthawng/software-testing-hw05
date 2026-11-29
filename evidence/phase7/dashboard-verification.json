@@ -1,0 +1,15 @@
+{
+  "native_k6_export": true,
+  "html_bytes": 258212,
+  "html_sha256": "a403b5707ad26a5f922d8d9d82cafe643d5512823da28536ae99d0d9cf214f70",
+  "dashboard_event_count": 1206,
+  "stop_event_present": true,
+  "final_dashboard_counters_match_native_summary": {
+    "http_reqs": 41230,
+    "workflow_started": 4123,
+    "iterations": 4123,
+    "purchase_completed": 4123,
+    "dropped_iterations": 76
+  },
+  "no_browser_or_screenshots": true
+}

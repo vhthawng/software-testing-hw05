@@ -1,0 +1,160 @@
+{
+  "purpose": "Real EShop Phase 7 Spike with native k6 dashboard; no screenshots",
+  "files": [
+    {
+      "path": "docs/phase7-report.md",
+      "bytes": 11600,
+      "sha256": "90d3063b2801d30f8e9c6e2a5f0718a8272cffd326812b372107518d62781eff"
+    },
+    {
+      "path": "docs/test-plan-files.md",
+      "bytes": 1754,
+      "sha256": "6d540f6e547639eccafca189ad0daeb029c0897e0767a6651aa69c917ca45e3d"
+    },
+    {
+      "path": "evidence/phase7/analysis-console.json",
+      "bytes": 2027,
+      "sha256": "ba920832716bf3f31097ada59ff9820f69ba0c9ea90ce020b7e6dae82573fc06"
+    },
+    {
+      "path": "evidence/phase7/dashboard-verification.json",
+      "bytes": 437,
+      "sha256": "115c76061cec3da169d73cd19fb7f2a8f2b5924f0de5c852eb1caf535d77176d"
+    },
+    {
+      "path": "evidence/phase7/data-validation.json",
+      "bytes": 1689,
+      "sha256": "98df69b661689f8562bbd673446b70526c5daddb971e8f9eb570455c7082144b"
+    },
+    {
+      "path": "evidence/phase7/environment.json",
+      "bytes": 474,
+      "sha256": "b418db18a42b83cdcf9b0ae3d21b09696b067656ae50168510abedfa3f07dff7"
+    },
+    {
+      "path": "evidence/phase7/final-database-summary.json",
+      "bytes": 1124,
+      "sha256": "61d865944b3bb753229dc5ac8abe42469c940f98c68d4967db756309cebdab06"
+    },
+    {
+      "path": "evidence/phase7/node-tests.log",
+      "bytes": 1083,
+      "sha256": "484cfc1b5f9b7b95a5f1d4378c85fe7b1107104bf33c86484f041fdaf06872b8"
+    },
+    {
+      "path": "evidence/phase7/raw-archive.json",
+      "bytes": 219,
+      "sha256": "aaa1adb0ba230f6a14a7af8fe6498be4ebe8718f0212bf7f91d646248b08b7e1"
+    },
+    {
+      "path": "evidence/phase7/snapshots/after-spike.json",
+      "bytes": 1124,
+      "sha256": "61d865944b3bb753229dc5ac8abe42469c940f98c68d4967db756309cebdab06"
+    },
+    {
+      "path": "evidence/phase7/snapshots/after-spike.sqlite",
+      "bytes": 2056192,
+      "sha256": "9ee745cbd26109293d795940a23d5231f9755ef303fa6e3fc1ba4758eae92bda"
+    },
+    {
+      "path": "evidence/phase7/verification.json",
+      "bytes": 555,
+      "sha256": "bb2e24075b2466c495954b548c472a19f36bea7921cbb38d899704dc1c434408"
+    },
+    {
+      "path": "performance/scripts/23120355_Spike_20261130.js",
+      "bytes": 109,
+      "sha256": "52e3ead7412e5a80181598b5d2986b94095691f50fda2660b8a4b8183419cab9"
+    },
+    {
+      "path": "performance/scripts/spike.js",
+      "bytes": 321,
+      "sha256": "a00dc27c4b55427a43e679939019a98ce5cae932ebc9f9aef396f0ec496fcf05"
+    },
+    {
+      "path": "performance/tools/Invoke-Spike.ps1",
+      "bytes": 6285,
+      "sha256": "2b6fcc6a6ac8dd40fc77eb8f2cb135f3508a84a5cb1c1ead9ec8e1e3bae298c1"
+    },
+    {
+      "path": "performance/tools/summarize_spike.py",
+      "bytes": 17517,
+      "sha256": "628eb19d2016e518bc4953b90cd97b094fdb82f6db969435d5424309e061336f"
+    },
+    {
+      "path": "performance/tools/verify_spike.py",
+      "bytes": 3513,
+      "sha256": "307bc4950aa1841f2dc5b713497b2fa93cf153bf2b849cbc69b4222af6937296"
+    },
+    {
+      "path": "results/spike-20261130-phase7/analysis.json",
+      "bytes": 289201,
+      "sha256": "1e72d6b533799dbefb25c0af4ae1c76d9d0228775ca53123156bd8cfc7ddc693"
+    },
+    {
+      "path": "results/spike-20261130-phase7/console.log",
+      "bytes": 16639,
+      "sha256": "c488ca6d4fb0b009302d2bb549e02832d51739fb4d5223a5c5ff893ba1e64063"
+    },
+    {
+      "path": "results/spike-20261130-phase7/dashboard-events.ndjson.gz",
+      "bytes": 136755,
+      "sha256": "62bfe51bf95aa7cbf86210c49572cc7241b200f387719a0c10e519fceb91b7db"
+    },
+    {
+      "path": "results/spike-20261130-phase7/effective-options.json",
+      "bytes": 2862,
+      "sha256": "38d3fcebd099fb86b5b66b04947e8db1f9701136c75a67cc5f712a6295fa2228"
+    },
+    {
+      "path": "results/spike-20261130-phase7/exit-code.txt",
+      "bytes": 4,
+      "sha256": "2dd9964aa7c59c01362061846da85dcf727bb9f7f25e6b1c67ff342e6ef8c69c"
+    },
+    {
+      "path": "results/spike-20261130-phase7/guard-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/spike-20261130-phase7/guard-stop.signal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/spike-20261130-phase7/k6-dashboard.html",
+      "bytes": 258212,
+      "sha256": "a403b5707ad26a5f922d8d9d82cafe643d5512823da28536ae99d0d9cf214f70"
+    },
+    {
+      "path": "results/spike-20261130-phase7/monitoring.csv",
+      "bytes": 83685,
+      "sha256": "6f69efea3ed91004e5146562adb8a82e5324586e2d0f2205c75132197585e878"
+    },
+    {
+      "path": "results/spike-20261130-phase7/raw.ndjson.gz",
+      "bytes": 4800236,
+      "sha256": "06feae53829539ace8fad9566400f32fb50e8bb96eba8781cce58295cd6dbb09"
+    },
+    {
+      "path": "results/spike-20261130-phase7/report/index.html",
+      "bytes": 431667,
+      "sha256": "0dc1f558638de4d09101996fb8e332a51709f3ec1c30041b219c386ee802471b"
+    },
+    {
+      "path": "results/spike-20261130-phase7/run-metadata.json",
+      "bytes": 1494,
+      "sha256": "48ed86a536be4b4261c01f8b8f5f6f496cef0bb00cac595849383221bd200093"
+    },
+    {
+      "path": "results/spike-20261130-phase7/stderr.log",
+      "bytes": 327,
+      "sha256": "8a67f311cffe871abf30525e16cb06aa3e58caa7a9d7687feb4a417e29faa054"
+    },
+    {
+      "path": "results/spike-20261130-phase7/summary.json",
+      "bytes": 16639,
+      "sha256": "c488ca6d4fb0b009302d2bb549e02832d51739fb4d5223a5c5ff893ba1e64063"
+    }
+  ]
+}

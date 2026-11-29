@@ -1,0 +1,2 @@
+time="2026-11-30T01:16:05+07:00" level=warning msg="Insufficient VUs, reached 256 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=spike
+time="2026-11-30T01:20:22+07:00" level=error msg="thresholds on metrics 'business_correct_rate, http_req_duration{phase:peak,operation:read}' have been crossed"

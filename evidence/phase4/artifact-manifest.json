@@ -1,0 +1,96 @@
+{
+  "purpose": "Real EShop Phase 4 calibration",
+  "selected_load_rate": 5,
+  "files": [
+    {
+      "path": "evidence/phase4/analysis-console.json",
+      "bytes": 16467,
+      "sha256": "e26c4bec860f9cdc688194f6c2ecee538620cba7579b87e3767d03f04bd0fa6f"
+    },
+    {
+      "path": "evidence/phase4/data-validation.json",
+      "bytes": 1689,
+      "sha256": "98df69b661689f8562bbd673446b70526c5daddb971e8f9eb570455c7082144b"
+    },
+    {
+      "path": "evidence/phase4/environment.json",
+      "bytes": 308,
+      "sha256": "120be95b7653f4ec90ebe25acef90b9a1896b21a47f394d071654d0a1510a960"
+    },
+    {
+      "path": "evidence/phase4/final-database-summary.json",
+      "bytes": 1128,
+      "sha256": "25f7b61828d07bfa47ba015c73adee581dc598e976bba427d28c827b7710dfce"
+    },
+    {
+      "path": "evidence/phase4/node-tests.log",
+      "bytes": 1082,
+      "sha256": "0e164e8d02bbfa564ef0da680fbd7435fe329f1149c4dd17aa8bd660d7088a8f"
+    },
+    {
+      "path": "evidence/phase4/snapshots/after-calibration.json",
+      "bytes": 1128,
+      "sha256": "25f7b61828d07bfa47ba015c73adee581dc598e976bba427d28c827b7710dfce"
+    },
+    {
+      "path": "evidence/phase4/snapshots/after-calibration.sqlite",
+      "bytes": 249856,
+      "sha256": "ddd26ac2c56933ca3256066931026b2a975c077eb1687be7535f70ea654efcdb"
+    },
+    {
+      "path": "evidence/phase4/verification.json",
+      "bytes": 315,
+      "sha256": "0a4539cc671a87372abf437dfabc2da9aa37ed14efdf476a1cea8e421d113da2"
+    },
+    {
+      "path": "results/calibration-20261129-2340/analysis.json",
+      "bytes": 16467,
+      "sha256": "e26c4bec860f9cdc688194f6c2ecee538620cba7579b87e3767d03f04bd0fa6f"
+    },
+    {
+      "path": "results/calibration-20261129-2340/console.log",
+      "bytes": 16622,
+      "sha256": "b7f28acb454399b0c107e5515bb59d0b7e0b393e174dd8f0337a9187d8e9cd6b"
+    },
+    {
+      "path": "results/calibration-20261129-2340/effective-options.json",
+      "bytes": 2847,
+      "sha256": "1d9ec54c915bd405c884e7b0c0c72d6bbec0fe36fb327dda03af6c22fdc5a07f"
+    },
+    {
+      "path": "results/calibration-20261129-2340/exit-code.txt",
+      "bytes": 4,
+      "sha256": "2dd9964aa7c59c01362061846da85dcf727bb9f7f25e6b1c67ff342e6ef8c69c"
+    },
+    {
+      "path": "results/calibration-20261129-2340/monitoring.csv",
+      "bytes": 87126,
+      "sha256": "b63d6176a0af0228ccf360775444afc98628cc4c23409f4e290501799ad13a30"
+    },
+    {
+      "path": "results/calibration-20261129-2340/raw.ndjson",
+      "bytes": 45141048,
+      "sha256": "81425da3e10b5ebcad9224e0f18e45eb7493adc89e1d68c2d3877a9db582df9c"
+    },
+    {
+      "path": "results/calibration-20261129-2340/report/index.html",
+      "bytes": 22840,
+      "sha256": "35d86ef185c888cffe1a1e6415fc03e2263f8bcd52b92008cd2c8d009f07acfb"
+    },
+    {
+      "path": "results/calibration-20261129-2340/run-metadata.json",
+      "bytes": 1268,
+      "sha256": "27136a6b73e3635f6af93b55e0dec19c0abb970e8fbe03d6b77225c56a6ec4e8"
+    },
+    {
+      "path": "results/calibration-20261129-2340/stderr.log",
+      "bytes": 115,
+      "sha256": "6b12942bfc776d406d4f45cdd60b22352f7d58139729412775e63f6ee0e2368b"
+    },
+    {
+      "path": "results/calibration-20261129-2340/summary.json",
+      "bytes": 16622,
+      "sha256": "b7f28acb454399b0c107e5515bb59d0b7e0b393e174dd8f0337a9187d8e9cd6b"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-11-29T23:40:33.2853755+07:00",
+  "hostname": "DESKTOP-3TLJCRH",
+  "logical_processors": 16,
+  "battery_status": 2,
+  "charge_percent": 50,
+  "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "topology": "same machine backend and k6"
+}

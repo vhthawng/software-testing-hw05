@@ -1,0 +1,15 @@
+{
+  "selected_at_utc": "2026-11-29T16:46:54.8582939Z",
+  "base_rate_workflows_per_second": 5,
+  "source_run": "calibration-20261129-2340",
+  "raw_sha256": "81425da3e10b5ebcad9224e0f18e45eb7493adc89e1d68c2d3877a9db582df9c",
+  "performance_and_purchase_completion_eligible": true,
+  "business_correctness_pass": false,
+  "native_exit_code": 99,
+  "reason": "Highest tested eligible plateau; known cart-not-cleared defect retained.",
+  "next_phase": 5,
+  "next_load_profile_seconds": 660,
+  "preallocated_vus": 64,
+  "max_vus": 128,
+  "limitation": "Two minutes per plateau; not endurance or maximum-capacity certification."
+}

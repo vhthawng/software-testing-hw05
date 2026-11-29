@@ -1,0 +1,13 @@
+{
+  "native_percentiles_match_raw": true,
+  "all_started_workflows_completed": true,
+  "no_drops": true,
+  "no_http_errors": true,
+  "only_known_cart_defect": true,
+  "selector_checks": [
+    "eligible -> 5",
+    "slow level 5 -> 2",
+    "drops -> no selection",
+    "unfinished -> no selection"
+  ]
+}

@@ -17,7 +17,7 @@ export function profile(kind, env={}) {
   const plan=stages[kind] || [];
   const thresholds={workflow_started:['count>0'],purchase_completion_rate:['rate>=0.99'],business_correct_rate:['rate==1'],
     http_req_failed:['rate<=0.01'],http_req_duration:['p(99)<=1500'],workflow_duration:['p(95)<=8000'],script_errors:['count==0'],dataset_errors:['count==0']};
-  if (kind==='load') thresholds.dropped_iterations=['count==0'];
+  if (kind==='load'||kind==='calibration') thresholds.dropped_iterations=['count==0'];
   if (kind==='load'||kind==='soak') {
     thresholds['purchase_completion_rate{phase:measurement}']=['rate>=0.99'];
     thresholds['workflow_duration{phase:measurement}']=['p(95)<=8000'];

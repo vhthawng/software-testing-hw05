@@ -1,0 +1,26 @@
+{
+  "run_id": "calibration-20261129-2340",
+  "type": "real-eshop-calibration",
+  "hostname": "DESKTOP-3TLJCRH",
+  "started_at_utc": "2026-11-29T16:39:49.9968254Z",
+  "backend_pid": 2368,
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "script_revision": "38a76cbdeb8add127d72aed2b9e55dbe38317cea",
+  "script": "D:\\university\\software-testing\\HW05\\performance\\scripts\\calibration.js",
+  "planned_seconds": 420,
+  "graceful_stop_seconds": 30,
+  "preallocated_vus": 32,
+  "max_vus": 64,
+  "target_workflows": 1110,
+  "base_url": "http://127.0.0.1:3000",
+  "safety_stop": null,
+  "input_sha256": {
+    "performance/config/profiles.js": "949CA19B65D9DC367600E0116C3E8A8B9C17A40760387C701E19FFFB4174079F",
+    "performance/workflows/new-customer.js": "E9AEB5D6853A95089564F7970B3A35A9914B74C17F5F4D7D305FD1F38EA1A847",
+    "performance/workflows/new-customer-core.js": "B8DFFE5874EA3D9E472C360A79BD690E189A7D836005DBB58EF8869CE3234C39",
+    "performance/data/calibration.csv": "DE72FCAC818536E1FA938FE210F9FAB368A8E7AA76546A3B2BE51BE358AD3D67",
+    "performance/workflows/csv.js": "B9736644E2062666D780B1AB087F954D3CC39483271632B3E2D06D77F506B251"
+  },
+  "finished_at_utc": "2026-11-29T16:46:54.8582939Z",
+  "exit_code": 99
+}

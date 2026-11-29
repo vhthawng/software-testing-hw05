@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-11-29T23:26:09.1596768+07:00",
+  "hostname": "DESKTOP-3TLJCRH",
+  "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+  "ram_bytes": 7893950464,
+  "logical_processors": 16,
+  "battery_status": 2,
+  "charge_percent": 37,
+  "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "backend_pid": 26200
+}

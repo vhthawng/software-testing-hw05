@@ -1,0 +1,176 @@
+<!doctype html><meta charset="utf-8"><title>EShop Phase 3 smoke</title><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:20px}pre{white-space:pre-wrap;background:#f3f4f6;padding:20px}table{border-collapse:collapse;width:100%}td,th{padding:8px;border:1px solid #aaa;text-align:left}</style><h1>EShop Phase 3 — Smoke</h1><p>Real SUT execution. Business correctness FAILED; inspect the raw evidence. Not a load/capacity test.</p><table><tr><th>Endpoint</th><th>n</th><th>avg ms</th><th>p95 ms</th><th>max ms</th></tr><tr><td>GET /api/cart after</td><td>5</td><td>1.359</td><td>1.636</td><td>1.667</td></tr><tr><td>GET /api/cart before</td><td>5</td><td>1.107</td><td>1.865</td><td>1.968</td></tr><tr><td>GET /api/categories</td><td>5</td><td>2.171</td><td>2.628</td><td>2.676</td></tr><tr><td>GET /api/orders/my-orders</td><td>5</td><td>2.445</td><td>2.923</td><td>2.942</td></tr><tr><td>GET /api/products</td><td>5</td><td>1.729</td><td>1.884</td><td>1.909</td></tr><tr><td>GET /api/products/:id</td><td>5</td><td>2.422</td><td>3.145</td><td>3.204</td></tr><tr><td>POST /api/cart</td><td>5</td><td>2.566</td><td>3.408</td><td>3.609</td></tr><tr><td>POST /api/checkout</td><td>5</td><td>14.521</td><td>17.976</td><td>18.096</td></tr><tr><td>POST /api/login</td><td>5</td><td>3.280</td><td>4.998</td><td>5.418</td></tr><tr><td>POST /api/register</td><td>5</td><td>16.443</td><td>28.970</td><td>33.032</td></tr></table><h2>Recorded metrics and limitations</h2><pre>{
+  &quot;source_sha256&quot;: &quot;5cf4e807445f3e2d1dee48c20ea9f96afbef9f162762c38a2d9640ad1d335933&quot;,
+  &quot;exit_code&quot;: 99,
+  &quot;workflow_started&quot;: 5,
+  &quot;purchase_completed&quot;: 5,
+  &quot;iterations&quot;: 5,
+  &quot;http_requests&quot;: 50,
+  &quot;http_failure&quot;: {
+    &quot;n&quot;: 50,
+    &quot;true&quot;: 0,
+    &quot;rate&quot;: 0.0
+  },
+  &quot;checks&quot;: {
+    &quot;n&quot;: 175,
+    &quot;true&quot;: 170,
+    &quot;rate&quot;: 0.9714285714285714
+  },
+  &quot;purchase_completion&quot;: {
+    &quot;n&quot;: 5,
+    &quot;true&quot;: 5,
+    &quot;rate&quot;: 1.0
+  },
+  &quot;business_correctness&quot;: {
+    &quot;n&quot;: 5,
+    &quot;true&quot;: 0,
+    &quot;rate&quot;: 0.0
+  },
+  &quot;script_errors&quot;: 0,
+  &quot;dataset_errors&quot;: 0,
+  &quot;http_latency_ms&quot;: {
+    &quot;n&quot;: 50,
+    &quot;min&quot;: 0.5425,
+    &quot;avg&quot;: 4.804253999999999,
+    &quot;p50&quot;: 2.2688,
+    &quot;p95&quot;: 15.414214999999986,
+    &quot;p99&quot;: 25.71340899999997,
+    &quot;max&quot;: 33.032
+  },
+  &quot;workflow_duration_ms&quot;: {
+    &quot;n&quot;: 5,
+    &quot;min&quot;: 3516,
+    &quot;avg&quot;: 3966.4,
+    &quot;p50&quot;: 3980.0,
+    &quot;p95&quot;: 4493.6,
+    &quot;p99&quot;: 4592.32,
+    &quot;max&quot;: 4617
+  },
+  &quot;workflow_active_duration_ms&quot;: {
+    &quot;n&quot;: 5,
+    &quot;min&quot;: 43,
+    &quot;avg&quot;: 51.8,
+    &quot;p50&quot;: 48.0,
+    &quot;p95&quot;: 69.19999999999999,
+    &quot;p99&quot;: 73.03999999999999,
+    &quot;max&quot;: 74
+  },
+  &quot;process_window_seconds&quot;: 20.089614,
+  &quot;rps_over_process_window&quot;: 2.488848217790546,
+  &quot;purchase_tps_over_process_window&quot;: 0.24888482177905458,
+  &quot;endpoint_latency_ms&quot;: {
+    &quot;GET /api/cart after&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.1727,
+      &quot;avg&quot;: 1.3588,
+      &quot;p50&quot;: 1.2378,
+      &quot;p95&quot;: 1.63558,
+      &quot;p99&quot;: 1.660396,
+      &quot;max&quot;: 1.6666
+    },
+    &quot;GET /api/cart before&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 0.5425,
+      &quot;avg&quot;: 1.10668,
+      &quot;p50&quot;: 0.9979,
+      &quot;p95&quot;: 1.86458,
+      &quot;p99&quot;: 1.9475559999999998,
+      &quot;max&quot;: 1.9683
+    },
+    &quot;GET /api/categories&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.3714,
+      &quot;avg&quot;: 2.17076,
+      &quot;p50&quot;: 2.1883,
+      &quot;p95&quot;: 2.6279399999999997,
+      &quot;p99&quot;: 2.666468,
+      &quot;max&quot;: 2.6761
+    },
+    &quot;GET /api/orders/my-orders&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.8965,
+      &quot;avg&quot;: 2.44482,
+      &quot;p50&quot;: 2.463,
+      &quot;p95&quot;: 2.92284,
+      &quot;p99&quot;: 2.938488,
+      &quot;max&quot;: 2.9424
+    },
+    &quot;GET /api/products&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.5929,
+      &quot;avg&quot;: 1.72914,
+      &quot;p50&quot;: 1.6852,
+      &quot;p95&quot;: 1.88436,
+      &quot;p99&quot;: 1.904232,
+      &quot;max&quot;: 1.9092
+    },
+    &quot;GET /api/products/:id&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.7795,
+      &quot;avg&quot;: 2.4216,
+      &quot;p50&quot;: 2.169,
+      &quot;p95&quot;: 3.1447599999999998,
+      &quot;p99&quot;: 3.192392,
+      &quot;max&quot;: 3.2043
+    },
+    &quot;POST /api/cart&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 1.9753,
+      &quot;avg&quot;: 2.5663,
+      &quot;p50&quot;: 2.3547,
+      &quot;p95&quot;: 3.4082600000000003,
+      &quot;p99&quot;: 3.568932,
+      &quot;max&quot;: 3.6091
+    },
+    &quot;POST /api/checkout&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 11.872,
+      &quot;avg&quot;: 14.521139999999999,
+      &quot;p50&quot;: 12.8681,
+      &quot;p95&quot;: 17.97636,
+      &quot;p99&quot;: 18.072152,
+      &quot;max&quot;: 18.0961
+    },
+    &quot;POST /api/login&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 2.2501,
+      &quot;avg&quot;: 3.2801400000000003,
+      &quot;p50&quot;: 3.032,
+      &quot;p95&quot;: 4.9984,
+      &quot;p99&quot;: 5.3344000000000005,
+      &quot;max&quot;: 5.4184
+    },
+    &quot;POST /api/register&quot;: {
+      &quot;n&quot;: 5,
+      &quot;min&quot;: 11.6653,
+      &quot;avg&quot;: 16.44316,
+      &quot;p50&quot;: 12.6078,
+      &quot;p95&quot;: 28.970239999999997,
+      &quot;p99&quot;: 32.219648,
+      &quot;max&quot;: 33.032
+    }
+  },
+  &quot;resources&quot;: {
+    &quot;backend&quot;: {
+      &quot;samples&quot;: 39,
+      &quot;peak_working_set_bytes&quot;: 64425984,
+      &quot;peak_private_bytes&quot;: 62337024
+    },
+    &quot;k6&quot;: {
+      &quot;samples&quot;: 39,
+      &quot;peak_working_set_bytes&quot;: 32940032,
+      &quot;peak_private_bytes&quot;: 63279104
+    }
+  },
+  &quot;step_failures&quot;: [
+    {
+      &quot;step&quot;: &quot;cart_after&quot;,
+      &quot;reason&quot;: &quot;cart_not_cleared&quot;,
+      &quot;count&quot;: 5
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;Smoke only: five samples per endpoint; tail percentiles are descriptive, not a capacity/SLO claim.&quot;,
+    &quot;Process window includes startup/shutdown overhead; it is not steady-state load.&quot;,
+    &quot;Monitoring sampled every ~0.5 seconds; peaks between samples may be missed.&quot;
+  ]
+}</pre><p><a href="../raw.ndjson">Raw NDJSON</a> | <a href="../summary.json">k6 summary</a> | <a href="../monitoring.csv">Process monitoring</a></p>

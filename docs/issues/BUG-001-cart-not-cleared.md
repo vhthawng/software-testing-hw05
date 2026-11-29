@@ -1,0 +1,28 @@
+# BUG-001 — Backend giữ nguyên giỏ sau checkout thành công
+
+Trạng thái: tái hiện trên EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Bản ghi local, chưa tạo GitHub Issue.
+
+Yêu cầu: FR-08 trong README SUT — giỏ hàng phải được xóa sau thanh toán thành công.
+
+## Các bước tái hiện
+
+1. Đăng ký và đăng nhập bằng khách hàng mới.
+2. Đọc sản phẩm, POST `/api/cart` với sản phẩm và quantity 1.
+3. POST `/api/checkout` với items, tổng tiền và địa chỉ hợp lệ.
+4. GET `/api/orders/my-orders`, xác nhận đúng order ID vừa tạo, owner và tổng tiền.
+5. GET `/api/cart` bằng cùng token.
+
+Mong đợi: giỏ trả mảng rỗng. Thực tế: vẫn còn sản phẩm quantity 1; HTTP vẫn 200.
+
+## Bằng chứng
+
+- Run thật: `smoke-20261129-2323`, 1 VU, 5 iteration.
+- Cả 5 đơn đã tạo/xác minh thành công, nhưng cả 5 lần `cart_after` thất bại.
+- HTTP error 0/50; lỗi này không phải HTTP failure hoặc script error.
+- [Raw đầy đủ](../../results/smoke-20261129-2323/raw.ndjson).
+- [Phân tích](../../results/smoke-20261129-2323/analysis.json).
+- [Probe riêng với response giỏ/đơn thực tế](../../evidence/phase3/functional-probes/probe-results.json).
+
+Nguyên nhân phù hợp code đã đọc: handler checkout insert order nhưng không xóa `userCarts[userId]`. Đây là đối chiếu source hỗ trợ quan sát, chưa có sửa code SUT.
+
+Ảnh/GitHub Issue chưa được tạo trong phase này; file này là nội dung tái hiện và liên kết evidence để dùng khi lập issue. Không dùng ảnh giả lập thay bằng chứng.

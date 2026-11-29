@@ -1,0 +1,80 @@
+{
+  "purpose": "Real EShop Phase 3 smoke and separate functional probes",
+  "files": [
+    {
+      "path": "evidence/phase3/environment.json",
+      "bytes": 367,
+      "sha256": "20f78625a63a412b95f2d2760140ca1a2a6b4e326d6fa118dd41f826e3e2334c"
+    },
+    {
+      "path": "evidence/phase3/final-database-summary.json",
+      "bytes": 1125,
+      "sha256": "08ce03a7ae05eda0079bcfd44500e9cc96e551fa0517cb2fb6eddecc661986e7"
+    },
+    {
+      "path": "evidence/phase3/functional-probes/probe-results.json",
+      "bytes": 3070,
+      "sha256": "62ec1ce6575af9cc1e52dcaf5fd1aa064bd91b5d7cd0f68109d703b0a5cb1e03"
+    },
+    {
+      "path": "evidence/phase3/snapshots/after-smoke-and-probes.json",
+      "bytes": 1125,
+      "sha256": "08ce03a7ae05eda0079bcfd44500e9cc96e551fa0517cb2fb6eddecc661986e7"
+    },
+    {
+      "path": "evidence/phase3/snapshots/after-smoke-and-probes.sqlite",
+      "bytes": 36864,
+      "sha256": "5b1f72a98d6652c026c4532e5ae85d6d077e6013f2d3e1caa415d87593e4499a"
+    },
+    {
+      "path": "results/smoke-20261129-2323/analysis.json",
+      "bytes": 3975,
+      "sha256": "ed15482c7474151d76d58eb35906ce22c1729a9ac996bfa52cac1fd6498dee17"
+    },
+    {
+      "path": "results/smoke-20261129-2323/console.log",
+      "bytes": 13948,
+      "sha256": "198bce043b5877902f2048738ad156238f1d6ccc5567f443a079efdf07ddac2b"
+    },
+    {
+      "path": "results/smoke-20261129-2323/effective-options.json",
+      "bytes": 1830,
+      "sha256": "281989c68a060f3ba8f1899aba70788d157f8a5a7e4ed307b3b515a74a19ef2a"
+    },
+    {
+      "path": "results/smoke-20261129-2323/exit-code.txt",
+      "bytes": 4,
+      "sha256": "2dd9964aa7c59c01362061846da85dcf727bb9f7f25e6b1c67ff342e6ef8c69c"
+    },
+    {
+      "path": "results/smoke-20261129-2323/monitoring.csv",
+      "bytes": 6246,
+      "sha256": "4d9f507070d3463339071af86ff0de91fdd85f989c062e3335159672e7c606fe"
+    },
+    {
+      "path": "results/smoke-20261129-2323/raw.ndjson",
+      "bytes": 205945,
+      "sha256": "5cf4e807445f3e2d1dee48c20ea9f96afbef9f162762c38a2d9640ad1d335933"
+    },
+    {
+      "path": "results/smoke-20261129-2323/report/index.html",
+      "bytes": 7126,
+      "sha256": "3636a19134e72434f166e188b1246e648304b29ab94e4ac0202a8ac161f4cb16"
+    },
+    {
+      "path": "results/smoke-20261129-2323/run-metadata.json",
+      "bytes": 726,
+      "sha256": "a15734b69ddee2bda367648377c2e75ac416a49132912bf3ab98f7ebbfe5211d"
+    },
+    {
+      "path": "results/smoke-20261129-2323/stderr.log",
+      "bytes": 123,
+      "sha256": "cccd2ee9883a6b62eba681f0318692e3181c283b5bbe5668df69749f99e6ccdf"
+    },
+    {
+      "path": "results/smoke-20261129-2323/summary.json",
+      "bytes": 13948,
+      "sha256": "198bce043b5877902f2048738ad156238f1d6ccc5567f443a079efdf07ddac2b"
+    }
+  ]
+}

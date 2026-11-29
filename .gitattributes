@@ -1,0 +1,12 @@
+# Preserve raw evidence/checksums and verbatim audit across Windows checkouts.
+*.ndjson -text
+*.jsonl -text
+*.json -text
+*.csv -text
+*.log -text
+*.sqlite binary
+ai-audit.md -text
+# Native console/PowerShell evidence may contain CRLF and layout whitespace.
+# Preserve those bytes rather than treating generated output as source formatting.
+results/** -text -whitespace
+evidence/** -text -whitespace

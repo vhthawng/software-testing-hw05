@@ -1,0 +1,17 @@
+{
+  "run_id": "smoke-20261129-2323",
+  "type": "real-eshop-smoke",
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "script_revision": "366c5485d74de785b9ba49ac82408d53618bac9a",
+  "script_sha256": "4B7B0C1D5E231B82DE2BC8DBDB0E554C830FD7D1CCE705950FE3B95C66501A5C",
+  "dataset_sha256": "562069327CAF366D7150CCFEB525634F9088955E392099E573905990B34FF921",
+  "hostname": "DESKTOP-3TLJCRH",
+  "backend_pid": 26200,
+  "k6": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+  "started_at_utc": "2026-11-29T16:23:04.7549439Z",
+  "expected_vus": 1,
+  "expected_iterations": 5,
+  "base_url": "http://127.0.0.1:3000",
+  "finished_at_utc": "2026-11-29T16:23:24.8445574Z",
+  "exit_code": 99
+}

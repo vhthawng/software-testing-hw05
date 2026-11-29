@@ -1,0 +1,176 @@
+{
+  "source_sha256": "5cf4e807445f3e2d1dee48c20ea9f96afbef9f162762c38a2d9640ad1d335933",
+  "exit_code": 99,
+  "workflow_started": 5,
+  "purchase_completed": 5,
+  "iterations": 5,
+  "http_requests": 50,
+  "http_failure": {
+    "n": 50,
+    "true": 0,
+    "rate": 0.0
+  },
+  "checks": {
+    "n": 175,
+    "true": 170,
+    "rate": 0.9714285714285714
+  },
+  "purchase_completion": {
+    "n": 5,
+    "true": 5,
+    "rate": 1.0
+  },
+  "business_correctness": {
+    "n": 5,
+    "true": 0,
+    "rate": 0.0
+  },
+  "script_errors": 0,
+  "dataset_errors": 0,
+  "http_latency_ms": {
+    "n": 50,
+    "min": 0.5425,
+    "avg": 4.804253999999999,
+    "p50": 2.2688,
+    "p95": 15.414214999999986,
+    "p99": 25.71340899999997,
+    "max": 33.032
+  },
+  "workflow_duration_ms": {
+    "n": 5,
+    "min": 3516,
+    "avg": 3966.4,
+    "p50": 3980.0,
+    "p95": 4493.6,
+    "p99": 4592.32,
+    "max": 4617
+  },
+  "workflow_active_duration_ms": {
+    "n": 5,
+    "min": 43,
+    "avg": 51.8,
+    "p50": 48.0,
+    "p95": 69.19999999999999,
+    "p99": 73.03999999999999,
+    "max": 74
+  },
+  "process_window_seconds": 20.089614,
+  "rps_over_process_window": 2.488848217790546,
+  "purchase_tps_over_process_window": 0.24888482177905458,
+  "endpoint_latency_ms": {
+    "GET /api/cart after": {
+      "n": 5,
+      "min": 1.1727,
+      "avg": 1.3588,
+      "p50": 1.2378,
+      "p95": 1.63558,
+      "p99": 1.660396,
+      "max": 1.6666
+    },
+    "GET /api/cart before": {
+      "n": 5,
+      "min": 0.5425,
+      "avg": 1.10668,
+      "p50": 0.9979,
+      "p95": 1.86458,
+      "p99": 1.9475559999999998,
+      "max": 1.9683
+    },
+    "GET /api/categories": {
+      "n": 5,
+      "min": 1.3714,
+      "avg": 2.17076,
+      "p50": 2.1883,
+      "p95": 2.6279399999999997,
+      "p99": 2.666468,
+      "max": 2.6761
+    },
+    "GET /api/orders/my-orders": {
+      "n": 5,
+      "min": 1.8965,
+      "avg": 2.44482,
+      "p50": 2.463,
+      "p95": 2.92284,
+      "p99": 2.938488,
+      "max": 2.9424
+    },
+    "GET /api/products": {
+      "n": 5,
+      "min": 1.5929,
+      "avg": 1.72914,
+      "p50": 1.6852,
+      "p95": 1.88436,
+      "p99": 1.904232,
+      "max": 1.9092
+    },
+    "GET /api/products/:id": {
+      "n": 5,
+      "min": 1.7795,
+      "avg": 2.4216,
+      "p50": 2.169,
+      "p95": 3.1447599999999998,
+      "p99": 3.192392,
+      "max": 3.2043
+    },
+    "POST /api/cart": {
+      "n": 5,
+      "min": 1.9753,
+      "avg": 2.5663,
+      "p50": 2.3547,
+      "p95": 3.4082600000000003,
+      "p99": 3.568932,
+      "max": 3.6091
+    },
+    "POST /api/checkout": {
+      "n": 5,
+      "min": 11.872,
+      "avg": 14.521139999999999,
+      "p50": 12.8681,
+      "p95": 17.97636,
+      "p99": 18.072152,
+      "max": 18.0961
+    },
+    "POST /api/login": {
+      "n": 5,
+      "min": 2.2501,
+      "avg": 3.2801400000000003,
+      "p50": 3.032,
+      "p95": 4.9984,
+      "p99": 5.3344000000000005,
+      "max": 5.4184
+    },
+    "POST /api/register": {
+      "n": 5,
+      "min": 11.6653,
+      "avg": 16.44316,
+      "p50": 12.6078,
+      "p95": 28.970239999999997,
+      "p99": 32.219648,
+      "max": 33.032
+    }
+  },
+  "resources": {
+    "backend": {
+      "samples": 39,
+      "peak_working_set_bytes": 64425984,
+      "peak_private_bytes": 62337024
+    },
+    "k6": {
+      "samples": 39,
+      "peak_working_set_bytes": 32940032,
+      "peak_private_bytes": 63279104
+    }
+  },
+  "step_failures": [
+    {
+      "step": "cart_after",
+      "reason": "cart_not_cleared",
+      "count": 5
+    }
+  ],
+  "limitations": [
+    "Smoke only: five samples per endpoint; tail percentiles are descriptive, not a capacity/SLO claim.",
+    "Process window includes startup/shutdown overhead; it is not steady-state load.",
+    "Monitoring sampled every ~0.5 seconds; peaks between samples may be missed."
+  ]
+}

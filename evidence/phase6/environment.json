@@ -1,0 +1,14 @@
+{
+  "captured_at_utc": "2026-11-29T17:42:19.9112530Z",
+  "node": "v24.20.0",
+  "k6": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+  "logical_processors": 16,
+  "total_physical_memory_bytes": 7893950464,
+  "topology": "SUT and k6 share Windows host",
+  "backend_pid": 23180,
+  "k6_pid": 22972,
+  "http_guard_pid": 21764,
+  "screenshots": "None, at user request",
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "dashboard_enabled": false
+}

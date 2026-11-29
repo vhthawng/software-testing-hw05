@@ -1,0 +1,48 @@
+{
+  "captured_at_utc": "2026-11-29T17:48:16.825210+00:00",
+  "snapshot": "D:\\university\\software-testing\\HW05\\evidence\\phase6\\snapshots\\after-stress.sqlite",
+  "source_size_bytes": 2056192,
+  "snapshot_size_bytes": 2056192,
+  "snapshot_sha256": "6b7455464bbe701b5c8cd2fd98855de5b773944421e58016e2519fbfa9acb161",
+  "integrity_check": "ok",
+  "counts": {
+    "users": 11242,
+    "categories": 3,
+    "products": 5,
+    "orders": 11240,
+    "coupons": 4,
+    "coupon_usage": 0
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "iPhone 15 Pro Max",
+      "price": 30000000,
+      "category_id": 1
+    },
+    {
+      "id": 2,
+      "name": "Samsung Galaxy S24 Ultra",
+      "price": 28000000,
+      "category_id": 1
+    },
+    {
+      "id": 3,
+      "name": "MacBook Pro M3",
+      "price": 45000000,
+      "category_id": 2
+    },
+    {
+      "id": 4,
+      "name": "Tai nghe AirPods Pro 2",
+      "price": 6000000,
+      "category_id": 3
+    },
+    {
+      "id": 5,
+      "name": "Bàn phím cơ Keychron Q1",
+      "price": 4000000,
+      "category_id": 3
+    }
+  ]
+}

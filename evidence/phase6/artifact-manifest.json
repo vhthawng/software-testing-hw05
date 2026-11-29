@@ -1,0 +1,150 @@
+{
+  "purpose": "Real EShop Phase 6 Stress; no screenshots",
+  "files": [
+    {
+      "path": "docs/issues/BUG-001-cart-not-cleared.md",
+      "bytes": 2662,
+      "sha256": "3e68466d19257472b24385f3d842cf8371fefd7bc6b949826e3b48cc35397584"
+    },
+    {
+      "path": "docs/phase6-report.md",
+      "bytes": 8900,
+      "sha256": "e0655aad1526c5a81826c1592eea8084ca5d0338168d934bf4a2587858d31245"
+    },
+    {
+      "path": "evidence/phase6/analysis-console.json",
+      "bytes": 2035,
+      "sha256": "4f13b3845b14c0f66cb7aab7a77051b6cf183dd64b01a8275302b510fda209e3"
+    },
+    {
+      "path": "evidence/phase6/data-validation.json",
+      "bytes": 1689,
+      "sha256": "98df69b661689f8562bbd673446b70526c5daddb971e8f9eb570455c7082144b"
+    },
+    {
+      "path": "evidence/phase6/environment.json",
+      "bytes": 486,
+      "sha256": "2155bcd732c9bceef0ea1f85c2be1db915095d5a7f5b85beb2870d03af3250eb"
+    },
+    {
+      "path": "evidence/phase6/final-database-summary.json",
+      "bytes": 1127,
+      "sha256": "7b87b916f527da854ab00dec5d2e8145d216adc3d9fd35423b0e846988612481"
+    },
+    {
+      "path": "evidence/phase6/guard-tests.log",
+      "bytes": 70,
+      "sha256": "1fc86ebcc502fcc400f193dc08b73c2e21bbb9e2b196c16035d0170a4e2cb51c"
+    },
+    {
+      "path": "evidence/phase6/node-tests.log",
+      "bytes": 1080,
+      "sha256": "4ccf6071bbbd2e39b900caee6db2ef737f3f61b6f24cffca6329110892784e98"
+    },
+    {
+      "path": "evidence/phase6/raw-archive.json",
+      "bytes": 220,
+      "sha256": "37e0e79e1af5cf82baf28b4dfa96074697b69beeea215e4e930f29e83f4d1d5f"
+    },
+    {
+      "path": "evidence/phase6/snapshots/after-stress.json",
+      "bytes": 1127,
+      "sha256": "7b87b916f527da854ab00dec5d2e8145d216adc3d9fd35423b0e846988612481"
+    },
+    {
+      "path": "evidence/phase6/snapshots/after-stress.sqlite",
+      "bytes": 2056192,
+      "sha256": "6b7455464bbe701b5c8cd2fd98855de5b773944421e58016e2519fbfa9acb161"
+    },
+    {
+      "path": "evidence/phase6/verification.json",
+      "bytes": 549,
+      "sha256": "e49f3c8e597db01566d67773c1e9faf507048242417725f4dbc8e22c93d4567e"
+    },
+    {
+      "path": "performance/scripts/stress.js",
+      "bytes": 322,
+      "sha256": "8de9cdbef254ae7d9fe5011b0387d062a78e0d3883d5db6bfd2d44fce5251370"
+    },
+    {
+      "path": "performance/tools/http_safety_guard.py",
+      "bytes": 1866,
+      "sha256": "bb56491cb9be3120483ef2891951cfeb6b99900cd7ce48530fa383a9ff47958e"
+    },
+    {
+      "path": "performance/tools/Invoke-Stress.ps1",
+      "bytes": 5928,
+      "sha256": "3ee57230323cbd9743fe58087ac40abbade0e45eae942bc14bbba7b70e4d8843"
+    },
+    {
+      "path": "performance/tools/summarize_stress.py",
+      "bytes": 12461,
+      "sha256": "ebeca9aa4c51fb0dd81ff1bc5aae37539f77ac8c6906706494329030467b1d22"
+    },
+    {
+      "path": "performance/tools/verify_stress.py",
+      "bytes": 3500,
+      "sha256": "32185f95a20d9d65e0c8c4833fb68c0c7bf8dd67b90f3a06d12e2a39ddeeb227"
+    },
+    {
+      "path": "results/stress-20261130-phase6/analysis.json",
+      "bytes": 60644,
+      "sha256": "4a4687d0c6db35ed19d887f52a7c01c1eed1f3986bf311cdec81556dc48ec881"
+    },
+    {
+      "path": "results/stress-20261130-phase6/console.log",
+      "bytes": 16697,
+      "sha256": "236349e909470dd3143cfba4311f7a429183ab3ed991c9004e745ef539f8851f"
+    },
+    {
+      "path": "results/stress-20261130-phase6/effective-options.json",
+      "bytes": 3199,
+      "sha256": "8a3736bfec2b8f3281a73009f9e8b9e27bca389a2ca9071d15c0efdb923950e8"
+    },
+    {
+      "path": "results/stress-20261130-phase6/exit-code.txt",
+      "bytes": 4,
+      "sha256": "2dd9964aa7c59c01362061846da85dcf727bb9f7f25e6b1c67ff342e6ef8c69c"
+    },
+    {
+      "path": "results/stress-20261130-phase6/guard-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/stress-20261130-phase6/guard-stop.signal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/stress-20261130-phase6/monitoring.csv",
+      "bytes": 146457,
+      "sha256": "b829e0e7d0dbecda8f02c36ac8a7c620a34be6ae7dc1b7e88da2a7ac924f6701"
+    },
+    {
+      "path": "results/stress-20261130-phase6/raw.ndjson.gz",
+      "bytes": 13189855,
+      "sha256": "801e594c4bf2f4bb863b201be316838f3164aafce1f5777c23a1522f7fcf67df"
+    },
+    {
+      "path": "results/stress-20261130-phase6/report/index.html",
+      "bytes": 91763,
+      "sha256": "b3709523438ec4c8164815b41b91b0f474ea9e1f446cf3d0461dabcd63b55443"
+    },
+    {
+      "path": "results/stress-20261130-phase6/run-metadata.json",
+      "bytes": 1254,
+      "sha256": "0216ab8044529903e3e2fdfe8d4500c99ff4ac6a8959b8d2801e7e37d80542e9"
+    },
+    {
+      "path": "results/stress-20261130-phase6/stderr.log",
+      "bytes": 334,
+      "sha256": "25a19e75b5aabe004c9c03a7d6128f15f199e57bc7394c9250ba6395eaa799c2"
+    },
+    {
+      "path": "results/stress-20261130-phase6/summary.json",
+      "bytes": 16697,
+      "sha256": "236349e909470dd3143cfba4311f7a429183ab3ed991c9004e745ef539f8851f"
+    }
+  ]
+}

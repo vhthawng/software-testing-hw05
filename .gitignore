@@ -12,3 +12,4 @@ ai-audit/watcher.log
 *.tmp
 # Full Phase 5 raw is committed as a lossless gzip; retain the original locally.
 results/load-20261130-0008/raw.ndjson
+results/stress-20261130-phase6/raw.ndjson

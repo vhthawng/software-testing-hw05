@@ -30,3 +30,7 @@ Nguyên nhân phù hợp code đã đọc: handler checkout insert order nhưng 
 ## Xác nhận lại trong Phase 5 Load
 
 Run `load-20261130-0008`, ngày 30/11/2026, khởi tạo 3.029 workflow và tạo/xác minh 3.029 đơn. Cả 3.029 lần kiểm tra giỏ sau checkout đều thất bại `cart_not_cleared`, trong khi 30.290 HTTP request không có HTTP failure. k6 exit 99, chỉ threshold `business_correct_rate` thất bại. [Báo cáo Phase 5](../phase5-report.md) và [raw đầy đủ nén lossless](../../results/load-20261130-0008/raw.ndjson.gz). Chưa sửa source SUT.
+
+## Xác nhận lại trong Phase 6 Stress
+
+Run `stress-20261130-phase6`, ngày 30/11/2026: tạo/xác minh 11.240 đơn, cả 11.240 lần kiểm tra giỏ sau checkout thất bại `cart_not_cleared`; HTTP error 0/112.400. Lỗi này được tách khỏi read SLO vượt ngưỡng và dropped iterations tại tải cao. [Báo cáo Phase 6](../phase6-report.md), [raw đầy đủ](../../results/stress-20261130-phase6/raw.ndjson.gz). Source SUT chưa sửa.

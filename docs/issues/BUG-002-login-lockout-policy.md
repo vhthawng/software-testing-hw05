@@ -1,6 +1,6 @@
 # BUG-002 — Khóa đăng nhập sau hai lần sai và giữ khóa khoảng ba phút
 
-Trạng thái: tái hiện trên EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Bản ghi local, chưa tạo GitHub Issue.
+Trạng thái: tái hiện trên EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Đã đăng [GitHub Issue #2](https://github.com/vhthawng/software-testing-hw05/issues/2), đang mở, chưa sửa.
 
 Yêu cầu FR-02 trong README: bộ đếm tăng đúng 1 mỗi lần sai; khóa sau 3 lần sai liên tiếp, thời gian khóa 30 giây.
 

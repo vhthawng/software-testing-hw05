@@ -1,6 +1,6 @@
 # BUG-001 — Backend giữ nguyên giỏ sau checkout thành công
 
-Trạng thái: tái hiện trên EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Bản ghi local, chưa tạo GitHub Issue.
+Trạng thái: tái hiện trên EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Đã đăng [GitHub Issue #1](https://github.com/vhthawng/software-testing-hw05/issues/1), đang mở, chưa sửa.
 
 Yêu cầu: FR-08 trong README SUT — giỏ hàng phải được xóa sau thanh toán thành công.
 

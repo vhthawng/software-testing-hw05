@@ -21,7 +21,8 @@ if __name__ == '__main__':
     severe_since = None
     stream = None
     pending = ''
-    while time.monotonic()-first < 740 and not (directory/'guard-stop.signal').exists():
+    timeout = float(sys.argv[2]) if len(sys.argv)>2 else 740
+    while time.monotonic()-first < timeout and not (directory/'guard-stop.signal').exists():
         if stream is None and (directory/'raw.ndjson').exists():
             stream = (directory/'raw.ndjson').open(encoding='utf-8')
         now = time.monotonic()

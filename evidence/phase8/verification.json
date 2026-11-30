@@ -1,0 +1,30 @@
+{
+  "input_hashes_unchanged": true,
+  "sqlite_integrity": "ok",
+  "users": 15856,
+  "orders": 15854,
+  "unique_csv_customers_verified": 15854,
+  "persisted_orders_verified": 15854,
+  "assigned_product_distribution": {
+    "1": 3171,
+    "2": 3171,
+    "3": 3171,
+    "4": 3171,
+    "5": 3170
+  },
+  "raw_native_cross_checks": [
+    "purchase_completed",
+    "iterations",
+    "dataset_errors",
+    "script_errors",
+    "http_reqs",
+    "workflow_started",
+    "business_correct_rate",
+    "http_req_failed",
+    "purchase_completion_rate",
+    "checks",
+    "http_req_duration{phase:measurement,operation:read}",
+    "http_req_duration{phase:measurement,operation:write}"
+  ],
+  "note": "Product distribution is CSV assignment. Orders store totals/addresses, not line items; cart correctness is verified by HTTP assertions."
+}

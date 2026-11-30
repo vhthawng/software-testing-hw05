@@ -8,7 +8,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--student-id',required=True)
     parser.add_argument('--date',required=True,help='Actual run date, YYYYMMDD')
-    parser.add_argument('--scenario', action='append', choices=['Load','Stress','Spike'], help='Repeat to select plans; default: all three')
+    parser.add_argument('--scenario', action='append', choices=['Load','Stress','Spike','Soak'], help='Repeat to select plans; default: Load, Stress, Spike')
     parser.add_argument('--student-name', default='')
     args=parser.parse_args()
     if not re.fullmatch(r'[0-9]{6,12}',args.student_id):raise ValueError('Invalid student ID')

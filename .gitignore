@@ -14,3 +14,4 @@ ai-audit/watcher.log
 results/load-20261130-0008/raw.ndjson
 results/stress-20261130-phase6/raw.ndjson
 results/spike-20261130-phase7/raw.ndjson
+results/soak-20261130-phase8-20/raw.ndjson

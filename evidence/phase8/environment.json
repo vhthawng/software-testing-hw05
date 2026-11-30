@@ -1,0 +1,20 @@
+{
+  "captured_at_utc": "2026-11-30T07:00:55.8604347Z",
+  "node": "v24.20.0",
+  "k6": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+  "logical_processors": 16,
+  "total_physical_memory_bytes": 7893950464,
+  "topology": "SUT, k6, raw HTTP guard, read-only DB sampler and audit share host",
+  "backend_pid": 18656,
+  "k6_pid": 4468,
+  "http_guard_pid": 16880,
+  "database_sampler_pid": 5504,
+  "dashboard": "Native k6 export and record; period=5s; port=-1; open=false",
+  "screenshots": "None",
+  "student_id": "23120355",
+  "student_name": "Võ Hữu Thắng",
+  "soak_rate": 20,
+  "source_stress_run": "stress-20261130-phase6",
+  "source_stress_rate": 20,
+  "reset": "Old backend PID already absent; Start-Sut backed up database then seeded a new process"
+}

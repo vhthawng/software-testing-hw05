@@ -1,0 +1,15 @@
+{
+  "native_k6_export": true,
+  "html_bytes": 212588,
+  "html_sha256": "6d8a5480cd2c3b423d32297ed895fb7f3f32b693810120c59a9a274cf075542b",
+  "event_count": 547,
+  "stop_event_present": true,
+  "counters_match_native_summary": {
+    "http_reqs": 158540,
+    "workflow_started": 15854,
+    "iterations": 15854,
+    "purchase_completed": 15854
+  },
+  "dropped_counter_note": "No dashboard dropped metric emitted; native summary count is 0",
+  "no_browser_or_screenshots": true
+}

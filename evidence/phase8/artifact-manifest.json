@@ -1,0 +1,195 @@
+{
+  "purpose": "Real EShop Phase 8 Soak at 20 workflows/s; native dashboard; no screenshots",
+  "files": [
+    {
+      "path": "docs/phase8-report.md",
+      "bytes": 14089,
+      "sha256": "c26ca308829cc1dcb9be4f4c13fc1393b79c4319b5b50c38e47be249d1eb919c"
+    },
+    {
+      "path": "docs/test-plan-files.md",
+      "bytes": 1901,
+      "sha256": "95495b285ac3e817bda606b011ecbbd338e8963292899e9ab2b696ebcce387f6"
+    },
+    {
+      "path": "evidence/phase8/analysis-console.json",
+      "bytes": 1166,
+      "sha256": "9072b892387c6426e58a4c6a23ea5af2a705d8c3f0d39ad4a46329097c9eb222"
+    },
+    {
+      "path": "evidence/phase8/dashboard-verification.json",
+      "bytes": 476,
+      "sha256": "a4f63be21b3d0e1414399e9ac02436dcdca237306c8db8b746fd25f1dd8c7df0"
+    },
+    {
+      "path": "evidence/phase8/data-validation.json",
+      "bytes": 1689,
+      "sha256": "98df69b661689f8562bbd673446b70526c5daddb971e8f9eb570455c7082144b"
+    },
+    {
+      "path": "evidence/phase8/environment.json",
+      "bytes": 793,
+      "sha256": "bcd33704a90ba2689f5e6827f3224c8bded62f3e0a4a9cd86e7dcf409450dd11"
+    },
+    {
+      "path": "evidence/phase8/final-database-summary.json",
+      "bytes": 1128,
+      "sha256": "7f30dca826ab07cc31eba17af18afca962cedafa7f7374381c088d0bd1e4f93c"
+    },
+    {
+      "path": "evidence/phase8/preflight-tests.log",
+      "bytes": 1082,
+      "sha256": "5137d8c67bdbc25595717ad33ec33aafbc99a2d158afdb0ca236e0350b4ee3be"
+    },
+    {
+      "path": "evidence/phase8/raw-archive.json",
+      "bytes": 220,
+      "sha256": "de401f638fa0315b47e4ffa1643f00da2a300427210884371d2f1c608eb25845"
+    },
+    {
+      "path": "evidence/phase8/snapshots/after-soak-20.json",
+      "bytes": 1128,
+      "sha256": "7f30dca826ab07cc31eba17af18afca962cedafa7f7374381c088d0bd1e4f93c"
+    },
+    {
+      "path": "evidence/phase8/snapshots/after-soak-20.sqlite",
+      "bytes": 2809856,
+      "sha256": "1cad470295770c2986615c1ba1e40765db023330766cb5d76603b016916dd170"
+    },
+    {
+      "path": "evidence/phase8/verification.json",
+      "bytes": 827,
+      "sha256": "2ec07868a0a69b03d2470f11d644f1a246e65ffa37821a2b35b31f47caa797f7"
+    },
+    {
+      "path": "performance/config/endurance-result.json",
+      "bytes": 650,
+      "sha256": "ef823d55d423b58fad4ed90e050f231a5125dbc844a2c25d538c21dcbf93141a"
+    },
+    {
+      "path": "performance/config/profiles.js",
+      "bytes": 3121,
+      "sha256": "c3b2a1af932b2085d190e59f961247f25f6c0abf577b32b522df9ad09ae302b7"
+    },
+    {
+      "path": "performance/scripts/23120355_Soak_20261130.js",
+      "bytes": 108,
+      "sha256": "012be2ac9ad7127cd992f89139a4ce2e28479183742edaa5bd833a2286a07faa"
+    },
+    {
+      "path": "performance/scripts/soak.js",
+      "bytes": 320,
+      "sha256": "d19d4119f504e49b45a0c53081bbfbe57623cc7aa68154b31b99516aa64fb918"
+    },
+    {
+      "path": "performance/tools/http_safety_guard.py",
+      "bytes": 1931,
+      "sha256": "7d4ff4e85d276b6e04176098786d44da183f9b88f9ad92ff76766ed2553a6bc0"
+    },
+    {
+      "path": "performance/tools/Invoke-Soak.ps1",
+      "bytes": 6516,
+      "sha256": "c2331e502f70cd87d68d7a4f45061431ba4ebf1f725bff4198416d31f4d47c3b"
+    },
+    {
+      "path": "performance/tools/monitor_soak_database.py",
+      "bytes": 1499,
+      "sha256": "50758740168077af854688a3dfb95e889ad95bbc4870b7b7c7ba16b5a1d3cfb7"
+    },
+    {
+      "path": "performance/tools/name_test_plans.py",
+      "bytes": 1653,
+      "sha256": "81974422d27eedccc206e5559352fd2de22fe25f43838f296cbc91e8bb1c98aa"
+    },
+    {
+      "path": "performance/tools/summarize_soak.py",
+      "bytes": 17613,
+      "sha256": "42b6bccc3ec40e7c27b154640ab41b7a2ae09d64f11d8aec6634d1393a8f7e1c"
+    },
+    {
+      "path": "performance/tools/verify_soak.py",
+      "bytes": 3709,
+      "sha256": "4a2fc452464901890baecee5a0fdf33d0c3c7784bab3c1da92bc30050915f94d"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/analysis.json",
+      "bytes": 422040,
+      "sha256": "8cd35562be84acf75d59640d160cf0695a1306fa7d350015751a6711f853ae59"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/console.log",
+      "bytes": 15542,
+      "sha256": "ca0623ed0e9c1af83926227c2a09f4eb83ca59a1213b86041ace8dbe3026e979"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/dashboard-events.ndjson.gz",
+      "bytes": 62826,
+      "sha256": "93ad73e1463a0b623c4cf7d6da7f2dbcc18c214741df232508f47849855514b5"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/database-monitor-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/database-monitoring.csv",
+      "bytes": 1058,
+      "sha256": "c96bd9ded11707b2b2383660274ea28fb0b326532f6941004a6bf689e5852ea3"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/effective-options.json",
+      "bytes": 2657,
+      "sha256": "db2c9998a35ac01ba5d1e81a23e91533ac434668590d9afcaef903b4a04ee8fb"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/exit-code.txt",
+      "bytes": 4,
+      "sha256": "2dd9964aa7c59c01362061846da85dcf727bb9f7f25e6b1c67ff342e6ef8c69c"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/guard-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/guard-stop.signal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/k6-dashboard.html",
+      "bytes": 212588,
+      "sha256": "6d8a5480cd2c3b423d32297ed895fb7f3f32b693810120c59a9a274cf075542b"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/monitoring.csv",
+      "bytes": 209490,
+      "sha256": "91e253b336796a3e671b28a9b69ad59ac5511efdba061210e7ac6e186c0798c5"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/raw.ndjson.gz",
+      "bytes": 19613201,
+      "sha256": "197d4f5b2fb8b5e30d55edb64c8dba5d94e4d899a256b1f7fb968bbab1f54506"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/report/index.html",
+      "bytes": 622305,
+      "sha256": "ff8f55ab5b6d179469ad3ec8538ffbb1c6f4362eef78603421054898b3d0b831"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/run-metadata.json",
+      "bytes": 1513,
+      "sha256": "66182bb69a0e726750d12dd5f94f5dc446e41def5874c3db035e493048691be7"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/stderr.log",
+      "bytes": 115,
+      "sha256": "2bbef002bcc946d79e947ae818b98c63ee44666f168560fb6533e4080e40d2fa"
+    },
+    {
+      "path": "results/soak-20261130-phase8-20/summary.json",
+      "bytes": 15542,
+      "sha256": "ca0623ed0e9c1af83926227c2a09f4eb83ca59a1213b86041ace8dbe3026e979"
+    }
+  ]
+}

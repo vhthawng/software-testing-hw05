@@ -1,0 +1,15 @@
+{
+  "source_run": "soak-20261130-phase8-20",
+  "candidate_rate_source": "Stress highest observed passing level: 20 workflows/s",
+  "soak_rate_workflows_per_second": 20,
+  "measurement_seconds": 720,
+  "performance_confirmed_in_observation": true,
+  "full_business_correctness_pass": false,
+  "successful_purchase_tps": 19.997222222222224,
+  "http_rps": 199.98472222222222,
+  "read_p95_ms": 23.2102,
+  "write_p95_ms": 27.810669999999945,
+  "dropped_iterations": 0,
+  "second_run_required": false,
+  "limitations": "Single 12-minute sustained observation; not maximum capacity or proof of long-term stability. Known cart-not-cleared defect remains."
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "soak-20261130-phase8-20",
+  "type": "real-eshop-soak",
+  "hostname": "DESKTOP-3TLJCRH",
+  "started_at_utc": "2026-11-30T06:55:25.2200700Z",
+  "backend_pid": 18656,
+  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "script_revision": "1b704ccadf7bb10fbb71ae119bb5666ee12ff01d",
+  "script": "D:\\university\\software-testing\\HW05\\performance\\scripts\\23120355_Soak_20261130.js",
+  "planned_seconds": 900,
+  "graceful_stop_seconds": 30,
+  "preallocated_vus": 256,
+  "max_vus": 256,
+  "target_workflows": 15855,
+  "soak_rate": 20,
+  "base_url": "http://127.0.0.1:3000",
+  "safety_stop": null,
+  "input_sha256": {
+    "performance/workflows/csv.js": "B9736644E2062666D780B1AB087F954D3CC39483271632B3E2D06D77F506B251",
+    "performance/workflows/new-customer.js": "E9AEB5D6853A95089564F7970B3A35A9914B74C17F5F4D7D305FD1F38EA1A847",
+    "performance/workflows/new-customer-core.js": "B8DFFE5874EA3D9E472C360A79BD690E189A7D836005DBB58EF8869CE3234C39",
+    "performance/data/soak.csv": "B3C6DC24C6CD7B0CE85A820859EB410437684D770A5534AE90159BDA6FA9B357",
+    "performance/config/profiles.js": "C3B2A1AF932B2085D190E59F961247F25F6C0ABF577B32B522DF9AD09AE302B7",
+    "performance/scripts/23120355_Soak_20261130.js": "012BE2AC9AD7127CD992F89139A4CE2E28479183742EDAA5BD833A2286A07FAA",
+    "performance/scripts/soak.js": "D19D4119F504E49B45A0C53081BBFBE57623CC7AA68154B31B99516AA64FB918"
+  },
+  "finished_at_utc": "2026-11-30T07:10:36.7029837Z",
+  "exit_code": 99
+}

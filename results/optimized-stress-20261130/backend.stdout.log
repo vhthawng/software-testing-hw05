@@ -1,0 +1,15 @@
+Database initialized and seeded (Phase 2).
+Connected to database
+{"type":"database-readiness","sqlite_version":"3.52.0","journal_mode":"wal","synchronous":2,"timeout":1000,"index":"idx_orders_user_id_id"}
+Server is running on http://localhost:3000
+{"type":"catalog-cache","hits":783,"misses":7,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":2243,"misses":14,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":4036,"misses":21,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":6089,"misses":28,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":9660,"misses":35,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":13249,"misses":42,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":19106,"misses":49,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":26298,"misses":56,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":32586,"misses":63,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":33572,"misses":70,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":34464,"misses":77,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}

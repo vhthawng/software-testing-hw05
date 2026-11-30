@@ -1,0 +1,29 @@
+{
+  "observations": {
+    "load": {
+      "seconds": 1.166172700000061,
+      "before": "2026-11-30T08:27:48.7040363Z",
+      "after": "2026-11-30T08:27:49.8702027Z"
+    },
+    "stress": {
+      "seconds": 1.2506420000000276,
+      "before": "2026-11-30T08:35:51.1788635Z",
+      "after": "2026-11-30T08:35:52.4294944Z"
+    },
+    "spike": {
+      "seconds": 1.1529864000000032,
+      "before": "2026-11-30T08:43:36.1665819Z",
+      "after": "2026-11-30T08:43:37.3195876Z"
+    },
+    "soak": {
+      "seconds": 128.28133230000003,
+      "before": "2026-11-30T08:55:46.1730851Z",
+      "after": "2026-11-30T08:57:54.4544044Z"
+    }
+  },
+  "affected_run": "optimized-soak-20261130",
+  "cause": "Not proven; 128-second monitoring gap and HTTP EOF/reset observed, backend PID unchanged",
+  "used_for_continuous_endurance_claim": false,
+  "retest_run": "optimized-soak-retest-20261130",
+  "idle_sleep_request": "Temporary process ES_SYSTEM_REQUIRED; no power-plan settings changed"
+}

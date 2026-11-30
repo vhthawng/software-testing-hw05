@@ -1,0 +1,24 @@
+✔ cache expires after TTL and never serves errors (1.9273ms)
+✔ in-flight stale read cannot repopulate invalidated cache (0.4534ms)
+✔ capacity evicts old entries and retains response type (10.2418ms)
+✔ complete purchase correlates user/token/order and records time (2.6709ms)
+✔ HTTP 200 with missing login token stops before any cart/checkout (0.3993ms)
+✔ wrong login user is rejected (0.3268ms)
+✔ 403 is recorded as forbidden/lockout without retry (0.2309ms)
+✔ non-JSON error and malformed success bodies are classified (0.3808ms)
+✔ HTTP 200 empty product never reaches checkout (0.3491ms)
+✔ wrong cart prevents creating an order (0.4412ms)
+✔ history must contain the new order with correct owner/total/address/status (0.6859ms)
+✔ uncleared cart exposes functional failure while purchase stays completed (0.4281ms)
+✔ HTTP failure after order verification still fails correctness (0.463ms)
+✔ CSV supports commas/newlines/escaped quotes, validates password and no wrap (2.4071ms)
+✔ all prepared CSVs parse using the exact parser used by k6 (895.9943ms)
+✔ profiles match planned durations, arrivals and VU caps (1.4933ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1130.3017

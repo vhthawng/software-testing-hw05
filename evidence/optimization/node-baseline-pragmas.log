@@ -1,0 +1,3 @@
+{ version: '3.52.0' }
+{ synchronous: 2 }
+{ timeout: 1000 }

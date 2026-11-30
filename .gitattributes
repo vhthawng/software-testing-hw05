@@ -11,3 +11,10 @@ ai-audit.md -text
 # Preserve those bytes rather than treating generated output as source formatting.
 results/** -text -whitespace
 evidence/** -text -whitespace
+# Keep optimization source bytes stable for the delivery checksum manifest.
+docs/optimization-bundle-*.md text eol=lf
+performance/tools/*Optimiz*.ps1 text eol=lf
+performance/tools/*optimization.py text eol=lf
+performance/tools/validate_bundle.py text eol=lf
+performance/tools/hold_test_awake.py text eol=lf
+performance/tests/catalog-cache.test.cjs text eol=lf

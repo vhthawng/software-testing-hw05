@@ -1,0 +1,1 @@
+{"sqlite":"3.52.0","plan":[{"id":4,"parent":0,"notused":61,"detail":"SEARCH orders USING INDEX idx_orders_user_id_id (user_id=?)"}]}

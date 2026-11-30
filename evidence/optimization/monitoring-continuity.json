@@ -1,0 +1,30 @@
+{
+  "load": {
+    "run": "optimized-load-20261130",
+    "maximum_monitoring_gap_seconds": 1.166172700000061,
+    "no_large_interruption": true,
+    "peak_wal_bytes": 4128272,
+    "peak_shm_bytes": 32768
+  },
+  "stress": {
+    "run": "optimized-stress-20261130",
+    "maximum_monitoring_gap_seconds": 1.2506420000000276,
+    "no_large_interruption": true,
+    "peak_wal_bytes": 4136512,
+    "peak_shm_bytes": 32768
+  },
+  "spike": {
+    "run": "optimized-spike-20261130",
+    "maximum_monitoring_gap_seconds": 1.1529864000000032,
+    "no_large_interruption": true,
+    "peak_wal_bytes": 4136512,
+    "peak_shm_bytes": 32768
+  },
+  "soak": {
+    "run": "optimized-soak-retest-20261130",
+    "maximum_monitoring_gap_seconds": 1.2063431000000264,
+    "no_large_interruption": true,
+    "peak_wal_bytes": 4152992,
+    "peak_shm_bytes": 32768
+  }
+}

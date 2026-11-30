@@ -1,0 +1,6 @@
+{
+  "baseline_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "optimized_revision": "98405519ba0f85285dadc75cc91c256a8599cbc9",
+  "patch": "evidence/optimization/bundle.patch",
+  "interpretation": "Combined package effect only; historical A and B are not randomized contemporary repetitions. Cart correctness differs."
+}

@@ -1,0 +1,11 @@
+✔ cache expires after TTL and never serves errors (2.7228ms)
+✔ in-flight stale read cannot repopulate invalidated cache (0.264ms)
+✔ capacity evicts old entries and retains response type (7.9256ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.2017

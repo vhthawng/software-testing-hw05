@@ -1,0 +1,18 @@
+{
+  "passed": [
+    "catalog cache hit",
+    "create invalidates list",
+    "update invalidates detail",
+    "delete does not cache empty product",
+    "missing product remains MISS",
+    "category mutation invalidates",
+    "partial import invalidates",
+    "search bypasses cache",
+    "failed checkout preserves cart",
+    "checkout completes after writer lock",
+    "concurrent new item preserved",
+    "other user cart isolated",
+    "successful checkout clears purchased items"
+  ],
+  "scope": "Disposable validation session, excluded from performance raw"
+}

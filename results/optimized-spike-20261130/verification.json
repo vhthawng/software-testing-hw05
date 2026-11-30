@@ -1,0 +1,20 @@
+{
+  "input_hashes_unchanged": true,
+  "sqlite_integrity": "ok",
+  "users": 4201,
+  "orders": 4199,
+  "unique_csv_customers_verified": 4199,
+  "persisted_orders_verified": 4199,
+  "assigned_product_distribution": {
+    "1": 840,
+    "2": 840,
+    "3": 840,
+    "4": 840,
+    "5": 839
+  },
+  "raw_native_cross_checks": [
+    "Raw/native counters and rates",
+    "Baseline/peak/recovery read/write p95"
+  ],
+  "note": "Product distribution is CSV assignment. Orders store totals/addresses, not line items; cart correctness is verified by HTTP assertions."
+}

@@ -1,0 +1,130 @@
+diff --git a/backend/catalog-cache.js b/backend/catalog-cache.js
+new file mode 100644
+index 0000000..f66b1d6
+--- /dev/null
++++ b/backend/catalog-cache.js
+@@ -0,0 +1,36 @@
++const entries = new Map();
++const epochs = {products:0,categories:0};
++const stats = {hits:0,misses:0,evictions:0,invalidations:0};
++const TTL=60000, LIMIT=256;
++function invalidate(group) {
++  epochs[group]++;
++  for(const [key,value] of entries) if(value.group===group) entries.delete(key);
++  stats.invalidations++;
++}
++function catalogCacheMiddleware(req,res,next) {
++  const group=req.path.startsWith('/api/categories') ? 'categories' : 'products';
++  const eligible=req.method==='GET' && (req.path==='/api/categories' || (req.path==='/api/products' && !req.query.search) || /^\/api\/products\/[1-9][0-9]*$/.test(req.path));
++  const mutation=['POST','PUT','DELETE'].includes(req.method) && (/^\/api\/(products|categories)(\/[^/]+)?$/.test(req.path) || req.path==='/api/admin/import-products');
++  if(!eligible && !mutation) return next();
++  const key=req.path, epoch=epochs[group], now=Date.now();
++  if(eligible) {
++    for(const [k,v] of entries) if(v.expires<=now) entries.delete(k);
++    const entry=entries.get(key);
++    if(entry) { stats.hits++; res.set('X-Catalog-Cache','HIT'); return res.json(JSON.parse(entry.body)); }
++    stats.misses++; res.set('X-Catalog-Cache','MISS');
++  }
++  const send=res.json;
++  res.json=function(body) {
++    if(res.statusCode>=200 && res.statusCode<300) {
++      if(mutation && !(body && body.error) && (req.path!=='/api/admin/import-products' || body.inserted>0)) invalidate(group);
++      if(eligible && epochs[group]===epoch && body && (Array.isArray(body) || Object.keys(body).length>0)) {
++        if(entries.size>=LIMIT) { entries.delete(entries.keys().next().value); stats.evictions++; }
++        entries.set(key,{group,body:JSON.stringify(body),expires:Date.now()+TTL});
++      }
++    }
++    return send.call(this,body);
++  };
++  next();
++}
++setInterval(()=>console.log(JSON.stringify({type:'catalog-cache',...stats,entries:entries.size,ttl_ms:TTL,limit:LIMIT})),60000).unref();
++module.exports={catalogCacheMiddleware};
+diff --git a/backend/database.js b/backend/database.js
+index bd11e99..92f51cb 100644
+--- a/backend/database.js
++++ b/backend/database.js
+@@ -10,8 +10,11 @@ const db = new sqlite3.Database(dbPath, (err) => {
+     }
+ });
+ 
++let readyResolve, readyReject;
++db.ready = new Promise((resolve,reject) => { readyResolve=resolve; readyReject=reject; });
+ function initDatabase() {
+     db.serialize(() => {
++        db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=1000;', err => { if(err) readyReject(err); });
+         db.run('DROP TABLE IF EXISTS coupon_usage');
+         db.run('DROP TABLE IF EXISTS coupons');
+         db.run('DROP TABLE IF EXISTS users');
+@@ -80,6 +83,8 @@ function initDatabase() {
+             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+         )`);
+ 
++        db.run('CREATE INDEX idx_orders_user_id_id ON orders(user_id, id DESC)', err => { if(err) readyReject(err); });
++
+         // Seed Categories
+         const insertCategory = db.prepare('INSERT INTO categories (name) VALUES (?)');
+         insertCategory.run('Điện thoại');
+@@ -108,7 +113,23 @@ function initDatabase() {
+         insertCoupon.run('BIGBUY', 'fixed', 50000, 500000, '2099-12-31', 1, 1);  // 50k off, min 500k, valid
+         insertCoupon.run('VIP100', 'fixed', 100000, 300000, '2099-12-31', 1, 2); // 100k off, min 300k, max 2 uses
+         insertCoupon.run('EXPIRED', 'percent', 20, 100000, '2020-01-01', 1, 1);  // 20% off, EXPIRED
+-        insertCoupon.finalize();
++        insertCoupon.finalize(err => {
++            if(err) return readyReject(err);
++            db.get('PRAGMA journal_mode', (err,mode) => {
++                if(err || mode.journal_mode !== 'wal') return readyReject(err || new Error('WAL readiness failed'));
++                db.get('PRAGMA index_list(orders)', (err,index) => {
++                    if(err || !index || index.name !== 'idx_orders_user_id_id') return readyReject(err || new Error('Index readiness failed'));
++                    db.get('SELECT sqlite_version() AS sqlite_version', (_,version) => {
++                        db.get('PRAGMA synchronous', (_,sync) => {
++                            db.get('PRAGMA busy_timeout', (_,busy) => {
++                                console.log(JSON.stringify({type:'database-readiness',...version,...mode,...sync,...busy,index:index.name}));
++                                readyResolve();
++                            });
++                        });
++                    });
++                });
++            });
++        });
+ 
+         console.log('Database initialized and seeded (Phase 2).');
+     });
+diff --git a/backend/server.js b/backend/server.js
+index 34f55a2..d6efe65 100644
+--- a/backend/server.js
++++ b/backend/server.js
+@@ -10,6 +10,8 @@ const SECRET_KEY = "super_secret_key_that_should_not_be_here";
+ 
+ app.use(cors());
+ app.use(bodyParser.json());
++const {catalogCacheMiddleware} = require("./catalog-cache");
++app.use(catalogCacheMiddleware);
+ 
+ const userCarts = {};
+ 
+@@ -297,12 +299,15 @@ app.post("/api/cart", authenticateToken, (req, res) => {
+ app.post("/api/checkout", authenticateToken, (req, res) => {
+   const userId = req.user.id;
+   const { total_amount, shipping_address } = req.body;
++  const purchasedItems = new Set(userCarts[userId] || []);
+ 
+   db.run(
+     "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
+     [userId, total_amount, "pending", shipping_address],
+     function (err) {
+       if (err) return res.status(500).json({ error: err.message });
++      const remaining = (userCarts[userId] || []).filter(item => !purchasedItems.has(item));
++      if (remaining.length) userCarts[userId] = remaining; else delete userCarts[userId];
+       res.json({ message: "Checkout successful", orderId: this.lastID });
+     },
+   );
+@@ -567,6 +572,6 @@ app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
+   );
+ });
+ 
+-app.listen(PORT, () => {
++db.ready.then(() => app.listen(PORT, () => {
+   console.log(`Server is running on http://localhost:${PORT}`);
+-});
++})).catch(err => { console.error("Database readiness failed",err); process.exit(1); });

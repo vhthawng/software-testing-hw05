@@ -1,0 +1,10 @@
+Database initialized and seeded (Phase 2).
+Connected to database
+{"type":"database-readiness","sqlite_version":"3.52.0","journal_mode":"wal","synchronous":2,"timeout":1000,"index":"idx_orders_user_id_id"}
+Server is running on http://localhost:3000
+{"type":"catalog-cache","hits":831,"misses":7,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":1726,"misses":14,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":8221,"misses":21,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":10336,"misses":28,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":11228,"misses":35,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":12123,"misses":42,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}

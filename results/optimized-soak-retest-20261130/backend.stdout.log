@@ -1,0 +1,19 @@
+Database initialized and seeded (Phase 2).
+Connected to database
+{"type":"database-readiness","sqlite_version":"3.52.0","journal_mode":"wal","synchronous":2,"timeout":1000,"index":"idx_orders_user_id_id"}
+Server is running on http://localhost:3000
+{"type":"catalog-cache","hits":949,"misses":7,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":4383,"misses":14,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":7977,"misses":21,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":11575,"misses":28,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":15165,"misses":35,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":18755,"misses":42,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":22349,"misses":49,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":25946,"misses":56,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":29539,"misses":63,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":33131,"misses":70,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":36722,"misses":77,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":40316,"misses":84,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":43911,"misses":91,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":46292,"misses":98,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":47189,"misses":105,"evictions":0,"invalidations":0,"entries":7,"ttl_ms":60000,"limit":256}

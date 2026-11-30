@@ -1,0 +1,6 @@
+Database initialized and seeded (Phase 2).
+Connected to database
+{"type":"database-readiness","sqlite_version":"3.52.0","journal_mode":"wal","synchronous":2,"timeout":1000,"index":"idx_orders_user_id_id"}
+Server is running on http://localhost:3000
+{"type":"catalog-cache","hits":0,"misses":2,"evictions":0,"invalidations":0,"entries":2,"ttl_ms":60000,"limit":256}
+{"type":"catalog-cache","hits":0,"misses":2,"evictions":0,"invalidations":0,"entries":2,"ttl_ms":60000,"limit":256}

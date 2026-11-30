@@ -1,6 +1,8 @@
 # Plan — Đánh giá chung gói tối ưu EShop
 
-Sinh viên: **Võ Hữu Thắng — 23120355**. Phạm vi đã được người dùng chốt: áp dụng **index orders + SQLite WAL + cache danh mục/sản phẩm**, đồng thời **sửa BUG-001 xóa giỏ sau checkout thành công**. Chỉ lập kế hoạch trong tài liệu này; chưa sửa SUT hoặc chạy lại test.
+Sinh viên: **Võ Hữu Thắng — 23120355**. Phạm vi đã được người dùng chốt: áp dụng **index orders + SQLite WAL + cache danh mục/sản phẩm**, đồng thời **sửa BUG-001 xóa giỏ sau checkout thành công**.
+
+**Trạng thái ngày 30/11/2026:** đã triển khai O1–O7 và chạy bốn scenario B. Xem [báo cáo triển khai và retest](optimization-bundle-report.md). Native k6 gates đạt; tiêu chí bổ sung Spike recovery tương đối chưa đạt. Soak đầu bị gián đoạn được bảo toàn, dùng một lượt retest liên tục để so sánh. Các thông số bên dưới được giữ làm kế hoạch gốc.
 
 ## Mục tiêu và cách diễn giải
 
@@ -109,4 +111,4 @@ Nếu B đạt hết bậc 40, chỉ kết luận cải thiện đến mức đ�
 - Bảng before/after từng phase/endpoint, correctness, dropped, recovery và endurance; kết luận về **toàn bộ gói**, không chia phần trăm cải thiện cho index/WAL/cache/giỏ.
 - Cập nhật evidence retest cho BUG-001 và ghi BUG-002 vẫn ngoài scope. Không sửa lịch sử audit; ghi prompt/output thực tế và để sinh viên xác nhận review mới.
 
-Định nghĩa hoàn tất: gói B tái tạo được; validation/smoke đạt; đủ bốn scenario hoặc có lý do dừng được ghi nhận; bằng chứng/so sánh truy ngược được; mọi giới hạn được công khai. Hiện tài liệu này mới là plan, chưa triển khai hoặc chạy B.
+Định nghĩa hoàn tất: gói B tái tạo được; validation/smoke đạt; đủ bốn scenario hoặc có lý do dừng được ghi nhận; bằng chứng/so sánh truy ngược được; mọi giới hạn được công khai. Việc thực thi đã hoàn tất theo phạm vi này; không đồng nghĩa mọi tiêu chí đo đều đạt. Kết quả và ngoại lệ được ghi tại [báo cáo](optimization-bundle-report.md).

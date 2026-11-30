@@ -1,0 +1,24 @@
+# Đánh giá đề xuất tối ưu theo stack thực tế
+
+**Bản phân tích do AI soạn; sinh viên chưa xác nhận phần review mới này.** Không thay đổi SUT hoặc chạy benchmark tối ưu trong Phase 9. Phân loại đề xuất không phải bằng chứng tốc độ đã cải thiện.
+
+Stack đã kiểm tra: Express/Node, một `sqlite3.Database` trong database.js, users.email và orders.user_id không có secondary index trong snapshot; query plan read-only cho thấy `SCAN users`, `SCAN orders`. [Evidence](../evidence/phase9/sqlite-inspection.json). Query plan dùng SQLite của Python **3.53.1**, không giả định đó là phiên bản SQLite được Node binding dùng. Snapshot không chứng minh journal mode live khác thời điểm thu; snapshot ghi `delete`, source không cấu hình WAL.
+
+| Đề xuất AI | Phân loại | Cơ sở và trade-off | Cách kiểm chứng tiếp theo, chưa thực hiện |
+|---|---|---|---|
+| Thêm index `users(email)` | Khả thi, có cơ sở | Login truy vấn email; snapshot không có secondary index và plan SCAN users. Index tăng kích thước/chi phí ghi register. Không tự chuyển thành UNIQUE khi chưa rà duplicate/migration. | Trên bản sao/nhánh tối ưu, so query plan và read/write p95 với cùng dataset; đo cả register và login. |
+| Thêm index `orders(user_id, id DESC)` | Khả thi, có cơ sở | History lọc user_id và sort id DESC, snapshot SCAN orders; index là ứng viên, chưa chứng minh là bottleneck chính. Mỗi checkout phải cập nhật thêm index. | So plan trước/sau, p95 history/checkout tại 20/s và cùng dung lượng orders; giữ toàn bộ raw. |
+| Bật SQLite WAL | Khả thi có điều kiện | WAL có thể giảm tranh chấp read/write nhưng vẫn chỉ có một writer; có checkpoint và file wal/shm. Source dùng một connection, chưa đo lock wait/fsync nên không bảo đảm lợi ích. | Xác minh SQLite version Node thực tế, journal mode live và telemetry I/O; A/B trên bản sao với cấu hình durability tương đương. |
+| “Thêm PostgreSQL connection pool vào SUT hiện tại” | Không phù hợp stack nếu coi là chỉnh cấu hình trực tiếp | SUT dùng SQLite, không có PostgreSQL service/driver. Đổi database là thay kiến trúc, ngoài phạm vi baseline. | Chỉ đánh giá nếu có yêu cầu migration và phép thử riêng; không ghi đây là giải pháp đã áp dụng. |
+| “Tăng số SQLite connections sẽ loại bỏ giới hạn ghi” | Kết luận thiếu cơ sở | Có thể xây cơ chế nhiều connection, nhưng không biến SQLite thành nhiều writer đồng thời; còn chi phí connection/lock. Không gọi mọi pooling là bất khả thi, cũng không cam kết tăng throughput. | Profile queue/locking trước; so cấu hình connection trên môi trường riêng. |
+| Cache danh mục/sản phẩm | Khả thi có điều kiện | Catalog chỉ 5 sản phẩm/3 categories; cần TTL/invalidation và test cập nhật sản phẩm. Không dùng shared cache cho đơn/giỏ/token của người khác. | So cache-hit/miss, freshness và tải mix thực tế; không kết luận cache giải quyết read p95 của history. |
+| Xóa giỏ đúng thời điểm sau checkout thành công | Khả thi, sửa correctness ưu tiên | userCarts lưu in-memory; handler checkout chỉ INSERT order rồi trả response. BUG-001 và 35.360 check failure mua hàng hỗ trợ lỗi. Đây là sửa nghiệp vụ, có thể thay hành vi giữ RAM nên baseline cũ không còn tương đương. | Fix trên nhánh riêng; functional retest, rồi so performance với cả logic/dataset ghi rõ. Không chỉ gọi GC để che giỏ còn dữ liệu. |
+| “Tăng VU từ 256 là chắc chắn SUT chịu được 40/s” | Không có bằng chứng | Stress/Spike thiếu VU đồng thời read p95 cao. Thêm VU có thể phát đủ offered load nhưng làm SUT chậm hơn và generator tiêu tốn RAM/CPU. | Tách generator khỏi SUT, cấp đủ VU sau preflight, giữ guards và đo lại; không suy capacity từ cấu hình. |
+| “Tăng timeout/bỏ assertion để đạt pass” | Không phải tối ưu được chấp nhận | Thay tiêu chí hoặc bỏ correctness che lỗi, không cải thiện xử lý. Hiện HTTP timeout 5s chưa bị vượt trong các run đã đo. | Giữ threshold và assertion; chỉ đổi timeout theo yêu cầu dịch vụ, công khai baseline mới. |
+| “RAM tăng chứng minh memory leak; restart định kỳ là cách sửa” | Không đủ cơ sở | Soak backend private median giảm, working set gần tương đương, dữ liệu/giỏ vẫn tăng; không có heap snapshots/GC traces. Restart còn làm SUT drop/reseed toàn DB. | Theo dõi dài hơn với heap/GC, data retention được xác định; không restart để che hiện tượng hoặc làm mất dữ liệu. |
+
+SQLite cần index phù hợp cho query planner; full table scan không tự chứng minh nguyên nhân của mọi spike latency. [SQLite Query Planning](https://sqlite.org/queryplanner.html)
+
+WAL cho phép reader/writer đồng thời tốt hơn trong một số tình huống, vẫn giới hạn một writer và cần quản lý checkpoint; không phải lựa chọn luôn nhanh hơn. [SQLite WAL](https://sqlite.org/wal.html)
+
+Thứ tự đề xuất: sửa correctness và giữ benchmark cũ để đối chiếu; profile SQL/event loop/I/O; thử index có kiểm soát; sau đó mới đánh giá WAL/cache/kiến trúc. Đây là kế hoạch kiểm chứng tương lai, không phải bằng chứng tối ưu thành công.

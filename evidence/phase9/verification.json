@@ -1,0 +1,149 @@
+{
+  "runs": [
+    {
+      "run": "calibration-20261129-2340",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 30,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": null,
+        "native_dropped_count": 0,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 11090.0,
+      "iterations": 1109.0,
+      "exit_code": 99,
+      "raw_sha256": "81425da3e10b5ebcad9224e0f18e45eb7493adc89e1d68c2d3877a9db582df9c"
+    },
+    {
+      "run": "load-20261130-0008",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 40,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": null,
+        "native_dropped_count": 0,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 30290.0,
+      "iterations": 3029.0,
+      "exit_code": 99,
+      "raw_sha256": "4ce6d4b05906249f835050b1d8eed9f9a7e9d98764ec96297e623bbbd366c98b"
+    },
+    {
+      "run": "smoke-20261129-2323",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 10,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": null,
+        "native_dropped_count": 0,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 50.0,
+      "iterations": 5.0,
+      "exit_code": 99,
+      "raw_sha256": "5cf4e807445f3e2d1dee48c20ea9f96afbef9f162762c38a2d9640ad1d335933"
+    },
+    {
+      "run": "soak-20261130-phase8-20",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 49,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": null,
+        "native_dropped_count": 0,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 158540.0,
+      "iterations": 15854.0,
+      "exit_code": 99,
+      "raw_sha256": "cfab508700f7f1febc10ee72c50ff2bed427cf0f9046264d7d89164875e11d0f"
+    },
+    {
+      "run": "spike-20261130-phase7",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 63,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": 76.0,
+        "native_dropped_count": 76,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 41230.0,
+      "iterations": 4123.0,
+      "exit_code": 99,
+      "raw_sha256": "a0f3a6963204975040ef9bc5673ac8f1eaea36f710b611a9a995292c5ee00161"
+    },
+    {
+      "run": "stress-20261130-phase6",
+      "checks": {
+        "raw_sha_matches_recorded_analysis": true,
+        "skill_counts_rates_match_native": true,
+        "matched_endpoint_distributions": 103,
+        "files_present": [
+          "summary.json",
+          "console.log",
+          "stderr.log",
+          "exit-code.txt",
+          "monitoring.csv",
+          "run-metadata.json"
+        ],
+        "raw_dropped_counter": 384.0,
+        "native_dropped_count": 384,
+        "raw_line_schema_validated_by_skill": true
+      },
+      "http_requests": 112400.0,
+      "iterations": 11240.0,
+      "exit_code": 99,
+      "raw_sha256": "0f234ef12e4bb71112cd45da331262dc34ee00cbe2016705e4bf887782f382ec"
+    }
+  ],
+  "skill_script_sha256": "e021c7d2d2807acd82fc00c096562d00d14e8d468b27c37dbbe41e3262885047",
+  "notes": [
+    "No request sent; all processing uses recorded files.",
+    "Missing raw dropped points are kept as null; native counters supply recorded zeros.",
+    "Historical documentation/source files may change between phases; raw hashes are verified against their recorded analyses.",
+    "Independent skill groups compare endpoint percentiles; aggregate read/write percentiles remain cross-checked against native summary, never averaged from endpoint p95."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "evidence\\phase8\\snapshots\\after-soak-20.sqlite",
+  "sqlite_library_version": "3.53.1",
+  "read_only": true,
+  "journal_mode": "delete",
+  "indexes": {
+    "users": [],
+    "orders": []
+  },
+  "query_plans": {
+    "login_by_email": [
+      [
+        2,
+        0,
+        216,
+        "SCAN users"
+      ]
+    ],
+    "order_history": [
+      [
+        3,
+        0,
+        216,
+        "SCAN orders"
+      ]
+    ]
+  }
+}

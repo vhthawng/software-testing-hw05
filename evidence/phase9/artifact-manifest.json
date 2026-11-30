@@ -1,0 +1,105 @@
+{
+  "purpose": "Phase 9 independent analysis and AI critique drafts; no new load",
+  "files": [
+    {
+      "path": "docs/ai-critique.md",
+      "bytes": 1977,
+      "sha256": "2a49a9a1be2ea54fffab97b7c8862a8823ee2d13614886514e61c8b9fcc4b110"
+    },
+    {
+      "path": "docs/phase9-misinterpretation-hunt.md",
+      "bytes": 6926,
+      "sha256": "0d29794d3377fea59cf69ef6541d90c7f0b3c6767d09bde67408984441e8b50b"
+    },
+    {
+      "path": "docs/phase9-optimization-review.md",
+      "bytes": 5750,
+      "sha256": "2cf890532fa536768b7dab8817e355a13765b7464da413e3675ae5cc530912e8"
+    },
+    {
+      "path": "docs/phase9-report.md",
+      "bytes": 12804,
+      "sha256": "bc0958f9ff8cd95c1a9857dd7b40c1340594840c8130f0fb9b0ce47f1ac07fc8"
+    },
+    {
+      "path": "evidence/phase9/artifact-integrity.json",
+      "bytes": 6337,
+      "sha256": "cc4c85b43ed44cf059f3225d7ce79fd590a7535fc842522804e07638ebd80672"
+    },
+    {
+      "path": "evidence/phase9/comparison.csv",
+      "bytes": 1561,
+      "sha256": "4aeb1a9ad0f50cc5edac9992d64dcfa70f61552479ebf03084998934b4fdb06c"
+    },
+    {
+      "path": "evidence/phase9/comparison.json",
+      "bytes": 4491,
+      "sha256": "9b570426209c1ac60a2a403065e3f2e9b21aa9c076e0ee2b3aac918824baf2f7"
+    },
+    {
+      "path": "evidence/phase9/endpoint-comparison.csv",
+      "bytes": 44950,
+      "sha256": "ac7a8801bd3d96b05f9ff4be1e229945fe64f888d1cb348f77a4f25de31eb10a"
+    },
+    {
+      "path": "evidence/phase9/independent/calibration-20261129-2340.json",
+      "bytes": 27220,
+      "sha256": "29abd420f3a19639d5e45143c6d8ed6033675e9d9691c788888103826a0d57a6"
+    },
+    {
+      "path": "evidence/phase9/independent/load-20261130-0008.json",
+      "bytes": 19160,
+      "sha256": "09d2b7be8ebaa7ab19de6b84441f350b8a1811fb0aa62065e3a8b036c783dea3"
+    },
+    {
+      "path": "evidence/phase9/independent/smoke-20261129-2323.json",
+      "bytes": 6343,
+      "sha256": "fb7c9c4a8c4313aea9850e5b7a51512be9722ec1f6f54b4ef6048c8681eab1db"
+    },
+    {
+      "path": "evidence/phase9/independent/soak-20261130-phase8-20.json",
+      "bytes": 22923,
+      "sha256": "85235850f97d06c3d9159c86b1be019cf7f98c77d4bb53c1ef858eccc260b858"
+    },
+    {
+      "path": "evidence/phase9/independent/spike-20261130-phase7.json",
+      "bytes": 28792,
+      "sha256": "12fb4c5463a22ce3e1335154f20a849a9efb5927c63b39226c4159a0bd4af893"
+    },
+    {
+      "path": "evidence/phase9/independent/stress-20261130-phase6.json",
+      "bytes": 45815,
+      "sha256": "168dfe4e87b89ccddc7919803245b3002ee5ec43c7679f8e4349ea1d9324ef0f"
+    },
+    {
+      "path": "evidence/phase9/provenance.json",
+      "bytes": 393,
+      "sha256": "a1842b74e56db859572c278a912e7985c8a623119e2b76951a8b458d72992758"
+    },
+    {
+      "path": "evidence/phase9/report/index.html",
+      "bytes": 1859,
+      "sha256": "89f4a17a0b1cb242c6e8be332762073d4b487c7d8c16667090fff693f3e352ea"
+    },
+    {
+      "path": "evidence/phase9/sqlite-inspection.json",
+      "bytes": 438,
+      "sha256": "1afbdf27c032808c7bb3578ae188cd789c5632d52a451b8c5b7fca9f6e618ec5"
+    },
+    {
+      "path": "evidence/phase9/verification.json",
+      "bytes": 4878,
+      "sha256": "bd58b83b4df19685015200135951b2b52319f3b0ed9cab16469fb111b2546a5b"
+    },
+    {
+      "path": "performance/tools/phase9_analysis.py",
+      "bytes": 6558,
+      "sha256": "30934c3280c0fa731be416d9577766eb5a2ab0906bbbd42c272d3b5b75d62097"
+    },
+    {
+      "path": "performance/tools/phase9_report.py",
+      "bytes": 16760,
+      "sha256": "8e2ea4d6b8c5cbe6048dfde225014bcbacd1fd578e8d94c4ff277aa39ebb3b31"
+    }
+  ]
+}

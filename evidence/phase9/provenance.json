@@ -1,0 +1,8 @@
+{
+  "parent_revision": "743d26552e2eea182ca9429ea560fb5297e0393f",
+  "source_sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "no_additional_sut_requests": true,
+  "independent_skill_population_matches": 295,
+  "immutable_source_artifacts_verified": 124,
+  "human_review_status": "New Phase 9 review/critique are AI drafts pending student review; existing 39 verdicts preserved"
+}

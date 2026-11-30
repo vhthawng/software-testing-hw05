@@ -1,0 +1,268 @@
+{
+  "source": "D:\\university\\software-testing\\HW05\\results\\smoke-20261129-2323\\raw.ndjson",
+  "source_sha256": "5cf4e807445f3e2d1dee48c20ea9f96afbef9f162762c38a2d9640ad1d335933",
+  "selection": {
+    "tags": {},
+    "start_inclusive": null,
+    "end_exclusive": null,
+    "window_seconds": null
+  },
+  "percentile_method": "linear interpolation at (n-1)*p",
+  "matched_points": 730,
+  "latency_all_responses": {
+    "n": 50,
+    "min_ms": 0.5425,
+    "avg_ms": 4.804253999999999,
+    "p50_ms": 2.2688,
+    "p95_ms": 15.414214999999986,
+    "p99_ms": 25.71340899999997,
+    "max_ms": 33.032
+  },
+  "latency_groups": [
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.1727,
+        "avg_ms": 1.3588,
+        "p50_ms": 1.2378,
+        "p95_ms": 1.63558,
+        "p99_ms": 1.660396,
+        "max_ms": 1.6666
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 0.5425,
+        "avg_ms": 1.10668,
+        "p50_ms": 0.9979,
+        "p95_ms": 1.86458,
+        "p99_ms": 1.9475559999999998,
+        "max_ms": 1.9683
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.3714,
+        "avg_ms": 2.17076,
+        "p50_ms": 2.1883,
+        "p95_ms": 2.6279399999999997,
+        "p99_ms": 2.666468,
+        "max_ms": 2.6761
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.8965,
+        "avg_ms": 2.44482,
+        "p50_ms": 2.463,
+        "p95_ms": 2.92284,
+        "p99_ms": 2.938488,
+        "max_ms": 2.9424
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.5929,
+        "avg_ms": 1.72914,
+        "p50_ms": 1.6852,
+        "p95_ms": 1.88436,
+        "p99_ms": 1.904232,
+        "max_ms": 1.9092
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.7795,
+        "avg_ms": 2.4216,
+        "p50_ms": 2.169,
+        "p95_ms": 3.1447599999999998,
+        "p99_ms": 3.192392,
+        "max_ms": 3.2043
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 5,
+        "min_ms": 1.9753,
+        "avg_ms": 2.5663,
+        "p50_ms": 2.3547,
+        "p95_ms": 3.4082600000000003,
+        "p99_ms": 3.568932,
+        "max_ms": 3.6091
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 5,
+        "min_ms": 11.872,
+        "avg_ms": 14.521139999999999,
+        "p50_ms": 12.8681,
+        "p95_ms": 17.97636,
+        "p99_ms": 18.072152,
+        "max_ms": 18.0961
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 5,
+        "min_ms": 2.2501,
+        "avg_ms": 3.2801400000000003,
+        "p50_ms": 3.032,
+        "p95_ms": 4.9984,
+        "p99_ms": 5.3344000000000005,
+        "max_ms": 5.4184
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "smoke",
+      "phase": "smoke",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 5,
+        "min_ms": 11.6653,
+        "avg_ms": 16.44316,
+        "p50_ms": 12.6078,
+        "p95_ms": 28.970239999999997,
+        "p99_ms": 32.219648,
+        "max_ms": 33.032
+      },
+      "tail_sample_warning": true
+    }
+  ],
+  "status_from_duration_samples": {
+    "200": 50
+  },
+  "http_requests": 50.0,
+  "http_rps": null,
+  "http_failure": {
+    "n": 50,
+    "nonzero": 0,
+    "rate": 0.0
+  },
+  "check_success": {
+    "n": 175,
+    "nonzero": 170,
+    "rate": 0.9714285714285714
+  },
+  "completed_iterations": 5.0,
+  "completed_iterations_per_second": null,
+  "dropped_iterations": null,
+  "custom_metrics": {
+    "workflow_started": {
+      "type": "counter",
+      "count": 5.0,
+      "per_second": null
+    },
+    "purchase_completed": {
+      "type": "counter",
+      "count": 5.0,
+      "per_second": null
+    },
+    "script_errors": {
+      "type": "counter",
+      "count": 0.0,
+      "per_second": null
+    },
+    "dataset_errors": {
+      "type": "counter",
+      "count": 0.0,
+      "per_second": null
+    },
+    "purchase_completion_rate": {
+      "type": "rate",
+      "samples": {
+        "n": 5,
+        "nonzero": 5,
+        "rate": 1.0
+      }
+    },
+    "business_correct_rate": {
+      "type": "rate",
+      "samples": {
+        "n": 5,
+        "nonzero": 0,
+        "rate": 0.0
+      }
+    },
+    "workflow_duration": {
+      "type": "trend_ms",
+      "distribution": {
+        "n": 5,
+        "min_ms": 3516,
+        "avg_ms": 3966.4,
+        "p50_ms": 3980.0,
+        "p95_ms": 4493.6,
+        "p99_ms": 4592.32,
+        "max_ms": 4617
+      },
+      "tail_sample_warning": true
+    }
+  },
+  "warnings": [
+    "This output does not evaluate thresholds or establish run completeness.",
+    "Latency includes all matching responses, including errors; timestamps are metric emission times.",
+    "Rates per second omitted: supply the actual measurement start and end.",
+    "Fewer than 100 latency samples: tail percentiles may be unstable."
+  ]
+}

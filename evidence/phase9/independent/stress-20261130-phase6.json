@@ -1,0 +1,1848 @@
+{
+  "source": "D:\\university\\software-testing\\HW05\\results\\stress-20261130-phase6\\raw.ndjson",
+  "source_sha256": "0f234ef12e4bb71112cd45da331262dc34ee00cbe2016705e4bf887782f382ec",
+  "selection": {
+    "tags": {},
+    "start_inclusive": null,
+    "end_exclusive": null,
+    "window_seconds": null
+  },
+  "percentile_method": "linear interpolation at (n-1)*p",
+  "matched_points": 1552886,
+  "latency_all_responses": {
+    "n": 112400,
+    "min_ms": 0,
+    "avg_ms": 109.91642162366549,
+    "p50_ms": 15.98325,
+    "p95_ms": 505.6273,
+    "p99_ms": 661.9292589999999,
+    "max_ms": 918.401
+  },
+  "latency_groups": [
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 280,
+        "min_ms": 0.5224,
+        "avg_ms": 1.4044792857142858,
+        "p50_ms": 1.18405,
+        "p95_ms": 2.2422450000000014,
+        "p99_ms": 9.76694999999999,
+        "max_ms": 11.0907
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 285,
+        "min_ms": 0.5124,
+        "avg_ms": 1.3116280701754386,
+        "p50_ms": 1.208,
+        "p95_ms": 2.07594,
+        "p99_ms": 2.962200000000002,
+        "max_ms": 3.2533
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 294,
+        "min_ms": 0.5264,
+        "avg_ms": 2.7568996598639455,
+        "p50_ms": 1.9088,
+        "p95_ms": 9.405259999999966,
+        "p99_ms": 16.014182999999992,
+        "max_ms": 25.4531
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 280,
+        "min_ms": 0.5311,
+        "avg_ms": 3.36902,
+        "p50_ms": 1.9843000000000002,
+        "p95_ms": 11.931945,
+        "p99_ms": 14.416383999999988,
+        "max_ms": 24.339
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 294,
+        "min_ms": 0.526,
+        "avg_ms": 2.09246768707483,
+        "p50_ms": 1.5660500000000002,
+        "p95_ms": 4.773344999999938,
+        "p99_ms": 12.976329999999992,
+        "max_ms": 18.112
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 289,
+        "min_ms": 0.5385,
+        "avg_ms": 2.924246366782007,
+        "p50_ms": 1.9749,
+        "p95_ms": 10.444259999999991,
+        "p99_ms": 17.217648,
+        "max_ms": 23.9979
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 285,
+        "min_ms": 0.5213,
+        "avg_ms": 1.847675438596491,
+        "p50_ms": 1.7966,
+        "p95_ms": 2.559100000000001,
+        "p99_ms": 3.232248000000006,
+        "max_ms": 13.5729
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 280,
+        "min_ms": 4.1849,
+        "avg_ms": 14.771085357142859,
+        "p50_ms": 13.4756,
+        "p95_ms": 21.86717,
+        "p99_ms": 27.138630999999904,
+        "max_ms": 32.2279
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 297,
+        "min_ms": 0.56,
+        "avg_ms": 3.3067094276094275,
+        "p50_ms": 2.5252,
+        "p95_ms": 8.461659999999991,
+        "p99_ms": 17.238912000000045,
+        "max_ms": 33.5551
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "baseline",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 299,
+        "min_ms": 1.1454,
+        "avg_ms": 14.346615719063546,
+        "p50_ms": 13.0719,
+        "p95_ms": 22.219569999999997,
+        "p99_ms": 26.461425999999975,
+        "max_ms": 40.2026
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "drain",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 1,
+        "min_ms": 1.5616,
+        "avg_ms": 1.5616,
+        "p50_ms": 1.5616,
+        "p95_ms": 1.5616,
+        "p99_ms": 1.5616,
+        "max_ms": 1.5616
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "drain",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 1,
+        "min_ms": 3.0248,
+        "avg_ms": 3.0248,
+        "p50_ms": 3.0248,
+        "p95_ms": 3.0248,
+        "p99_ms": 3.0248,
+        "max_ms": 3.0248
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "drain",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 1,
+        "min_ms": 21.6498,
+        "avg_ms": 21.6498,
+        "p50_ms": 21.6498,
+        "p95_ms": 21.6498,
+        "p99_ms": 21.6498,
+        "max_ms": 21.6498
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 1198,
+        "min_ms": 0,
+        "avg_ms": 1.5831292153589316,
+        "p50_ms": 1.15035,
+        "p95_ms": 2.7316899999999977,
+        "p99_ms": 11.365201999999996,
+        "max_ms": 19.9871
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 1201,
+        "min_ms": 0,
+        "avg_ms": 1.270686427976686,
+        "p50_ms": 1.1387,
+        "p95_ms": 2.015,
+        "p99_ms": 2.7424,
+        "max_ms": 13.8537
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 1200,
+        "min_ms": 0,
+        "avg_ms": 3.469837583333333,
+        "p50_ms": 1.9641,
+        "p95_ms": 11.874959999999996,
+        "p99_ms": 17.121494,
+        "max_ms": 29.5679
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 1198,
+        "min_ms": 0.52,
+        "avg_ms": 5.125396076794658,
+        "p50_ms": 2.2634,
+        "p95_ms": 14.016949999999978,
+        "p99_ms": 23.978025999999993,
+        "max_ms": 36.7135
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 1200,
+        "min_ms": 0,
+        "avg_ms": 2.4167953333333334,
+        "p50_ms": 1.5695999999999999,
+        "p95_ms": 11.448804999999997,
+        "p99_ms": 15.680262999999991,
+        "max_ms": 31.3323
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 1198,
+        "min_ms": 0.5147,
+        "avg_ms": 3.6996157762938227,
+        "p50_ms": 2.01585,
+        "p95_ms": 12.77032499999998,
+        "p99_ms": 21.004591999999988,
+        "max_ms": 48.0046
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 1200,
+        "min_ms": 0,
+        "avg_ms": 1.7591705000000002,
+        "p50_ms": 1.66345,
+        "p95_ms": 2.59208,
+        "p99_ms": 5.907164999999987,
+        "max_ms": 14.4009
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 1198,
+        "min_ms": 2.2179,
+        "avg_ms": 14.142345659432387,
+        "p50_ms": 12.8025,
+        "p95_ms": 22.930034999999997,
+        "p99_ms": 32.592383999999996,
+        "max_ms": 36.9608
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 1200,
+        "min_ms": 0.5284,
+        "avg_ms": 4.384163,
+        "p50_ms": 2.71425,
+        "p95_ms": 13.75255,
+        "p99_ms": 22.290161999999995,
+        "max_ms": 30.9648
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_2x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 1200,
+        "min_ms": 1.1256,
+        "avg_ms": 12.862454,
+        "p50_ms": 12.0543,
+        "p95_ms": 21.050134999999997,
+        "p99_ms": 25.004214999999995,
+        "max_ms": 35.791
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 2395,
+        "min_ms": 0,
+        "avg_ms": 2.985947849686848,
+        "p50_ms": 1.4757,
+        "p95_ms": 11.935739999999997,
+        "p99_ms": 20.785555999999993,
+        "max_ms": 31.6034
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 2399,
+        "min_ms": 0,
+        "avg_ms": 1.7393729053772407,
+        "p50_ms": 1.235,
+        "p95_ms": 3.75652,
+        "p99_ms": 12.414783999999996,
+        "max_ms": 23.9232
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 2400,
+        "min_ms": 0.5127,
+        "avg_ms": 6.577191,
+        "p50_ms": 2.9769,
+        "p95_ms": 22.205245,
+        "p99_ms": 32.11601799999991,
+        "max_ms": 53.6256
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 2395,
+        "min_ms": 0,
+        "avg_ms": 10.154316617954072,
+        "p50_ms": 8.4755,
+        "p95_ms": 27.636999999999997,
+        "p99_ms": 38.92632599999998,
+        "max_ms": 64.329
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 2400,
+        "min_ms": 0,
+        "avg_ms": 4.934672625,
+        "p50_ms": 1.99005,
+        "p95_ms": 18.076219999999985,
+        "p99_ms": 29.82161499999993,
+        "max_ms": 50.3614
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 2399,
+        "min_ms": 0.5181,
+        "avg_ms": 7.3283899124635274,
+        "p50_ms": 3.3698,
+        "p95_ms": 23.43919,
+        "p99_ms": 34.672928,
+        "max_ms": 58.06
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 2399,
+        "min_ms": 0,
+        "avg_ms": 2.3926168820341807,
+        "p50_ms": 1.656,
+        "p95_ms": 8.111609999999997,
+        "p99_ms": 13.474205999999999,
+        "max_ms": 33.2933
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 2395,
+        "min_ms": 2.9992,
+        "avg_ms": 17.145596200417536,
+        "p50_ms": 14.0197,
+        "p95_ms": 31.917749999999998,
+        "p99_ms": 42.501941999999985,
+        "max_ms": 58.0926
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 2401,
+        "min_ms": 0.515,
+        "avg_ms": 8.513275510204082,
+        "p50_ms": 4.449,
+        "p95_ms": 25.0777,
+        "p99_ms": 39.0736,
+        "max_ms": 56.2103
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_4x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 2400,
+        "min_ms": 0.5502,
+        "avg_ms": 14.725502624999999,
+        "p50_ms": 12.51905,
+        "p95_ms": 26.065335,
+        "p99_ms": 38.466754999999935,
+        "max_ms": 60.5561
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 4378,
+        "min_ms": 0.8778,
+        "avg_ms": 108.5609297852901,
+        "p50_ms": 102.6317,
+        "p95_ms": 222.8725,
+        "p99_ms": 273.890745,
+        "max_ms": 410.3121
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 4430,
+        "min_ms": 0.5131,
+        "avg_ms": 87.69265406320542,
+        "p50_ms": 76.5789,
+        "p95_ms": 191.79711500000002,
+        "p99_ms": 246.45703100000003,
+        "max_ms": 321.4049
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 4466,
+        "min_ms": 0.926,
+        "avg_ms": 277.4074579041648,
+        "p50_ms": 237.89069999999998,
+        "p95_ms": 590.4682250000001,
+        "p99_ms": 721.6646050000018,
+        "max_ms": 844.6426
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 4374,
+        "min_ms": 3.2723,
+        "avg_ms": 353.59463968907176,
+        "p50_ms": 342.1494,
+        "p95_ms": 646.1270849999999,
+        "p99_ms": 761.0416199999988,
+        "max_ms": 882.8991
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 4469,
+        "min_ms": 0.5366,
+        "avg_ms": 272.33384390243907,
+        "p50_ms": 235.1823,
+        "p95_ms": 580.6802999999986,
+        "p99_ms": 672.4932639999992,
+        "max_ms": 826.0314
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 4456,
+        "min_ms": 0.5189,
+        "avg_ms": 276.8433672800718,
+        "p50_ms": 234.59145,
+        "p95_ms": 614.35865,
+        "p99_ms": 736.0047099999999,
+        "max_ms": 869.6493
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 4422,
+        "min_ms": 0.544,
+        "avg_ms": 110.04718604703754,
+        "p50_ms": 95.0803,
+        "p95_ms": 246.25455999999994,
+        "p99_ms": 310.4470029999999,
+        "max_ms": 400.6303
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 4369,
+        "min_ms": 7.8042,
+        "avg_ms": 343.23154916456855,
+        "p50_ms": 320.4585,
+        "p95_ms": 657.80086,
+        "p99_ms": 779.5569159999997,
+        "max_ms": 909.3618
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 4459,
+        "min_ms": 0.989,
+        "avg_ms": 307.6828516259251,
+        "p50_ms": 275.7837,
+        "p95_ms": 628.2561999999999,
+        "p99_ms": 755.880792,
+        "max_ms": 918.401
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "plateau_8x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 4454,
+        "min_ms": 7.5169,
+        "avg_ms": 312.7070505388415,
+        "p50_ms": 283.27355,
+        "p95_ms": 633.0853599999997,
+        "p99_ms": 756.0056290000014,
+        "max_ms": 873.2829
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 206,
+        "min_ms": 0.5134,
+        "avg_ms": 1.495479126213592,
+        "p50_ms": 1.211,
+        "p95_ms": 2.4214,
+        "p99_ms": 10.372024999999962,
+        "max_ms": 11.6331
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 209,
+        "min_ms": 0.5126,
+        "avg_ms": 1.2653813397129186,
+        "p50_ms": 1.1584,
+        "p95_ms": 1.88206,
+        "p99_ms": 2.652519999999994,
+        "max_ms": 4.66
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 220,
+        "min_ms": 0.5748,
+        "avg_ms": 2.9436327272727274,
+        "p50_ms": 1.89715,
+        "p95_ms": 11.248769999999997,
+        "p99_ms": 13.797083000000002,
+        "max_ms": 21.2703
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 206,
+        "min_ms": 0.5276,
+        "avg_ms": 4.264534466019417,
+        "p50_ms": 2.0492,
+        "p95_ms": 12.959475,
+        "p99_ms": 22.565189999999994,
+        "max_ms": 24.6419
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 220,
+        "min_ms": 0.5412,
+        "avg_ms": 2.2172377272727273,
+        "p50_ms": 1.52645,
+        "p95_ms": 11.448414999999999,
+        "p99_ms": 14.003044000000001,
+        "max_ms": 21.9814
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 217,
+        "min_ms": 0.3792,
+        "avg_ms": 2.70416866359447,
+        "p50_ms": 1.8584,
+        "p95_ms": 9.981619999999998,
+        "p99_ms": 12.931220000000001,
+        "max_ms": 14.2436
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 210,
+        "min_ms": 0,
+        "avg_ms": 1.6411495238095237,
+        "p50_ms": 1.6545999999999998,
+        "p95_ms": 2.246755,
+        "p99_ms": 2.6195239999999997,
+        "max_ms": 3.725
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 206,
+        "min_ms": 6.9561,
+        "avg_ms": 13.748716019417477,
+        "p50_ms": 12.83825,
+        "p95_ms": 20.02195,
+        "p99_ms": 25.25308999999999,
+        "max_ms": 28.237
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 223,
+        "min_ms": 0.5415,
+        "avg_ms": 3.7968497757847532,
+        "p50_ms": 2.5311,
+        "p95_ms": 13.01884999999999,
+        "p99_ms": 21.36196,
+        "max_ms": 28.3697
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_2x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 225,
+        "min_ms": 3.1013,
+        "avg_ms": 13.33166222222222,
+        "p50_ms": 12.3295,
+        "p95_ms": 20.14941999999999,
+        "p99_ms": 26.461639999999996,
+        "max_ms": 28.4583
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 413,
+        "min_ms": 0,
+        "avg_ms": 2.2358627118644065,
+        "p50_ms": 1.332,
+        "p95_ms": 10.439179999999999,
+        "p99_ms": 13.589467999999997,
+        "max_ms": 21.3289
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 419,
+        "min_ms": 0,
+        "avg_ms": 1.644463723150358,
+        "p50_ms": 1.2232,
+        "p95_ms": 2.8221899999999986,
+        "p99_ms": 11.139701999999998,
+        "max_ms": 30.8667
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 439,
+        "min_ms": 0,
+        "avg_ms": 5.188415261958998,
+        "p50_ms": 2.1387,
+        "p95_ms": 19.36474,
+        "p99_ms": 35.233314000000014,
+        "max_ms": 41.9969
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 413,
+        "min_ms": 0,
+        "avg_ms": 8.115266101694916,
+        "p50_ms": 3.6542,
+        "p95_ms": 23.572039999999998,
+        "p99_ms": 37.491527999999995,
+        "max_ms": 44.1407
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 439,
+        "min_ms": 0.5248,
+        "avg_ms": 3.5683002277904325,
+        "p50_ms": 1.6701,
+        "p95_ms": 13.662379999999963,
+        "p99_ms": 25.926436000000002,
+        "max_ms": 35.6826
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 430,
+        "min_ms": 0.5187,
+        "avg_ms": 5.00694511627907,
+        "p50_ms": 2.141,
+        "p95_ms": 18.891634999999933,
+        "p99_ms": 35.81148199999997,
+        "max_ms": 47.0369
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 419,
+        "min_ms": 0.5263,
+        "avg_ms": 2.1889744630071597,
+        "p50_ms": 1.7096,
+        "p95_ms": 5.220189999999997,
+        "p99_ms": 11.560323999999998,
+        "max_ms": 18.4615
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 413,
+        "min_ms": 1.061,
+        "avg_ms": 15.68414818401937,
+        "p50_ms": 13.0274,
+        "p95_ms": 31.242119999999993,
+        "p99_ms": 39.829384,
+        "max_ms": 55.6842
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 443,
+        "min_ms": 0.5817,
+        "avg_ms": 6.259013995485327,
+        "p50_ms": 3.0617,
+        "p95_ms": 22.223429999999983,
+        "p99_ms": 33.52725599999998,
+        "max_ms": 45.2119
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_4x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 450,
+        "min_ms": 1.1026,
+        "avg_ms": 13.802091777777779,
+        "p50_ms": 12.18345,
+        "p95_ms": 22.276069999999994,
+        "p99_ms": 33.251732999999994,
+        "max_ms": 53.6586
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 807,
+        "min_ms": 0,
+        "avg_ms": 10.401509417596033,
+        "p50_ms": 6.1093,
+        "p95_ms": 33.15373,
+        "p99_ms": 47.73761399999995,
+        "max_ms": 70.8166
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 829,
+        "min_ms": 0.5085,
+        "avg_ms": 7.298890591073583,
+        "p50_ms": 2.1994,
+        "p95_ms": 27.281779999999998,
+        "p99_ms": 42.05379200000003,
+        "max_ms": 97.2844
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 875,
+        "min_ms": 0.5336,
+        "avg_ms": 28.19876297142857,
+        "p50_ms": 15.8367,
+        "p95_ms": 93.57635999999998,
+        "p99_ms": 144.93085,
+        "max_ms": 168.3607
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 812,
+        "min_ms": 0,
+        "avg_ms": 34.33814002463054,
+        "p50_ms": 26.19575,
+        "p95_ms": 92.290505,
+        "p99_ms": 140.262893,
+        "max_ms": 173.6484
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 869,
+        "min_ms": 0,
+        "avg_ms": 26.791886075949368,
+        "p50_ms": 13.9529,
+        "p95_ms": 87.0355,
+        "p99_ms": 142.79909599999982,
+        "max_ms": 176.7288
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 856,
+        "min_ms": 0.5259,
+        "avg_ms": 30.289606191588785,
+        "p50_ms": 18.34525,
+        "p95_ms": 93.1711,
+        "p99_ms": 157.35196500000006,
+        "max_ms": 212.2256
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 837,
+        "min_ms": 0,
+        "avg_ms": 9.82896081242533,
+        "p50_ms": 3.6131,
+        "p95_ms": 35.325579999999995,
+        "p99_ms": 49.59453999999998,
+        "max_ms": 96.2709
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 819,
+        "min_ms": 4.8987,
+        "avg_ms": 38.414978754578755,
+        "p50_ms": 27.7229,
+        "p95_ms": 95.71528999999997,
+        "p99_ms": 153.3600799999995,
+        "max_ms": 185.2476
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 887,
+        "min_ms": 0.5224,
+        "avg_ms": 31.467495490417136,
+        "p50_ms": 20.448,
+        "p95_ms": 97.76894999999998,
+        "p99_ms": 144.45068999999998,
+        "max_ms": 194.878
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_8x",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 900,
+        "min_ms": 0.546,
+        "avg_ms": 33.32113511111111,
+        "p50_ms": 21.10155,
+        "p95_ms": 88.1748,
+        "p99_ms": 141.65177999999995,
+        "max_ms": 192.3658
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 93,
+        "min_ms": 0.5274,
+        "avg_ms": 1.6487548387096775,
+        "p50_ms": 1.1268,
+        "p95_ms": 2.8518199999999934,
+        "p99_ms": 12.153003999999996,
+        "max_ms": 15.1258
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 91,
+        "min_ms": 0.5067,
+        "avg_ms": 1.1556131868131867,
+        "p50_ms": 1.1398,
+        "p95_ms": 1.66065,
+        "p99_ms": 1.9105199999999987,
+        "max_ms": 2.1375
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 79,
+        "min_ms": 0.8834,
+        "avg_ms": 3.01840253164557,
+        "p50_ms": 1.9488,
+        "p95_ms": 11.775009999999998,
+        "p99_ms": 13.191029999999996,
+        "max_ms": 15.9222
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 93,
+        "min_ms": 0.5311,
+        "avg_ms": 3.4300720430107523,
+        "p50_ms": 2.6898,
+        "p95_ms": 12.944339999999993,
+        "p99_ms": 15.252847999999998,
+        "max_ms": 15.9043
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 79,
+        "min_ms": 0.5277,
+        "avg_ms": 1.9344848101265821,
+        "p50_ms": 1.4529,
+        "p95_ms": 3.1649399999999996,
+        "p99_ms": 13.469181999999998,
+        "max_ms": 14.3803
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 84,
+        "min_ms": 0.8076,
+        "avg_ms": 2.3775845238095235,
+        "p50_ms": 1.97405,
+        "p95_ms": 4.656124999999991,
+        "p99_ms": 13.81892500000001,
+        "max_ms": 19.2077
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 91,
+        "min_ms": 0.8459,
+        "avg_ms": 1.700901098901099,
+        "p50_ms": 1.6592,
+        "p95_ms": 2.3449999999999998,
+        "p99_ms": 3.289339999999997,
+        "max_ms": 3.7658
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 93,
+        "min_ms": 1.4349,
+        "avg_ms": 14.280298924731182,
+        "p50_ms": 13.1593,
+        "p95_ms": 20.60662,
+        "p99_ms": 24.793615999999997,
+        "max_ms": 26.459
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 77,
+        "min_ms": 1.0465,
+        "avg_ms": 4.375225974025974,
+        "p50_ms": 3.9363,
+        "p95_ms": 11.697,
+        "p99_ms": 14.638287999999962,
+        "max_ms": 20.2556
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_down",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 75,
+        "min_ms": 7.5385,
+        "avg_ms": 13.230518666666667,
+        "p50_ms": 12.4891,
+        "p95_ms": 19.057579999999998,
+        "p99_ms": 22.049478000000004,
+        "max_ms": 22.7194
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 857,
+        "min_ms": 0.5218,
+        "avg_ms": 65.4016105017503,
+        "p50_ms": 33.9537,
+        "p95_ms": 191.68189999999998,
+        "p99_ms": 320.85267199999964,
+        "max_ms": 350.0375
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 772,
+        "min_ms": 0.5159,
+        "avg_ms": 46.008367098445596,
+        "p50_ms": 9.93235,
+        "p95_ms": 187.1957649999999,
+        "p99_ms": 256.647221999996,
+        "max_ms": 350.6077
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 666,
+        "min_ms": 0,
+        "avg_ms": 121.45631426426426,
+        "p50_ms": 20.69045,
+        "p95_ms": 535.9226,
+        "p99_ms": 705.665125,
+        "max_ms": 876.6386
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 857,
+        "min_ms": 0.5238,
+        "avg_ms": 220.66383115519253,
+        "p50_ms": 89.1139,
+        "p95_ms": 645.96852,
+        "p99_ms": 697.98132,
+        "max_ms": 819.814
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 669,
+        "min_ms": 0.5253,
+        "avg_ms": 113.50980284005978,
+        "p50_ms": 16.5889,
+        "p95_ms": 537.1270200000002,
+        "p99_ms": 645.1131240000001,
+        "max_ms": 699.4575
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 709,
+        "min_ms": 0.6017,
+        "avg_ms": 123.89447503526092,
+        "p50_ms": 20.938,
+        "p95_ms": 617.1316000000002,
+        "p99_ms": 785.9264279999994,
+        "max_ms": 866.8756
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 772,
+        "min_ms": 0.5202,
+        "avg_ms": 55.13486088082902,
+        "p50_ms": 12.27025,
+        "p95_ms": 236.89660999999987,
+        "p99_ms": 294.3084249999998,
+        "max_ms": 392.5111
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 856,
+        "min_ms": 1.066,
+        "avg_ms": 217.66154602803738,
+        "p50_ms": 83.11735,
+        "p95_ms": 666.1339,
+        "p99_ms": 826.3238050000001,
+        "max_ms": 884.9125
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 652,
+        "min_ms": 0.5096,
+        "avg_ms": 150.69162714723927,
+        "p50_ms": 37.1652,
+        "p95_ms": 573.6368099999999,
+        "p99_ms": 762.8343140000001,
+        "max_ms": 832.2621
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "ramp_recovery",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 637,
+        "min_ms": 3.0287,
+        "avg_ms": 169.98370141287282,
+        "p50_ms": 47.4133,
+        "p95_ms": 591.3488999999997,
+        "p99_ms": 694.3185679999999,
+        "max_ms": 739.0328
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/cart after",
+      "method": "GET",
+      "latency": {
+        "n": 612,
+        "min_ms": 0,
+        "avg_ms": 1.3892504901960785,
+        "p50_ms": 1.16385,
+        "p95_ms": 2.1080149999999946,
+        "p99_ms": 10.145701999999991,
+        "max_ms": 12.569
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/cart before",
+      "method": "GET",
+      "latency": {
+        "n": 605,
+        "min_ms": 0.5168,
+        "avg_ms": 1.2408390082644627,
+        "p50_ms": 1.1623,
+        "p95_ms": 1.8735399999999993,
+        "p99_ms": 2.301952000000001,
+        "max_ms": 12.2548
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/categories",
+      "method": "GET",
+      "latency": {
+        "n": 601,
+        "min_ms": 0.5667,
+        "avg_ms": 2.881602495840266,
+        "p50_ms": 1.9188,
+        "p95_ms": 11.5775,
+        "p99_ms": 18.6351,
+        "max_ms": 24.6259
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/orders/my-orders",
+      "method": "GET",
+      "latency": {
+        "n": 611,
+        "min_ms": 0,
+        "avg_ms": 3.9281631751227497,
+        "p50_ms": 2.7904,
+        "p95_ms": 12.52275,
+        "p99_ms": 14.502639999999992,
+        "max_ms": 25.7142
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/products",
+      "method": "GET",
+      "latency": {
+        "n": 601,
+        "min_ms": 0,
+        "avg_ms": 1.9702627287853576,
+        "p50_ms": 1.5113,
+        "p95_ms": 3.691,
+        "p99_ms": 14.1562,
+        "max_ms": 20.9295
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "read",
+      "name": "GET /api/products/:id",
+      "method": "GET",
+      "latency": {
+        "n": 602,
+        "min_ms": 0.55,
+        "avg_ms": 2.81687292358804,
+        "p50_ms": 1.9910999999999999,
+        "p95_ms": 10.464834999999987,
+        "p99_ms": 16.653303,
+        "max_ms": 28.6183
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "write",
+      "name": "POST /api/cart",
+      "method": "POST",
+      "latency": {
+        "n": 605,
+        "min_ms": 0,
+        "avg_ms": 1.775820826446281,
+        "p50_ms": 1.7145,
+        "p95_ms": 2.4064999999999994,
+        "p99_ms": 3.751436000000004,
+        "max_ms": 12.0036
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "write",
+      "name": "POST /api/checkout",
+      "method": "POST",
+      "latency": {
+        "n": 610,
+        "min_ms": 1.2913,
+        "avg_ms": 14.338655901639344,
+        "p50_ms": 13.189900000000002,
+        "p95_ms": 22.11246999999999,
+        "p99_ms": 26.517523999999998,
+        "max_ms": 32.8373
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "write",
+      "name": "POST /api/login",
+      "method": "POST",
+      "latency": {
+        "n": 601,
+        "min_ms": 0.5408,
+        "avg_ms": 4.657223460898503,
+        "p50_ms": 3.7797,
+        "p95_ms": 13.7045,
+        "p99_ms": 20.0276,
+        "max_ms": 29.9229
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "scenario": "stress",
+      "phase": "recovery",
+      "operation": "write",
+      "name": "POST /api/register",
+      "method": "POST",
+      "latency": {
+        "n": 600,
+        "min_ms": 0.6023,
+        "avg_ms": 13.649370666666668,
+        "p50_ms": 12.5208,
+        "p95_ms": 20.308409999999988,
+        "p99_ms": 25.878426999999984,
+        "max_ms": 35.3448
+      },
+      "tail_sample_warning": false
+    }
+  ],
+  "status_from_duration_samples": {
+    "200": 112400
+  },
+  "http_requests": 112400.0,
+  "http_rps": null,
+  "http_failure": {
+    "n": 112400,
+    "nonzero": 0,
+    "rate": 0.0
+  },
+  "check_success": {
+    "n": 393400,
+    "nonzero": 382160,
+    "rate": 0.9714285714285714
+  },
+  "completed_iterations": 11240.0,
+  "completed_iterations_per_second": null,
+  "dropped_iterations": 384.0,
+  "custom_metrics": {
+    "workflow_started": {
+      "type": "counter",
+      "count": 11240.0,
+      "per_second": null
+    },
+    "purchase_completed": {
+      "type": "counter",
+      "count": 11240.0,
+      "per_second": null
+    },
+    "script_errors": {
+      "type": "counter",
+      "count": 0.0,
+      "per_second": null
+    },
+    "dataset_errors": {
+      "type": "counter",
+      "count": 0.0,
+      "per_second": null
+    },
+    "purchase_completion_rate": {
+      "type": "rate",
+      "samples": {
+        "n": 11240,
+        "nonzero": 11240,
+        "rate": 1.0
+      }
+    },
+    "business_correct_rate": {
+      "type": "rate",
+      "samples": {
+        "n": 11240,
+        "nonzero": 0,
+        "rate": 0.0
+      }
+    },
+    "workflow_duration": {
+      "type": "trend_ms",
+      "distribution": {
+        "n": 11240,
+        "min_ms": 3418,
+        "avg_ms": 5110.069483985765,
+        "p50_ms": 4385.0,
+        "p95_ms": 7055.0,
+        "p99_ms": 7467.610000000001,
+        "max_ms": 8244
+      },
+      "tail_sample_warning": false
+    }
+  },
+  "warnings": [
+    "This output does not evaluate thresholds or establish run completeness.",
+    "Latency includes all matching responses, including errors; timestamps are metric emission times.",
+    "Rates per second omitted: supply the actual measurement start and end."
+  ]
+}

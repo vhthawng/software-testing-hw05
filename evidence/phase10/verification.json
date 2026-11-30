@@ -1,0 +1,70 @@
+{
+  "scope": "Static configuration inspect and document links only; no HTTP, no test execution, no backend reset",
+  "scenario": {
+    "executor": "constant-arrival-rate",
+    "startTime": null,
+    "gracefulStop": "30s",
+    "env": null,
+    "exec": null,
+    "tags": null,
+    "rate": 1,
+    "timeUnit": "1s",
+    "duration": "2m0s",
+    "preAllocatedVUs": 8,
+    "maxVUs": 16
+  },
+  "thresholds": {
+    "business_correct_rate": [
+      "rate==1"
+    ],
+    "dataset_errors": [
+      "count==0"
+    ],
+    "dropped_iterations": [
+      "count==0"
+    ],
+    "http_req_duration": [
+      "p(99)<=1500"
+    ],
+    "http_req_duration{phase:measurement,operation:read}": [
+      "p(95)<=300"
+    ],
+    "http_req_duration{phase:measurement,operation:write}": [
+      "p(95)<=800"
+    ],
+    "http_req_failed": [
+      "rate<=0.01"
+    ],
+    "http_req_failed{phase:measurement}": [
+      "rate<=0.01"
+    ],
+    "purchase_completion_rate": [
+      "rate>=0.99"
+    ],
+    "purchase_completion_rate{phase:measurement}": [
+      "rate>=0.99"
+    ],
+    "script_errors": [
+      "count==0"
+    ],
+    "workflow_duration": [
+      "p(95)<=8000"
+    ],
+    "workflow_duration{phase:measurement}": [
+      "p(95)<=8000"
+    ],
+    "workflow_started": [
+      "count>0"
+    ]
+  },
+  "input_sha256": {
+    "performance/scripts/skill-demo.js": "9b86faf366f00db917c65216ad183aca13ab890cc5910352fef02630576190ba",
+    ".agents/skills/k6-performance-testing/SKILL.md": "39a67f9e706f86ef53883d1e173d84d3ffc7ac16ca4aa9001b66ad76ed58748d",
+    "performance/workflows/new-customer.js": "e9aeb5d6853a95089564f7970b3a35a9914b74c17f5f4d7d305fd1f38ea1a847",
+    "performance/workflows/new-customer-core.js": "b8dffe5874ea3d9e472c360a79bd690e189a7d836005dbb58ef8869ce3234c39",
+    "performance/data/load.csv": "e45e9e3dca05465c84c60c5655aeb17a6edefe5014089b0ca40e9b707f55548a"
+  },
+  "document_links_valid": true,
+  "demo_video_recorded": false,
+  "ci_implemented": false
+}

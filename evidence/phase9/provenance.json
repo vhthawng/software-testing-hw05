@@ -4,5 +4,7 @@
   "no_additional_sut_requests": true,
   "independent_skill_population_matches": 295,
   "immutable_source_artifacts_verified": 124,
-  "human_review_status": "New Phase 9 review/critique are AI drafts pending student review; existing 39 verdicts preserved"
+  "human_review_status": "Student reviewed and accepted Phase 9 with requested edits, source M212; closed-model criticism removed and student lesson incorporated",
+  "student_review_record": "evidence/phase9/student-review.json",
+  "review_update_parent_revision": "7abe8704f4bdf075dbf6008cd3a73d8f1e304d71"
 }

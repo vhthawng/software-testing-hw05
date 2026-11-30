@@ -11,6 +11,10 @@ OUT=ROOT/'evidence/phase9'
 def main():
     receipt=json.loads((OUT/'verification.json').read_bytes())
     integrity=json.loads((OUT/'artifact-integrity.json').read_bytes())
+    review_file=OUT/'student-review.json'
+    reviewed=review_file.exists() and json.loads(review_file.read_bytes()).get('status')=='accepted_with_requested_edits'
+    critique=(ROOT/'docs/ai-critique.md').read_text(encoding='utf-8')
+    critique_words=len(('AI giúp tổ chức'+critique.split('AI giúp tổ chức',1)[1]).split())
     assert len(receipt['runs'])==6
     rows=[]
     selections=[('Load','load-20261130-0008','measurement',5),('Stress 10','stress-20261130-phase6','plateau_2x',10),('Stress 20','stress-20261130-phase6','plateau_4x',20),('Stress 40','stress-20261130-phase6','plateau_8x',40),('Stress recovery','stress-20261130-phase6','recovery',5),('Spike peak','spike-20261130-phase7','peak',40),('Spike recovery','spike-20261130-phase7','recovery',5),('Soak','soak-20261130-phase8-20','measurement',20)]
@@ -103,8 +107,8 @@ Xem [bảng đánh giá tối ưu](phase9-optimization-review.md): index có cơ
 ## Phản biện AI và trạng thái human review
 
 - [Misinterpretation hunt](phase9-misinterpretation-hunt.md) tách hai khía cạnh: lỗi/thiếu sót thực có nguồn chat và các kết luận định lượng đã kiểm tra là đúng. Không tạo lỗi metric giả để đủ số lượng.
-- [AI Critique 249 từ](ai-critique.md) là bản nháp do AI viết, chưa phải bài phản biện độc lập đã được sinh viên xác nhận. Task 2 yêu cầu review là của sinh viên; phần đó còn cần Võ Hữu Thắng đọc/sửa/chấp nhận riêng.
-- Ai-audit giữ nguyên 39 verdict đã được sinh viên xác nhận trước Phase 9. Không tự gán VALID cho nội dung mới hoặc ký thay sinh viên. Transcript tiếp tục được ghi nguyên văn.
+- [AI Critique](ai-critique.md) ghi số từ và trạng thái review theo xác nhận sinh viên.
+- Ai-audit giữ nguyên lịch sử và verdict trước đây; review Phase 9 được ghi riêng theo nguồn xác nhận thực tế, không ký thay sinh viên.
 
 ## Artifact và tái lập phân tích
 
@@ -121,11 +125,16 @@ Analyzer dùng raw.ndjson gốc còn giữ tại local. Khi chỉ có raw.ndjson
 
 Phần kỹ thuật Phase 9 đã có bằng chứng. Human review/AI Critique còn cần sinh viên duyệt; chưa thực hiện Phase 10, chưa thay các yêu cầu video/GitHub/submission bằng kết quả phân tích này.
 '''
+    if reviewed:
+        text=text.replace('- [AI Critique](ai-critique.md) ghi số từ và trạng thái review theo xác nhận sinh viên.',f'- [AI Critique {critique_words} từ](ai-critique.md) đã được **Võ Hữu Thắng — 23120355** đọc và review theo [M212](../ai-audit.md#m212). Đã bỏ mục phản biện closed model theo yêu cầu; bổ sung bài học vừa xem báo cáo vừa hỏi lại AI để kiểm chứng vấn đề và hiểu bài toán. Nội dung do AI hỗ trợ soạn, sinh viên đã duyệt các phần còn lại.')
+        text=text.replace('Phần kỹ thuật Phase 9 đã có bằng chứng. Human review/AI Critique còn cần sinh viên duyệt; chưa thực hiện Phase 10, chưa thay các yêu cầu video/GitHub/submission bằng kết quả phân tích này.','Phần kỹ thuật Phase 9 đã có bằng chứng; sinh viên đã đọc và review theo M212, các chỉnh sửa yêu cầu đã cập nhật. Chưa thực hiện Phase 10; review này không thay thế các yêu cầu video/GitHub/submission khác.')
     (ROOT/'docs/phase9-report.md').write_text(text,encoding='utf-8')
     report=OUT/'report';report.mkdir(exist_ok=True)
     body='<!doctype html><meta charset="utf-8"><title>Phase 9 comparison</title><style>body{font:16px system-ui;margin:35px}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:8px}pre{white-space:pre-wrap}</style><h1>Phase 9 — performance comparison</h1><p>AI analysis; new student review remains pending. No additional load generated. Read SLO=300ms; write SLO=800ms.</p><table><tr><th>Window</th><th>Target workflow/s</th><th>Achieved starts/s</th><th>HTTP RPS</th><th>Purchase TPS</th><th>Read p95 ms</th><th>Write p95 ms</th></tr>'
     for r in rows:body+='<tr><td>'+html.escape(r['label'])+'</td>'+''.join(f'<td>{r[k]:.3f}</td>' for k in ['target_workflows_per_second','achieved_workflows_per_second','http_rps','purchase_tps','read_p95_ms','write_p95_ms'])+'</tr>'
     body+='</table><p>Each row uses its own original population. Do not average these percentiles.</p><p><a href="../../../docs/phase9-report.md">Full analysis</a> | <a href="../../../docs/phase9-misinterpretation-hunt.md">Misinterpretation hunt</a> | <a href="../../../docs/phase9-optimization-review.md">Optimization review</a> | <a href="../verification.json">Independent verification</a></p>'
+    if reviewed:
+        body=body.replace('AI analysis; new student review remains pending.','AI-assisted analysis reviewed by Võ Hữu Thắng (23120355), with requested edits from message M212 applied.')
     (report/'index.html').write_text(body,encoding='utf-8')
     print(f'Built {len(rows)} comparison rows, {len(endpoint_rows)} endpoint populations; independently matched {distributions}.')
 

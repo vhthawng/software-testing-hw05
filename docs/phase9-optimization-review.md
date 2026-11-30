@@ -1,6 +1,6 @@
 # Đánh giá đề xuất tối ưu theo stack thực tế
 
-**Bản phân tích do AI soạn; sinh viên chưa xác nhận phần review mới này.** Không thay đổi SUT hoặc chạy benchmark tối ưu trong Phase 9. Phân loại đề xuất không phải bằng chứng tốc độ đã cải thiện.
+**Bản phân tích do AI hỗ trợ soạn, sinh viên đã đọc và chấp nhận theo [xác nhận M212](../ai-audit.md#m212), ngày 30/11/2026.** Không thay đổi SUT hoặc chạy benchmark tối ưu trong Phase 9. Phân loại đề xuất không phải bằng chứng tốc độ đã cải thiện.
 
 Stack đã kiểm tra: Express/Node, một `sqlite3.Database` trong database.js, users.email và orders.user_id không có secondary index trong snapshot; query plan read-only cho thấy `SCAN users`, `SCAN orders`. [Evidence](../evidence/phase9/sqlite-inspection.json). Query plan dùng SQLite của Python **3.53.1**, không giả định đó là phiên bản SQLite được Node binding dùng. Snapshot không chứng minh journal mode live khác thời điểm thu; snapshot ghi `delete`, source không cấu hình WAL.
 

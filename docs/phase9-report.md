@@ -76,8 +76,8 @@ Xem [bảng đánh giá tối ưu](phase9-optimization-review.md): index có cơ
 ## Phản biện AI và trạng thái human review
 
 - [Misinterpretation hunt](phase9-misinterpretation-hunt.md) tách hai khía cạnh: lỗi/thiếu sót thực có nguồn chat và các kết luận định lượng đã kiểm tra là đúng. Không tạo lỗi metric giả để đủ số lượng.
-- [AI Critique 249 từ](ai-critique.md) là bản nháp do AI viết, chưa phải bài phản biện độc lập đã được sinh viên xác nhận. Task 2 yêu cầu review là của sinh viên; phần đó còn cần Võ Hữu Thắng đọc/sửa/chấp nhận riêng.
-- Ai-audit giữ nguyên 39 verdict đã được sinh viên xác nhận trước Phase 9. Không tự gán VALID cho nội dung mới hoặc ký thay sinh viên. Transcript tiếp tục được ghi nguyên văn.
+- [AI Critique 243 từ](ai-critique.md) đã được **Võ Hữu Thắng — 23120355** đọc và review theo [M212](../ai-audit.md#m212). Đã bỏ mục phản biện closed model theo yêu cầu; bổ sung bài học vừa xem báo cáo vừa hỏi lại AI để kiểm chứng vấn đề và hiểu bài toán. Nội dung do AI hỗ trợ soạn, sinh viên đã duyệt các phần còn lại.
+- Ai-audit giữ nguyên lịch sử và verdict trước đây; review Phase 9 được ghi riêng theo nguồn xác nhận thực tế, không ký thay sinh viên.
 
 ## Artifact và tái lập phân tích
 
@@ -92,4 +92,4 @@ python -X utf8 performance/tools/phase9_report.py
 
 Analyzer dùng raw.ndjson gốc còn giữ tại local. Khi chỉ có raw.ndjson.gz trong bản checkout, giải nén lossless thành raw.ndjson trước khi chạy; không đổi hoặc ghi đè dữ liệu gốc. Processing không phát tải; không có cấu hình test mới được thực thi.
 
-Phần kỹ thuật Phase 9 đã có bằng chứng. Human review/AI Critique còn cần sinh viên duyệt; chưa thực hiện Phase 10, chưa thay các yêu cầu video/GitHub/submission bằng kết quả phân tích này.
+Phần kỹ thuật Phase 9 đã có bằng chứng; sinh viên đã đọc và review theo M212, các chỉnh sửa yêu cầu đã cập nhật. Chưa thực hiện Phase 10; review này không thay thế các yêu cầu video/GitHub/submission khác.

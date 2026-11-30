@@ -1,16 +1,16 @@
-# Misinterpretation hunt và review dự thảo
+# Misinterpretation hunt — sinh viên đã review
 
-**Do AI soạn để sinh viên kiểm tra; chưa phải human review hoàn tất của Task 2.** Các verdict VALID đã được sinh viên xác nhận trong ai-audit.md vẫn giữ nguyên. Bảng này không tự thay verdict audit hoặc giả chữ ký. Mỗi hàng phân biệt lỗi diễn giải thực sự, thiếu sót trình bày và nhận định đúng; không dựng số sai để đủ số lượng lỗi.
+**Võ Hữu Thắng — 23120355 đã đọc và review theo [xác nhận M212](../ai-audit.md#m212), ngày 30/11/2026.** Đã loại bỏ mục phản biện closed model theo yêu cầu sinh viên; các nội dung còn lại được sinh viên chấp nhận. Phần phân tích do AI hỗ trợ soạn; ghi nhận review theo xác nhận thực tế, không tạo chữ ký.
+
+Không thêm lỗi metric giả để đủ số lượng. Các kết luận định lượng được đối chiếu dưới đây giữ nguyên.
 
 ## Những điểm sai/thiếu có nguồn truy ngược
 
-| Kết luận/hành vi AI đã có | Nguồn và phạm vi | Giá trị/bằng chứng đúng | Đánh giá kỹ thuật của AI ở Phase 9 | Bản sửa đề xuất; SV xác nhận |
+| Kết luận/hành vi AI đã có | Nguồn và phạm vi | Giá trị/bằng chứng đúng | Đánh giá kỹ thuật của AI ở Phase 9 | Bản sửa và kết quả review |
 |---|---|---|---|---|
-| “Closed model cố định số người đang hoạt động” | [M113](../ai-audit.md#m113), phần giải thích mô hình | Closed model quy định mỗi VU chờ iteration trước xong; số VU có thể hằng hoặc thay đổi theo lịch, như ramping-vus. Raw Load dùng ramping-arrival-rate nên không chứng minh phát biểu tổng quát về closed model. | Quá khái quát, INCOMPLETE về khái niệm; không phải lỗi tính p95. | “Closed model điều khiển số VU theo lịch; throughput phụ thuộc iteration duration.” Chờ SV xác nhận. |
-| Bỏ native dashboard Stress khi chỉ được yêu cầu không screenshots | [M135](../ai-audit.md#m135) thừa nhận việc tắt; environment Phase 6 dashboard_enabled=false; file report/index.html là report tùy biến | summary.json/raw/monitoring vẫn có thật, nhưng không có native dashboard HTML Stress. Phase 7/8 chứng minh native export không cần browser/screenshot. | Thiếu sót thực hiện/bàn giao; không phải sai raw hay metric. | Tách ba yêu cầu: screenshot, browser và export file. Giữ giới hạn artifact Stress rõ ràng; không giả native dashboard. Chờ SV xác nhận. |
-| Tổng kết Stress đầu tiên không nêu CPU/RAM | [M132](../ai-audit.md#m132), bảng tổng kết; bổ sung tại M135 | Backend peak working set 174,35MiB, CPU mẫu đỉnh 4,97%/16 logical processors; k6 203,28MiB và 15,92%, từ monitoring toàn run | Thiếu thông tin trong lời tóm tắt, không phải không thu telemetry. | Nêu topology và normalization, dẫn CSV; không kết luận “CPU thấp nên không nghẽn”. Chờ SV xác nhận. |
+| Bỏ native dashboard Stress khi chỉ được yêu cầu không screenshots | [M135](../ai-audit.md#m135) thừa nhận việc tắt; environment Phase 6 dashboard_enabled=false; file report/index.html là report tùy biến | summary.json/raw/monitoring vẫn có thật, nhưng không có native dashboard HTML Stress. Phase 7/8 chứng minh native export không cần browser/screenshot. | Thiếu sót thực hiện/bàn giao; không phải sai raw hay metric. | Tách ba yêu cầu: screenshot, browser và export file. Giữ giới hạn artifact Stress rõ ràng; không giả native dashboard. Sinh viên đã đọc và duyệt theo M212. |
+| Tổng kết Stress đầu tiên không nêu CPU/RAM | [M132](../ai-audit.md#m132), bảng tổng kết; bổ sung tại M135 | Backend peak working set 174,35MiB, CPU mẫu đỉnh 4,97%/16 logical processors; k6 203,28MiB và 15,92%, từ monitoring toàn run | Thiếu thông tin trong lời tóm tắt, không phải không thu telemetry. | Nêu topology và normalization, dẫn CSV; không kết luận “CPU thấp nên không nghẽn”. Sinh viên đã đọc và duyệt theo M212. |
 
-Định nghĩa closed/open dựa trên [tài liệu k6](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/). Không áp đặt quota phải tìm được lỗi số liệu: lượt kiểm tra độc lập không phát hiện mâu thuẫn định lượng trong các tổng kết chính được đối chiếu dưới đây.
 
 ## Kiểm tra những nhầm lẫn metric thường gặp — không gán cho AI khi chưa xảy ra
 
@@ -31,4 +31,4 @@
 - [Verification độc lập](../evidence/phase9/verification.json): sáu raw được quét toàn bộ, checksum khớp analysis cũ, counters/rates khớp native, **295 population endpoint-phase** khớp n/p50/p95/p99.
 - Output skill giữ nguyên tại `evidence/phase9/independent/`. Group read/write tổng lấy từ phép tính raw/native đã đối chiếu ở từng phase, không suy bằng trung bình các p95 trong skill output.
 - Khi raw không phát point dropped=0, skill trả null; native summary được dùng để xác nhận zero. Không đổi null thành “đã quan sát zero trong raw”.
-- Sinh viên cần đọc, sửa hoặc bác bỏ các nhận định trong bảng, bổ sung lập luận của mình và xác nhận riêng. Xác nhận 39 artifact trước đó không tự động áp dụng cho Phase 9 mới này.
+- Review Phase 9 được xác nhận riêng tại M212, sau khi sinh viên yêu cầu loại một mục và bổ sung bài học. Không coi xác nhận 39 artifact cũ là nguồn xác nhận cho Phase 9.

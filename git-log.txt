@@ -1,3 +1,19 @@
+commit 12041a4f8839451b0b5deac3c7c66213abc6127e
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:47:41+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:47:41+07:00
+
+    build: prepare verified HW05 submission folder and ZIP packaging
+
+commit 587c378f03b3c276cbfe016ef9b042bdfc95a05f
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:39:06+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:39:06+07:00
+
+    docs: refresh commit log after final self assessment
+
 commit 1fa172f4027b8c9ad8d3305ef5c2c4ef5cdc9ad9
 Author:     vhthawng <vohuuthangwork@gmail.com>
 AuthorDate: 2026-12-02T11:39:03+07:00

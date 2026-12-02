@@ -13,12 +13,12 @@ Repository công khai: [vhthawng/software-testing-hw05](https://github.com/vhtha
 - **AI Audit phụ lục:** [Markdown](ai-audit.md) · [PDF](ai-audit.pdf). Review, kết luận, lời khai và chữ ký họ tên đánh máy đã cập nhật theo xác nhận sinh viên 02/12; transcript giữ nguyên.
 - **Continuous Performance Testing:** [proposal](docs/phase10-continuous-performance-proposal.md).
 - **Các mục cần sinh viên kiểm tra trước nộp:** [checklist](docs/submission-review-checklist.md).
-- **Cây thư mục bài nộp:** [submission-structure.md](docs/submission-structure.md), chưa tạo ZIP.
+- **Cây thư mục bài nộp:** [submission-structure.md](docs/submission-structure.md), gói 23120355_HW05_AI_Performance_100.
 - **Git commit log:** [git-log.txt](git-log.txt), chỉ gồm output Git log.
 - **Ảnh phần cứng đã có:** [dxdiag](evidence/screenshots/hardware-dxdiag.png) · [nguồn ảnh](evidence/screenshots/README.md). Sinh viên không bổ sung các ảnh monitor/scenario/bug riêng.
 - **Giải trình review số liệu:** [student-metric-review.md](docs/student-metric-review.md).
 
-Sinh viên đã xác nhận hai video đạt ngày 02/12 và không yêu cầu kiểm tra lại. Phần minh họa performance dùng Load/Stress; Spike được lược vì tương đồng và lý do đã trình bày trong video. Không tuyên bố có run Spike quay mới. Không tạo ZIP.
+Sinh viên đã xác nhận hai video đạt ngày 02/12 và không yêu cầu kiểm tra lại. Phần minh họa performance dùng Load/Stress; Spike được lược vì tương đồng và lý do đã trình bày trong video. Không tuyên bố có run Spike quay mới. Thư mục nộp và ZIP được tạo theo yêu cầu mới nhất; không tự nộp Moodle.
 
 ## Test summary
 

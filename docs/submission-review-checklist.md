@@ -1,6 +1,6 @@
 # Checklist cần sinh viên rà soát trước nộp
 
-Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm thử phần mềm - CQ2023/3**. Giảng viên: **Lâm Quang Vũ**. Dấu [x] dưới đây ghi theo xác nhận trực tiếp của sinh viên hoặc bước kỹ thuật đã thực hiện, không phải AI tự chấm. Không tạo ZIP, không bật ghi chat.
+Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm thử phần mềm - CQ2023/3**. Giảng viên: **Lâm Quang Vũ**. Dấu [x] dưới đây ghi theo xác nhận trực tiếp của sinh viên hoặc bước kỹ thuật đã thực hiện, không phải AI tự chấm. Đã yêu cầu tạo thư mục và ZIP; không bật ghi chat.
 
 ## 1. Nội dung và human review
 
@@ -55,4 +55,6 @@ Các dấu [x] về không bổ sung là ghi nhận quyết định phạm vi c�
 - [x] Hai GitHub bugs đã đăng và cập nhật: BUG-001 bổ sung kết quả retest B/patch, BUG-002 ghi rõ chưa sửa. Cả hai vẫn OPEN; không tạo issue trùng hoặc tự đóng.
 - [x] Test plans, CSV/dependencies, full raw gzip và ba report views đã có; dữ liệu demo được giữ riêng.
 - [x] Git log text, báo cáo chính, critique và proposal PDF đã có; cập nhật checksum/PDF sau thay đổi lần này.
-- [x] Sinh viên xác nhận **Moodle còn hạn**. ZIP chưa tạo theo yêu cầu; chỉ lập sơ đồ cấu trúc trước khi đóng gói, không tự khai đã nộp Moodle hoặc đã kiểm tra quota upload.
+- [x] Sinh viên xác nhận **Moodle còn hạn**. Đã yêu cầu đóng gói thư mục và ZIP; không tự khai đã nộp Moodle hoặc đã kiểm tra quota upload.
+
+- [x] Đóng gói 23120355_HW05_AI_Performance_100 với thư mục nguồn và ZIP; kiểm tra copy hashes, ZIP CRC và hash từng entry. Receipt trong submission/package-verification.json.

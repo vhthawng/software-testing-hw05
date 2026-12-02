@@ -17,8 +17,8 @@
   "pdfs": [
     {
       "file": "report.pdf",
-      "bytes": 154834,
-      "sha256": "b04655d9f6afa4e54c1a68d2e76a4179ac44859767ee2d09f2446e016e59fda0",
+      "bytes": 154881,
+      "sha256": "e1feb6cf2ef7da021194919e92e1df5051e00f5c47f99d68a5e3bc085568b3cb",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
@@ -45,5 +45,6 @@
   "audit_transcript_modified": false,
   "audit_logging_invoked": false,
   "audit_review_updated": true,
-  "submission_zip_created": false
+  "submission_zip_created_by_verifier": false,
+  "packaging_tool": "performance/tools/package_submission.py"
 }

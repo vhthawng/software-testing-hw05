@@ -69,7 +69,8 @@ def main():
                  bundle_deliverable_hashes_verified=len(bundle),demo=demo,pdfs=pdfs,
                  videos='Student confirmed accepted on 2026-12-02; demo scope Load/Stress, Spike omission explained per student' if review else 'User-provided links; not independently verified',
                  pending_review='docs/submission-review-checklist.md',
-                 audit_transcript_modified=False,audit_logging_invoked=False,audit_review_updated=bool(review),submission_zip_created=False)
+                 audit_transcript_modified=False,audit_logging_invoked=False,audit_review_updated=bool(review),
+                 submission_zip_created_by_verifier=False,packaging_tool='performance/tools/package_submission.py')
     directory=ROOT/'evidence/submission'
     directory.mkdir(exist_ok=True)
     (directory/'verification.json').write_bytes((json.dumps(receipt,ensure_ascii=False,indent=2)+'\n').encode())

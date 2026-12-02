@@ -226,7 +226,7 @@ AI đã hỗ trợ thiết kế, tạo script/data, phân tích và biên soạn
 
 Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh monitor/scenario/bug riêng không được bổ sung theo quyết định sinh viên; ảnh dxdiag đã có, video được sinh viên xác nhận đạt với phạm vi Load/Stress nêu trên. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
 
-README có self-assessment 100/100 theo lựa chọn sinh viên; [checklist rà soát](docs/submission-review-checklist.md) ghi nhận báo cáo đã đọc, điểm tự chấm đã chốt và Moodle còn hạn; phạm vi ảnh/log đã được sinh viên chốt. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
+README có self-assessment 100/100 theo lựa chọn sinh viên; [checklist rà soát](docs/submission-review-checklist.md) ghi nhận báo cáo đã đọc, điểm tự chấm đã chốt và Moodle còn hạn; phạm vi ảnh/log đã được sinh viên chốt. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Thư mục nộp và ZIP tên 23120355_HW05_AI_Performance_100 được tạo theo yêu cầu mới nhất; không tự nộp Moodle.
 
 ## Tài liệu nguồn
 

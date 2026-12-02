@@ -1,6 +1,6 @@
 # Cấu trúc bài nộp HW05
 
-Tên dự kiến khi đóng gói: **23120355_HW05_AI_Performance_100.zip**. Đây là sơ đồ, chưa tạo thư mục staging hoặc ZIP. Giữ cấu trúc đường dẫn tương đối hiện có để report/import không bị hỏng.
+Tên gói nộp: **23120355_HW05_AI_Performance_100.zip**. Thư mục staging và ZIP được tạo theo cấu trúc dưới đây trong thư mục submission/. Giữ cấu trúc đường dẫn tương đối hiện có để report/import không bị hỏng.
 
 ```text
 23120355_HW05_AI_Performance_100/
@@ -65,4 +65,4 @@ Một thư mục run đầy đủ có `raw.ndjson.gz` (hoặc raw nhỏ chưa n�
 
 Trong README có link repo công khai, hai video YouTube và ba report views. Không cần tải video về hoặc đặt file MP4 trong gói. Không đưa `.git/`, `tmp/`/worktree demo, `node_modules/`, runtime đang chạy, audit backups hoặc machine.local.json vào gói nộp. Source SUT B tái tạo bằng patch/provenance; repo tác giả SUT được dẫn link trong báo cáo.
 
-Self-assessment 100/100 là lựa chọn đã được sinh viên xác nhận. Sơ đồ không thay cho thao tác đóng gói hoặc nộp Moodle.
+Self-assessment 100/100 là lựa chọn đã được sinh viên xác nhận. Thư mục/ZIP đã được yêu cầu tạo; chưa nộp Moodle.

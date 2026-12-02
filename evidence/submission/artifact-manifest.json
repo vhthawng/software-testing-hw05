@@ -72,13 +72,13 @@
     },
     {
       "path": "docs/submission-review-checklist.md",
-      "bytes": 6499,
-      "sha256": "8e1da6292c4e45811bfbef614a3e88c8a83100c8daaa62dfafc0d6ddef557b1c"
+      "bytes": 6671,
+      "sha256": "cd750105c518c8e1a56bd1b5ff4eadca0d87fbccdad40b6135e8e838cd396934"
     },
     {
       "path": "docs/submission-structure.md",
-      "bytes": 3784,
-      "sha256": "7380e0038b5d67b9e1b5645e205da7d61686dcda194f4b0079f14c0a6e631837"
+      "bytes": 3804,
+      "sha256": "7f54b86c1a0c126ff4d16b84a97e3aaf2049db338b8beb694b8782ab6460dc72"
     },
     {
       "path": "evidence/demo/provenance.json",
@@ -117,13 +117,13 @@
     },
     {
       "path": "evidence/submission/student-confirmation-20261202.json",
-      "bytes": 2163,
-      "sha256": "5bde0a17319dc1a2a465e07a1820ce16c744a75027a1a38631f24aea6d65b8db"
+      "bytes": 2162,
+      "sha256": "137b7aecf1dea6538e5ffe9a133ddd98ce6018ada6a2935b1444d4af347c1631"
     },
     {
       "path": "evidence/submission/verification.json",
-      "bytes": 1830,
-      "sha256": "c9b4409da07bd2da0f5c92f4a7f2795e48f03eee70b04d4461476453268451dc"
+      "bytes": 1905,
+      "sha256": "d119163b655e1c1a395886328c546deb0d8ff268649085aa482a4838a8b19ded"
     },
     {
       "path": "git-log.txt",
@@ -137,23 +137,23 @@
     },
     {
       "path": "performance/tools/verify_submission.py",
-      "bytes": 5597,
-      "sha256": "f17574b4ae88df82ef9a0cbacdfd87382b4377bf1e01acbbce4564396bcc50d2"
+      "bytes": 5684,
+      "sha256": "cbef33497e212b3621f1b8cd82383cfd897429908f027755a2cd4f75e6a4552b"
     },
     {
       "path": "README.md",
-      "bytes": 8367,
-      "sha256": "586cf4552f605699a9862ad0964715a215b39dc147fe61895e16c76aa5eb4bcc"
+      "bytes": 8467,
+      "sha256": "9a2c39bcc501adef3c86b7d064d4da0359e798cfbe31b70beb0aaa44265f6a89"
     },
     {
       "path": "report.md",
-      "bytes": 26706,
-      "sha256": "35f97f8429e88de143569b38d0c2dee677dce8cc9a94fdacdfbc1b910ea5e7c1"
+      "bytes": 26793,
+      "sha256": "49293e524aac2b1ad359ea404fe809c3ceca357e3419f584d38c3dde8753aafd"
     },
     {
       "path": "report.pdf",
-      "bytes": 154834,
-      "sha256": "b04655d9f6afa4e54c1a68d2e76a4179ac44859767ee2d09f2446e016e59fda0"
+      "bytes": 154881,
+      "sha256": "e1feb6cf2ef7da021194919e92e1df5051e00f5c47f99d68a5e3bc085568b3cb"
     },
     {
       "path": "results/video-load-20261202-092731-430/after.json",

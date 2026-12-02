@@ -48,6 +48,6 @@
     "additional_hostname_comparison_requested": false,
     "moodle_deadline_open_per_student": true,
     "submission_uploaded": false,
-    "zip_requested": false
+    "zip_requested": true
   }
 }

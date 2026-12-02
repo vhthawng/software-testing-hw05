@@ -1,4 +1,10 @@
-Exported 2026-12-02; main history through 115ce9a61d55be5a25f445805972a9883846ac6e before report consolidation.
+Exported 2026-12-02; procedure history through 4c22fb9a01cc3dc7cabe8ed03ae8b21ed37edc8e. Later log-export-only commits may follow.
+
+commit 4c22fb9a01cc3dc7cabe8ed03ae8b21ed37edc8e
+Author: vhthawng
+Date: 2026-12-02T10:38:34+07:00
+
+    docs: consolidate performance report README videos and review checklist
 
 commit 115ce9a61d55be5a25f445805972a9883846ac6e
 Author: vhthawng

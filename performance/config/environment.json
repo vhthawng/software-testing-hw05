@@ -1,10 +1,24 @@
 {
-  "base_url": "http://127.0.0.1:3000",
+  "base_url": "http://127.0.0.1:3002",
   "sut_directory": "eshop-sut/backend",
-  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "sut_revision": "98405519ba0f85285dadc75cc91c256a8599cbc9",
   "topology": "SUT and k6 on the same Windows host",
-  "expected_seed_counts": {"users": 2, "categories": 3, "products": 5, "orders": 0, "coupons": 4, "coupon_usage": 0},
-  "dataset_counts": {"smoke": 100, "calibration": 2000, "load": 5000, "stress": 15000, "spike": 6000, "soak": 40000},
+  "expected_seed_counts": {
+    "users": 2,
+    "categories": 3,
+    "products": 5,
+    "orders": 0,
+    "coupons": 4,
+    "coupon_usage": 0
+  },
+  "dataset_counts": {
+    "smoke": 100,
+    "calibration": 2000,
+    "load": 5000,
+    "stress": 15000,
+    "spike": 6000,
+    "soak": 40000
+  },
   "quantity_per_customer": 1,
   "coupon_enabled": false,
   "reset_behavior": "Every backend start drops/recreates the database tables and clears in-memory carts. Snapshot before restart."

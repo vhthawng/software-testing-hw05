@@ -18,3 +18,6 @@ performance/tools/*optimization.py text eol=lf
 performance/tools/validate_bundle.py text eol=lf
 performance/tools/hold_test_awake.py text eol=lf
 performance/tests/catalog-cache.test.cjs text eol=lf
+
+# Preserve imported SUT source for the isolated video demo.
+eshop-sut/** -text -whitespace

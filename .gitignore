@@ -1,4 +1,6 @@
-eshop-sut/
+eshop-sut/backend/database.sqlite
+eshop-sut/backend/database.sqlite-wal
+eshop-sut/backend/database.sqlite-shm
 tmp/
 **/node_modules/
 **/__pycache__/

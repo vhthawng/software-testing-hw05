@@ -12,7 +12,7 @@ const purchaseRate=new Rate('purchase_completion_rate'), correctness=new Rate('b
 const duration=new Trend('workflow_duration',true), active=new Trend('workflow_active_duration',true);
 const failures=new Counter('step_failures'), scriptErrors=new Counter('script_errors'), dataErrors=new Counter('dataset_errors');
 const names={register:'POST /api/register',login:'POST /api/login',categories:'GET /api/categories',products:'GET /api/products',product_detail:'GET /api/products/:id',cart_add:'POST /api/cart',cart_before:'GET /api/cart before',checkout:'POST /api/checkout',order_history:'GET /api/orders/my-orders',cart_after:'GET /api/cart after'};
-const base=__ENV.BASE_URL || 'http://127.0.0.1:3000';
+const base=__ENV.BASE_URL || 'http://127.0.0.1:3002';
 if(!/^https?:\/\//.test(base)) throw new Error('Invalid BASE_URL');
 http.setResponseCallback(http.expectedStatuses(200));
 

@@ -23,21 +23,29 @@ $env:K6_WEB_DASHBOARD_EXPORT=Join-Path $runDir 'k6-dashboard.html'
 $env:K6_WEB_DASHBOARD_RECORD=Join-Path $runDir 'dashboard-events.ndjson.gz'
 $k6File = (Get-Command k6.exe).Source
 $scenarioName=(Get-Culture).TextInfo.ToTitleCase($Kind)
-$scriptFile = Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_20261130.js')
+$runDate=Get-Date -Format 'yyyyMMdd'
+$wrapper=Join-Path $projectRoot ('performance/scripts/23120355_'+$scenarioName+'_'+$runDate+'.js')
+if(-not (Test-Path $wrapper)){
+  & ((Get-Content (Join-Path $projectRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python) -X utf8 (Join-Path $PSScriptRoot 'name_test_plans.py') --student-id 23120355 --date $runDate --scenario $scenarioName
+  if($LASTEXITCODE -ne 0){throw 'Wrapper creation failed'}
+}
+$scriptFile = Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_'+$runDate+'.js')
 & $k6File inspect -e ('SOAK_RATE='+$SoakRate) $scriptFile | Set-Content -LiteralPath (Join-Path $runDir 'effective-options.json') -Encoding utf8
 if ($LASTEXITCODE -ne 0) { throw 'Inspect failed.' }
-$metadata = [ordered]@{ run_id=$RunId; type=('optimized-eshop-'+$Kind); hostname=$env:COMPUTERNAME; started_at_utc=[DateTime]::UtcNow.ToString('o'); backend_pid=$session.pid; sut_revision=(git -C (Join-Path $projectRoot 'eshop-sut') rev-parse HEAD); script_revision=(git -C $projectRoot rev-parse HEAD); script=(Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_20261130.js')); planned_seconds=$seconds; graceful_stop_seconds=30; preallocated_vus=$pre; max_vus=$max; target_workflows=$nominal; soak_rate=$SoakRate; base_url='http://127.0.0.1:3000'; safety_stop=$null }
+$metadata = [ordered]@{ run_id=$RunId; type=('optimized-eshop-'+$Kind); hostname=$env:COMPUTERNAME; started_at_utc=[DateTime]::UtcNow.ToString('o'); backend_pid=$session.pid; sut_revision=((Get-Content (Join-Path $projectRoot 'performance/config/environment.json') -Raw | ConvertFrom-Json).sut_revision); script_revision=(git -C $projectRoot rev-parse HEAD); script=(Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_'+$runDate+'.js')); planned_seconds=$seconds; graceful_stop_seconds=30; preallocated_vus=$pre; max_vus=$max; target_workflows=$nominal; soak_rate=$SoakRate; base_url='http://127.0.0.1:3002'; safety_stop=$null }
 $hashes = @{}
-foreach ($relative in @('performance/config/profiles.js','performance/workflows/new-customer.js','performance/workflows/new-customer-core.js','performance/workflows/csv.js',('performance/data/'+$Kind+'.csv'),('performance/scripts/23120355_'+$scenarioName+'_20261130.js'),('performance/scripts/'+$Kind+'.js'))) { $hashes[$relative]=(Get-FileHash -LiteralPath (Join-Path $projectRoot $relative) -Algorithm SHA256).Hash }
+foreach ($relative in @('performance/config/profiles.js','performance/workflows/new-customer.js','performance/workflows/new-customer-core.js','performance/workflows/csv.js',('performance/data/'+$Kind+'.csv'),('performance/scripts/23120355_'+$scenarioName+'_'+$runDate+'.js'),('performance/scripts/'+$Kind+'.js'))) { $hashes[$relative]=(Get-FileHash -LiteralPath (Join-Path $projectRoot $relative) -Algorithm SHA256).Hash }
 $metadata.input_sha256=$hashes
 $metadata | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $runDir 'run-metadata.json') -Encoding utf8
-$arguments=@('run','--quiet','--no-usage-report','--out',('"json=' + (Join-Path $runDir 'raw.ndjson') + '"'),'-e','RUN_AUTHORIZED=1','-e','BASE_RATE=5','-e',('SOAK_RATE='+$SoakRate),'-e','BASE_URL=http://127.0.0.1:3000','-e',('"OUTPUT_DIR=' + $runDir + '"'),('"'+$scriptFile+'"'))
+$arguments=@('run','--no-usage-report','--out',('"json=' + (Join-Path $runDir 'raw.ndjson') + '"'),'-e','RUN_AUTHORIZED=1','-e','BASE_RATE=5','-e',('SOAK_RATE='+$SoakRate),'-e','BASE_URL=http://127.0.0.1:3002','-e',('"OUTPUT_DIR=' + $runDir + '"'),('"'+$scriptFile+'"'))
 $testProcess=Start-Process -FilePath $k6File -ArgumentList $arguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runDir 'console.log') -RedirectStandardError (Join-Path $runDir 'stderr.log')
 $guardProcess=Start-Process -FilePath ((Get-Content (Join-Path $projectRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python) -ArgumentList @('-B','-X','utf8',(Join-Path $PSScriptRoot 'http_safety_guard.py'),$runDir,'950') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $runDir 'guard-stderr.log')
+Write-Host "k6 PID=$($testProcess.Id); backend PID=$($session.pid); demo port=3002; output=$runDir"
 $clock=[Diagnostics.Stopwatch]::StartNew(); $lowMemorySince=$null; $largeProcessSince=@{}; $poll=0; $freeBytes=$null
 while (-not $testProcess.HasExited) {
     if (Test-Path (Join-Path $runDir 'http-safety-stop.json')) { $metadata.safety_stop='http_failure_above_50pct_for_30s' }
     $poll++
+    if($poll % 5 -eq 1){ Write-Host ("k6 {0}: elapsed {1:N0}s / {2}s; backend PID {3}; k6 PID {4}" -f $Kind,$clock.Elapsed.TotalSeconds,$seconds,$session.pid,$testProcess.Id) }
     if ($poll % 5 -eq 1) {
         $freeBytes=[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1KB
         if ($freeBytes -lt 768MB) { if ($null -eq $lowMemorySince) { $lowMemorySince=$clock.Elapsed.TotalSeconds } }

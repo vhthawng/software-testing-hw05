@@ -4,8 +4,8 @@ $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if ($SessionName -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Invalid session name.' }
 if (-not $PythonPath) { $PythonPath = (Get-Content -LiteralPath (Join-Path $projectRoot 'performance\config\machine.local.json') -Raw | ConvertFrom-Json).python }
 if (-not (Test-Path -LiteralPath $PythonPath)) { throw 'Provide -PythonPath pointing to a real Python interpreter.' }
-$existing = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue
-if ($existing) { throw 'Port 3000 is already occupied; no process has been stopped or database reset.' }
+$existing = Get-NetTCPConnection -LocalPort 3002 -State Listen -ErrorAction SilentlyContinue
+if ($existing) { throw 'Port 3002 is already occupied; no process has been stopped or database reset.' }
 $sessionDir = Join-Path $projectRoot "performance\runtime\$SessionName"
 if (Test-Path -LiteralPath $sessionDir) { throw 'Session directory already exists.' }
 New-Item -ItemType Directory -Path $sessionDir -Force | Out-Null
@@ -23,8 +23,8 @@ for ($attempt = 0; $attempt -lt 60; $attempt++) {
     $backendProcess.Refresh()
     if ($backendProcess.HasExited) { throw "Backend exited. Read logs in $sessionDir" }
     try {
-        $products = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/api/products' -TimeoutSec 2
-        $categories = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/api/categories' -TimeoutSec 2
+        $products = Invoke-RestMethod -Uri 'http://127.0.0.1:3002/api/products' -TimeoutSec 2
+        $categories = Invoke-RestMethod -Uri 'http://127.0.0.1:3002/api/categories' -TimeoutSec 2
         if ($products.Count -eq 5 -and $categories.Count -eq 3) { $ready = $true; break }
     } catch { }
     Start-Sleep -Milliseconds 500

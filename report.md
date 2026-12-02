@@ -31,7 +31,7 @@ Phiên bản B áp dụng cùng lúc index orders, SQLite WAL, cache catalog và
 | URL các run chính | http://127.0.0.1:3000 |
 | URL demo performance 02/12 | http://127.0.0.1:3002, database riêng |
 
-Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname cần sinh viên đối chiếu với các bài trước; project chưa có bằng chứng cho phép xác nhận điều đó. Chưa có ảnh phần cứng/resource monitor riêng trong hồ sơ.
+Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname cần sinh viên đối chiếu với các bài trước; project chưa có bằng chứng cho phép xác nhận điều đó. Chưa có ảnh phần cứng/resource monitor riêng trong hồ sơ; [hướng dẫn chụp và lưu nguồn](docs/evidence-capture-guide.md).
 
 ## 3. Phạm vi và workflow
 
@@ -161,7 +161,7 @@ Hai issues có steps/expected/actual và bằng chứng file, chưa có screensh
 
 AI analysis đã kiểm tra 124 artifact lịch sử và đối chiếu 295 endpoint-phase populations bằng analyzer của skill; báo [verification](evidence/phase9/verification.json). Các sai sót thực gồm bỏ native Stress dashboard dù chỉ được yêu cầu bỏ ảnh, và thiếu CPU/RAM trong tổng kết đầu. Chúng là thiếu sót thực thi/bàn giao, không phải lỗi đọc metric. Các nhận định metric định lượng đã đối chiếu là đúng; không tạo lỗi metric giả để đủ số lượng. Xem [misinterpretation hunt](docs/phase9-misinterpretation-hunt.md) và [phân loại đề xuất khả thi/hallucinated](docs/phase9-optimization-review.md).
 
-Phần Task 2 cần sinh viên kiểm tra mức đáp ứng yêu cầu “misinterpretation” vì hiện chưa có ví dụ AI thực sự đọc sai giá trị raw. Các bản Phase 9/AI Critique đã được sinh viên review theo M212. Ngày 02/12, sinh viên xác nhận đã đọc/verify báo cáo tối ưu, proposal và double-check các kết quả audit; đây là xác nhận của sinh viên, không phải AI tự đánh giá thay.
+Sinh viên giải trình đã có kinh nghiệm seminar về performance testing, có thể đọc/đối chiếu metric và đã chủ động đặt prompt thảo luận với AI để làm rõ, hiểu đúng số liệu. Sinh viên xác nhận các trao đổi này có trong audit và không yêu cầu kiểm tra lại. Việc review giữ những nhận định đúng là đúng, không tạo lỗi đọc raw giả; xem [giải trình của sinh viên](docs/student-metric-review.md). Các bản Phase 9/AI Critique đã được sinh viên review theo M212. Ngày 02/12, sinh viên xác nhận đã đọc/verify báo cáo tối ưu, proposal và double-check các kết quả audit; đây là xác nhận của sinh viên, không phải AI tự đánh giá thay.
 
 ## 11. Continuous Performance Testing proposal
 

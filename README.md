@@ -13,7 +13,9 @@ Repository công khai: [vhthawng/software-testing-hw05](https://github.com/vhtha
 - **AI Audit phụ lục:** [Markdown](ai-audit.md) · [PDF](ai-audit.pdf). Review, kết luận, lời khai và chữ ký họ tên đánh máy đã cập nhật theo xác nhận sinh viên 02/12; transcript giữ nguyên.
 - **Continuous Performance Testing:** [proposal](docs/phase10-continuous-performance-proposal.md).
 - **Các mục cần sinh viên kiểm tra trước nộp:** [checklist](docs/submission-review-checklist.md).
-- **Git commit log:** [git-log.txt](git-log.txt).
+- **Git commit log:** [git-log.txt](git-log.txt), chỉ gồm output Git log.
+- **Bổ sung ảnh/phần cứng:** [hướng dẫn](docs/evidence-capture-guide.md) · [thư mục ảnh](evidence/screenshots/README.md).
+- **Giải trình review số liệu:** [student-metric-review.md](docs/student-metric-review.md).
 
 Sinh viên đã xác nhận hai video đạt ngày 02/12 và không yêu cầu kiểm tra lại. Phần minh họa performance dùng Load/Stress; Spike được lược vì tương đồng và lý do đã trình bày trong video. Không tuyên bố có run Spike quay mới. Không tạo ZIP.
 
@@ -56,7 +58,7 @@ Hai run quay ngày 02/12 được giữ riêng: [Load demo](results/video-load-2
 
 Source SUT clone local bị ignore; để tái tạo B, checkout A `85af3ba...` rồi áp [bundle.patch](evidence/optimization/bundle.patch). Cài backend dependencies theo lockfile của SUT; backend reset bảng mỗi startup nên chỉ dùng database test disposable và snapshot trước reset. Công cụ Start/Stop/Invoke trong `performance/tools/` quản lý phiên có PID và output riêng; cấu hình Python local trong `performance/config/machine.local.json` phải trỏ interpreter thật trên máy chạy. Khi chỉ phân tích, giải nén raw gzip ra NDJSON theo yêu cầu analyzer, không cần khởi động backend. Không chạy lại bằng RunId đã có.
 
-HTML nên mở local để xem đầy đủ; GitHub thường hiển thị source HTML. Các file PDF không thay thế raw và dependencies. Chưa push các commit mới; bản remote cần được đồng bộ sau review, xem checklist.
+HTML nên mở local để xem đầy đủ; GitHub thường hiển thị source HTML. Các file PDF không thay thế raw và dependencies. Repository bàn giao là [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05); trạng thái đồng bộ được ghi trong checklist.
 
 ## Self-assessment — sinh viên điền
 

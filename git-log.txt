@@ -1,109 +1,175 @@
-Exported 2026-12-02; procedure history through a4b4bba5eb6f1aab365661d1a440be6e2bdc3f4b. Later export-only commits may follow.
+commit 8c7bc7b7686566d4ebdeee82a1365da288623ea0
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:17:22+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:17:22+07:00
+
+    docs: refresh exported history after student review
 
 commit a4b4bba5eb6f1aab365661d1a440be6e2bdc3f4b
-Author: vhthawng
-Date: 2026-12-02T11:17:02+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:17:02+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:17:02+07:00
 
     docs: record student review disclosure typed signature and video acceptance
 
 commit 738e444e33dfae2a0cb67a330ac1275e85beb302
-Author: vhthawng
-Date: 2026-12-02T10:39:03+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T10:39:03+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T10:39:03+07:00
 
     docs: refresh exported procedure history and delivery checksums
 
 commit 4c22fb9a01cc3dc7cabe8ed03ae8b21ed37edc8e
-Author: vhthawng
-Date: 2026-12-02T10:38:34+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T10:38:34+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T10:38:34+07:00
 
     docs: consolidate performance report README videos and review checklist
 
+commit 60b4e74bc5e97c699ca4315e0204d192f7029b91
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T09:44:23+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T09:44:23+07:00
+
+    demo: expose Load CPU RAM charts and preserve native exit codes
+
+commit 7cb27b9a211757ed71a9827edee87e5b93b54215
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T09:18:31+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T09:18:31+07:00
+
+    demo: add one-command scenario runner with reports and isolated reset
+
+commit 0b196cb092e0f3c84f5b992e484d74140ac4a7d2
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T09:11:47+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T09:11:47+07:00
+
+    demo: prepare isolated performance video worktree and environment info
+
 commit 115ce9a61d55be5a25f445805972a9883846ac6e
-Author: vhthawng
-Date: 2026-11-30T16:53:34+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T16:53:34+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T16:53:34+07:00
 
     docs: propose continuous performance testing and prepare skill demo
 
 commit c2672d58d7d736f13f650555f1deda91e4931ab9
-Author: vhthawng
-Date: 2026-11-30T16:33:57+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T16:33:57+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T16:33:57+07:00
 
     perf: deliver optimization bundle validation and four k6 retests
 
 commit cf94975f945f0596b6cd9d7605e7ca014c256cbd
-Author: vhthawng
-Date: 2026-11-30T15:12:02+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T15:12:02+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T15:12:02+07:00
 
     docs: apply student review to AI critique and analysis
 
 commit 7abe8704f4bdf075dbf6008cd3a73d8f1e304d71
-Author: vhthawng
-Date: 2026-11-30T15:02:53+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T15:02:53+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T15:02:53+07:00
 
     docs: link published bug issues and plan bundled optimizations
 
 commit fd8a695d7f4bb26dd569471e1f0e0a19dd3a9fdc
-Author: vhthawng
-Date: 2026-11-30T14:39:25+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T14:39:25+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T14:39:25+07:00
 
     docs: analyze raw results and critique AI findings
 
 commit 743d26552e2eea182ca9429ea560fb5297e0393f
-Author: vhthawng
-Date: 2026-11-30T14:17:14+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T14:17:14+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T14:17:14+07:00
 
     test: measure endurance at sustained workload
 
 commit 1b704ccadf7bb10fbb71ae119bb5666ee12ff01d
-Author: vhthawng
-Date: 2026-11-30T01:24:40+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T01:24:40+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T01:24:40+07:00
 
     test: add and execute spike scenario
 
 commit 1c05b92e3b1f52193b054fd87ed8dec7fe133957
-Author: vhthawng
-Date: 2026-11-30T01:10:08+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T01:10:08+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T01:10:08+07:00
 
     docs: name test plans for student 23120355
 
 commit 13cb2cdca67e8a5bf92d1adc1b1775ebab0b65ab
-Author: vhthawng
-Date: 2026-11-30T00:51:45+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T00:51:45+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T00:51:45+07:00
 
     test: add and execute stress scenario
 
 commit 5185d914f4405203cb8d0aa31a27cee0e7f47d17
-Author: vhthawng
-Date: 2026-11-30T00:17:16+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-30T00:17:16+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-30T00:17:16+07:00
 
     test: add and execute load scenario
 
 commit c0484cde2aa4d97ee8ce4256ee2529a03f82c791
-Author: vhthawng
-Date: 2026-11-29T23:50:31+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-29T23:50:31+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-29T23:50:31+07:00
 
     test: calibrate workload and select baseline load rate
 
 commit 38a76cbdeb8add127d72aed2b9e55dbe38317cea
-Author: vhthawng
-Date: 2026-11-29T23:28:36+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-29T23:28:36+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-29T23:28:36+07:00
 
     test: validate smoke flow and document baseline defects
 
 commit 366c5485d74de785b9ba49ac82408d53618bac9a
-Author: vhthawng
-Date: 2026-11-29T15:20:08+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-29T15:20:08+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-29T15:20:08+07:00
 
     test: implement new-customer purchase workflow and metrics
 
 commit 86bfca5c48e00ad987ccf7a420823ed724800f18
-Author: vhthawng
-Date: 2026-11-29T15:08:01+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-29T15:08:01+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-29T15:08:01+07:00
 
     test: prepare performance data and environment configuration
 
 commit 43a7c511797b390dc3154721420de09a1758b7c3
-Author: vhthawng
-Date: 2026-11-29T14:03:46+07:00
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-11-29T14:03:46+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-11-29T14:03:46+07:00
 
     first commit

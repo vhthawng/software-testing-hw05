@@ -25,3 +25,6 @@ README.md text eol=lf
 report.md text eol=lf
 docs/submission-review-checklist.md text eol=lf
 docs/demo-environment.md text eol=lf
+# Preserve supplied planning/template material as historical source documents.
+plan.md -text -whitespace
+templates/** -text -whitespace

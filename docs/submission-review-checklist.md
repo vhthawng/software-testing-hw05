@@ -8,7 +8,7 @@ Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm th�
 - [x] **Báo cáo tối ưu/retest:** sinh viên đã đọc, verify và xác nhận oke; giữ nguyên kết quả/ngoại lệ, không chuyển Spike recovery fail thành PASS.
 - [x] **Continuous proposal:** sinh viên đã verify và chấp nhận. Không cần triển khai CI thật vì đề yêu cầu proposal.
 - [x] **Audit:** sinh viên đã double-check các kết quả và xác nhận đạt; cập nhật các verdict còn chờ của output có thật.
-- [x] AI Critique, misinterpretation hunt và phân loại tối ưu Phase 9 đã có review M212; lần xác nhận này không yêu cầu review lại như chưa từng duyệt.
+- [x] AI Critique, misinterpretation hunt và phân loại tối ưu Phase 9 đã có review M212. Sinh viên bổ sung: đã có kinh nghiệm seminar performance, tự đọc số liệu và prompt thảo luận với AI; xác nhận trao đổi có trong audit, không cần kiểm tra lại. [Giải trình](student-metric-review.md).
 - [ ] Điền **self-assessment** từng hàng và tổng trong [README](../README.md); chưa có điểm do sinh viên cung cấp.
 
 ## 2. Audit đã cập nhật theo yêu cầu
@@ -38,6 +38,8 @@ Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm th�
 Nguồn xác nhận: [student-confirmation-20261202.json](../evidence/submission/student-confirmation-20261202.json). Không đổi mô tả thành “AI đã xem và xác minh video”.
 
 ## 4. Ảnh và phần cứng — sinh viên xác nhận CHƯA
+
+[Hướng dẫn chụp từng ảnh](evidence-capture-guide.md) · [thư mục lưu và ghi nguồn](../evidence/screenshots/README.md).
 
 - [ ] Bổ sung ảnh resource monitor/hardware theo đề, hoặc có xác nhận của giảng viên nếu dùng video/CSV thay thế. Hiện chưa có ảnh riêng; không giả bằng chứng lịch sử.
 - [ ] Đối chiếu hostname **DESKTOP-3TLJCRH** với các bài trước. Bảng cấu hình/JSON đã có nhưng chưa có bằng chứng đối chiếu.

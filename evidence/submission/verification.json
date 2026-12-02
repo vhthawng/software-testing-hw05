@@ -1,5 +1,5 @@
 {
-  "local_links_checked": 86,
+  "local_links_checked": 96,
   "historical_artifact_hashes_verified": 124,
   "bundle_deliverable_hashes_verified": 150,
   "demo": [
@@ -17,26 +17,26 @@
   "pdfs": [
     {
       "file": "report.pdf",
-      "bytes": 122487,
-      "sha256": "573df19e55256f82a30b7b218f380899cad3a7f58ae9eb8265d3bae7b4e65079",
+      "bytes": 122800,
+      "sha256": "7b4cbafbb7a1f80ba5146bc2a693698639ecc01682a06bdb1982196476cc9b8d",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/ai-critique.pdf",
       "bytes": 82032,
-      "sha256": "5897f01e694416246444f868d4c5fa38ff93c160681371f2f4e7a3730e8d1ef5",
+      "sha256": "edf1aeacf524c5a6b0ce1e951de34bda2d9f4f7db7576040358a619bba64d330",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/phase10-continuous-performance-proposal.pdf",
       "bytes": 103380,
-      "sha256": "9554864e27559ac9e2b71f34fa1023696ad01e17adf09d620d4682c8f3be053e",
+      "sha256": "81efb228daebcbcafcf93c02beb5a1cca211e1eddbd7947d27ebd92bc55cf0a1",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "ai-audit.pdf",
       "bytes": 617352,
-      "sha256": "a015b5a2265ca51c69fd17620a45f61a50194f892b0d88821bde6fd814798f42",
+      "sha256": "c38e343539eee0222096789cee4699782ebfccbf8a21dc63bbc6ebd1a3c398c0",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     }
   ],

@@ -16,7 +16,8 @@ def digest(path):
 
 def main():
     documents=['README.md','report.md','docs/submission-review-checklist.md','docs/demo-environment.md',
-               'docs/phase10-report.md','docs/skill-demo-script.md','docs/issues/README.md']
+               'docs/phase10-report.md','docs/skill-demo-script.md','docs/issues/README.md',
+               'docs/evidence-capture-guide.md','docs/student-metric-review.md','evidence/screenshots/README.md']
     checked_links=0
     for name in documents:
         path=ROOT/name

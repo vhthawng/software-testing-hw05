@@ -11,6 +11,33 @@ from pathlib import Path
 from summarize_smoke import distribution
 
 
+def resource_view(monitoring, resources):
+    body = '<h2>CPU and RAM — backend and k6</h2><p>Full-run sampled peaks, including warm-up/ramp-down. CPU is normalized across 16 logical processors. Working set is physical process memory; private bytes is a separate measure. Sampling can miss brief peaks.</p>'
+    body += '<table><tr><th>Process</th><th>Samples</th><th>Peak CPU (%)</th><th>Peak working set (MiB)</th><th>Peak private (MiB)</th></tr>'
+    timelines = {}
+    for role in ('backend', 'k6'):
+        value = resources[role]
+        body += f'<tr><td>{role}</td><td>{value["samples"]}</td><td>{value["peak_cpu_percent_of_16_processors"]:.2f}</td><td>{value["peak_working_set_MiB"]:.2f}</td><td>{value["peak_private_MiB"]:.2f}</td></tr>'
+        rows = [r for r in monitoring if r['role'] == role]
+        cpu = []
+        for before, after in zip(rows, rows[1:]):
+            dt = float(after['elapsed_seconds']) - float(before['elapsed_seconds'])
+            if dt > 0:
+                cpu.append((float(after['elapsed_seconds']), max(0, float(after['cpu_seconds_total']) - float(before['cpu_seconds_total'])) / dt / 16 * 100))
+        timelines[role] = {'cpu': cpu, 'ram': [(float(r['elapsed_seconds']), int(r['working_set_bytes']) / 1048576) for r in rows]}
+    body += '</table><p>Blue: backend. Red: k6. Time uses monitoring runner elapsed seconds; measurement is approximately 120–600s.</p>'
+    for key, title in [('cpu', 'CPU (% of total 16 logical processors)'), ('ram', 'Process working set (MiB)')]:
+        points = [point for series in timelines.values() for point in series[key]]
+        xmax = max(x for x, y in points) or 1
+        ymax = max(y for x, y in points) or 1
+        body += f'<h3>{title}</h3><p>Time: 0–{xmax:.0f}s; vertical scale: 0–{ymax:.2f}.</p><svg viewBox="0 0 1000 240" style="width:100%;border:1px solid #aaa" role="img" aria-label="{title}">'
+        for role, color in [('backend', '#1769aa'), ('k6', '#c62828')]:
+            coordinates = ' '.join(f'{20+x/xmax*960:.2f},{220-y/ymax*200:.2f}' for x, y in timelines[role][key])
+            body += f'<polyline fill="none" stroke="{color}" stroke-width="1.5" points="{coordinates}"/>'
+        body += '</svg>'
+    return body
+
+
 def summarize(directory):
     raw = directory / 'raw.ndjson.gz'
     if not raw.exists():
@@ -151,6 +178,9 @@ def summarize(directory):
     body = '<!doctype html><meta charset="utf-8"><title>EShop Load Run Summary</title><style>body{font:16px system-ui;max-width:1200px;margin:40px auto;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#f3f4f6;padding:20px}</style>'
     body += f'<h1>Load Run Summary — {html.escape(metadata["run_id"])}</h1><p>Measurement: 480 seconds, target 5 workflows/s. Performance: {result["performance_pass"]}. Business correctness: {result["business_correctness_pass"]}. Native k6 exit: {metadata["exit_code"]}.</p>'
     body += f'<p>Measured arrivals: {measurement["workflow_started"]}; HTTP RPS: {measurement["http_rps"]:.3f}; purchase TPS: {measurement["purchase_tps"]:.3f}; dropped iterations: {dropped}.</p>'
+    if metadata['exit_code'] is None:
+        body += '<p><strong>Execution metadata limitation:</strong> native exit code was not captured. The metric gates below are calculated from raw/native summary; they do not establish an observed process exit code.</p>'
+    body += resource_view(monitoring, resources)
     body += '<h2>Stage summary</h2><table><tr><th>Phase</th><th>Seconds</th><th>Started</th><th>HTTP requests</th><th>HTTP RPS</th><th>Completed purchases</th><th>Purchase TPS</th></tr>'
     for phase, values in phases.items():
         body += f'<tr><td>{phase}</td><td>{values["duration_seconds"]}</td><td>{values["workflow_started"]}</td><td>{values["http_reqs"]}</td><td>{values["http_rps"]}</td><td>{values["purchase_completed"]}</td><td>{values["purchase_tps"]}</td></tr>'

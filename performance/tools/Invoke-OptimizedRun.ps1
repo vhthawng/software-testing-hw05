@@ -39,6 +39,8 @@ $metadata.input_sha256=$hashes
 $metadata | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $runDir 'run-metadata.json') -Encoding utf8
 $arguments=@('run','--no-usage-report','--out',('"json=' + (Join-Path $runDir 'raw.ndjson') + '"'),'-e','RUN_AUTHORIZED=1','-e','BASE_RATE=5','-e',('SOAK_RATE='+$SoakRate),'-e','BASE_URL=http://127.0.0.1:3002','-e',('"OUTPUT_DIR=' + $runDir + '"'),('"'+$scriptFile+'"'))
 $testProcess=Start-Process -FilePath $k6File -ArgumentList $arguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runDir 'console.log') -RedirectStandardError (Join-Path $runDir 'stderr.log')
+# Retain the Windows process handle so ExitCode remains available after exit.
+$retainedTestHandle=$testProcess.Handle
 $guardProcess=Start-Process -FilePath ((Get-Content (Join-Path $projectRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python) -ArgumentList @('-B','-X','utf8',(Join-Path $PSScriptRoot 'http_safety_guard.py'),$runDir,'950') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $runDir 'guard-stderr.log')
 Write-Host "k6 PID=$($testProcess.Id); backend PID=$($session.pid); demo port=3002; output=$runDir"
 $clock=[Diagnostics.Stopwatch]::StartNew(); $lowMemorySince=$null; $largeProcessSince=@{}; $poll=0; $freeBytes=$null

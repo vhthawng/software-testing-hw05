@@ -6,7 +6,7 @@
 *.log -text
 *.sqlite binary
 *.gz binary
-ai-audit.md -text
+ai-audit.md -text -whitespace
 # Native console/PowerShell evidence may contain CRLF and layout whitespace.
 # Preserve those bytes rather than treating generated output as source formatting.
 results/** -text -whitespace

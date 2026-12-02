@@ -1,9 +1,34 @@
 {
   "files": [
     {
+      "path": "ai-audit/attachments/workflow-image-01.png",
+      "bytes": 198629,
+      "sha256": "8c18629d84cd83d39699c8644f6ee8da1a0d6ca23f724115fccdeed80765d545"
+    },
+    {
+      "path": "ai-audit/conversation.jsonl",
+      "bytes": 314045,
+      "sha256": "e6def5cd5a00e52e8db25a6b88f7e16d7cf4768887a3de1850a4c4d8618475d7"
+    },
+    {
+      "path": "ai-audit/manifest.json",
+      "bytes": 1125,
+      "sha256": "08ee75f1c6c53c9cb728b16a263ab533c589ac1c91b1636bbb37ad498072c856"
+    },
+    {
+      "path": "ai-audit.md",
+      "bytes": 302699,
+      "sha256": "d8afcab6687e1f011123ba48161cc3b703ef60ec769c81433ed82545b4dfcf40"
+    },
+    {
+      "path": "ai-audit.pdf",
+      "bytes": 617352,
+      "sha256": "a015b5a2265ca51c69fd17620a45f61a50194f892b0d88821bde6fd814798f42"
+    },
+    {
       "path": "docs/ai-critique.pdf",
       "bytes": 82032,
-      "sha256": "0531b9b85d821c216bc1dae4a132ec29e9f59ede127186298518cd42024ac588"
+      "sha256": "5897f01e694416246444f868d4c5fa38ff93c160681371f2f4e7a3730e8d1ef5"
     },
     {
       "path": "docs/demo-environment.md",
@@ -17,18 +42,18 @@
     },
     {
       "path": "docs/phase10-continuous-performance-proposal.md",
-      "bytes": 17063,
-      "sha256": "fd8f22ac81b7db1117194c98c1544b6b6768fb9b742081d9f34cea99abfeaab8"
+      "bytes": 17359,
+      "sha256": "4135c3e829fb7baaf5dbb973e888734f6b664afc84e2be7400bb46469196c7e5"
     },
     {
       "path": "docs/phase10-continuous-performance-proposal.pdf",
-      "bytes": 103041,
-      "sha256": "ab6e6f56521fa7882894760df5e8404f7412ae1e3f4a4bbd6e9597572d507ae0"
+      "bytes": 103380,
+      "sha256": "9554864e27559ac9e2b71f34fa1023696ad01e17adf09d620d4682c8f3be053e"
     },
     {
       "path": "docs/phase10-report.md",
-      "bytes": 3644,
-      "sha256": "81a71702a7d93400928821ca165e6b7ae1905fbf7e23acbc9967e1921f67be11"
+      "bytes": 3940,
+      "sha256": "ba78528faf01f295ab93f58be582e2c49f91f435418c87f799fbacea4c88a73c"
     },
     {
       "path": "docs/skill-demo-script.md",
@@ -37,8 +62,8 @@
     },
     {
       "path": "docs/submission-review-checklist.md",
-      "bytes": 7431,
-      "sha256": "927dcbbf041ab0f918025f15e41cd547594cd6068083cc4e0f44e931db89b68a"
+      "bytes": 5796,
+      "sha256": "c24ec53da1dfd6b0ff4c506504416f72a570329a4c1054c8d2a7347a3ad806d8"
     },
     {
       "path": "evidence/demo/provenance.json",
@@ -52,13 +77,18 @@
     },
     {
       "path": "evidence/submission/pdf-verification.json",
-      "bytes": 824,
-      "sha256": "ac4c56f444d7ea0f74a8126f8f226ce581b2aae3ac1f367f27b5519b45ca2484"
+      "bytes": 394,
+      "sha256": "d13fc79119f6b25d92b1bfd5609f350b88945ba565f847fdd61d747cacac2e6e"
+    },
+    {
+      "path": "evidence/submission/student-confirmation-20261202.json",
+      "bytes": 1118,
+      "sha256": "9f7f1cf0bf488e57eac90e2f84a20c1bd830c72e27615a51c463489cbcbb3a7c"
     },
     {
       "path": "evidence/submission/verification.json",
-      "bytes": 1251,
-      "sha256": "f1c3473bada8c5da6f707f70e2a1838b58fcc41a7d3c00e08e9925e47a548fbc"
+      "bytes": 1829,
+      "sha256": "8aea1039534587788dfe8c95718bf8386dd6cf61bb9aec00fb824fe8bb7c1433"
     },
     {
       "path": "git-log.txt",
@@ -67,28 +97,28 @@
     },
     {
       "path": "performance/tools/build_submission_pdfs.py",
-      "bytes": 9716,
-      "sha256": "1c958e5716fd0660720c08b1375ac79b1285f838194bdba1dd1ae88c19f62f59"
+      "bytes": 11164,
+      "sha256": "802fb898906d2ba29dc1f520493dc9711cc10e3b6c74b68f417a1a56eb538496"
     },
     {
       "path": "performance/tools/verify_submission.py",
-      "bytes": 4423,
-      "sha256": "bc6f2458934fb20a799f17604bbd9b8fbbad6f6ac399d6cd156889f117f4c429"
+      "bytes": 5351,
+      "sha256": "9baabd3624137a9dc38f6082e02bed53249e6111370e08e909b8b2b8a7785a7f"
     },
     {
       "path": "README.md",
-      "bytes": 7352,
-      "sha256": "b332f3e09ac555fc0691b56f4b3a9ba7bc886967ae6390f5c35360fbd93e8a8a"
+      "bytes": 7667,
+      "sha256": "4e2b064312a10886f730b0e49cdab6f2bd4e94770bda44d03dda627bfe49caf7"
     },
     {
       "path": "report.md",
-      "bytes": 25223,
-      "sha256": "892d17d01436606e58a50d3c426203e7a75a55321fb6525a5717cfad39b59e77"
+      "bytes": 25752,
+      "sha256": "d34fd29ff6a194322944eaa7d1672b05c4dae9650f6a51f17fa31e31048dd2f8"
     },
     {
       "path": "report.pdf",
-      "bytes": 121832,
-      "sha256": "efc831ee857b1edd1c05effb129a63a50167bb1ea7ae7e1a020eb4d9f9089fa4"
+      "bytes": 122487,
+      "sha256": "573df19e55256f82a30b7b218f380899cad3a7f58ae9eb8265d3bae7b4e65079"
     },
     {
       "path": "results/video-load-20261202-092731-430/after.json",

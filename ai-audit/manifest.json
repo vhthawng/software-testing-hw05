@@ -1,0 +1,35 @@
+{
+  "thread_id": "01a21d9a-3637-7793-97f6-b99999f876fe",
+  "snapshot_last_source_record_utc": "2026-11-30T09:34:09.556Z",
+  "conversation_last_message_utc": "2026-11-30T09:34:09.491Z",
+  "template_sha256": "36a8c52a37dde77440bffc6036994cfc0bd443f43d51013fb66f9bd28200adf6",
+  "report_sha256": "d8afcab6687e1f011123ba48161cc3b703ef60ec769c81433ed82545b4dfcf40",
+  "transcript_sha256": "e6def5cd5a00e52e8db25a6b88f7e16d7cf4768887a3de1850a4c4d8618475d7",
+  "artifact_count": 50,
+  "message_count": 258,
+  "text_blocks_verified": 260,
+  "image_count": 1,
+  "role_counts": {
+    "user": 52,
+    "assistant": 206
+  },
+  "phase_counts": {
+    "commentary": 163,
+    "final_answer": 43
+  },
+  "excluded_metadata_counts": {
+    "environment_or_workspace_metadata": 3
+  },
+  "checks": {
+    "verbatim_blocks_exact": true,
+    "jsonl_roundtrip": true,
+    "anchors_resolve": true,
+    "images_hash_match": true
+  },
+  "manual_review_update": {
+    "date_local": "2026-12-02",
+    "scope": "Review fields, student conclusion/disclosure and typed-name signature only",
+    "transcript_unchanged": true,
+    "watcher_invoked": false
+  }
+}

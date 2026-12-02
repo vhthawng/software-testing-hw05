@@ -1,5 +1,5 @@
 {
-  "local_links_checked": 85,
+  "local_links_checked": 86,
   "historical_artifact_hashes_verified": 124,
   "bundle_deliverable_hashes_verified": 150,
   "demo": [
@@ -17,26 +17,33 @@
   "pdfs": [
     {
       "file": "report.pdf",
-      "pages": 8,
-      "sha256": "efc831ee857b1edd1c05effb129a63a50167bb1ea7ae7e1a020eb4d9f9089fa4",
-      "vietnamese_extracts": true
+      "bytes": 122487,
+      "sha256": "573df19e55256f82a30b7b218f380899cad3a7f58ae9eb8265d3bae7b4e65079",
+      "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/ai-critique.pdf",
-      "pages": 1,
-      "sha256": "0531b9b85d821c216bc1dae4a132ec29e9f59ede127186298518cd42024ac588",
-      "vietnamese_extracts": true
+      "bytes": 82032,
+      "sha256": "5897f01e694416246444f868d4c5fa38ff93c160681371f2f4e7a3730e8d1ef5",
+      "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/phase10-continuous-performance-proposal.pdf",
-      "pages": 6,
-      "sha256": "ab6e6f56521fa7882894760df5e8404f7412ae1e3f4a4bbd6e9597572d507ae0",
-      "vietnamese_extracts": true
+      "bytes": 103380,
+      "sha256": "9554864e27559ac9e2b71f34fa1023696ad01e17adf09d620d4682c8f3be053e",
+      "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
+    },
+    {
+      "file": "ai-audit.pdf",
+      "bytes": 617352,
+      "sha256": "a015b5a2265ca51c69fd17620a45f61a50194f892b0d88821bde6fd814798f42",
+      "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     }
   ],
-  "videos": "User-provided links; content and visibility not independently verified",
+  "videos": "Student confirmed accepted on 2026-12-02; demo scope Load/Stress, Spike omission explained per student",
   "pending_review": "docs/submission-review-checklist.md",
   "audit_transcript_modified": false,
   "audit_logging_invoked": false,
+  "audit_review_updated": true,
   "submission_zip_created": false
 }

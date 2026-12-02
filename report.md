@@ -1,13 +1,15 @@
 # HW05 — Performance Testing với k6
 
 **Võ Hữu Thắng — MSSV 23120355**
-Môn học: Kiểm chứng Phần mềm — FIT, HCMUS.
+Môn học/lớp: **Kiểm thử phần mềm - CQ2023/3**, FIT, HCMUS.
+
+Giảng viên: **Lâm Quang Vũ**.
 Ngày tổng hợp: **02/12/2026**, Asia/Bangkok (UTC+7).
 Repository: [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05).
 
 ## 1. Tóm tắt kết quả
 
-Bài làm kiểm thử backend EShop bằng k6, dùng cùng workflow khách hàng mới đăng ký và mua hàng cho Load, Stress, Spike và Soak. AI hỗ trợ thiết kế, triển khai, phân tích; sinh viên đã review các nội dung Phase 9 theo xác nhận lưu trong hồ sơ. Báo cáo tổng hợp này và các kết quả mới vẫn cần sinh viên review trước khi nộp.
+Bài làm kiểm thử backend EShop bằng k6, dùng cùng workflow khách hàng mới đăng ký và mua hàng cho Load, Stress, Spike và Soak. AI hỗ trợ thiết kế, triển khai, phân tích; sinh viên đã review các nội dung Phase 9 theo xác nhận lưu trong hồ sơ. Ngày 02/12, sinh viên xác nhận đã verify báo cáo tối ưu, chấp nhận proposal và double-check audit. Bản tổng hợp/PDF cuối vẫn được giữ trong checklist để sinh viên kiểm tra trình bày trước nộp.
 
 Ở phiên bản gốc A, Load 5 workflow/s và Soak 20 workflow/s đạt các ngưỡng hiệu năng trong cửa sổ quan sát. Stress/Spike đặt 40/s phát thiếu tải và vượt read SLO. Cả bốn run A thất bại correctness do giỏ không được xóa sau checkout. Hai lỗi chức năng đã đăng GitHub: giỏ không xóa và login lockout sai chính sách.
 
@@ -159,7 +161,7 @@ Hai issues có steps/expected/actual và bằng chứng file, chưa có screensh
 
 AI analysis đã kiểm tra 124 artifact lịch sử và đối chiếu 295 endpoint-phase populations bằng analyzer của skill; báo [verification](evidence/phase9/verification.json). Các sai sót thực gồm bỏ native Stress dashboard dù chỉ được yêu cầu bỏ ảnh, và thiếu CPU/RAM trong tổng kết đầu. Chúng là thiếu sót thực thi/bàn giao, không phải lỗi đọc metric. Các nhận định metric định lượng đã đối chiếu là đúng; không tạo lỗi metric giả để đủ số lượng. Xem [misinterpretation hunt](docs/phase9-misinterpretation-hunt.md) và [phân loại đề xuất khả thi/hallucinated](docs/phase9-optimization-review.md).
 
-Phần Task 2 cần sinh viên kiểm tra mức đáp ứng yêu cầu “misinterpretation” vì hiện chưa có ví dụ AI thực sự đọc sai giá trị raw. Các bản Phase 9/AI Critique đã được sinh viên review theo M212; báo cáo tổng hợp, proposal và phần retest mới chưa được tự xác nhận thay sinh viên.
+Phần Task 2 cần sinh viên kiểm tra mức đáp ứng yêu cầu “misinterpretation” vì hiện chưa có ví dụ AI thực sự đọc sai giá trị raw. Các bản Phase 9/AI Critique đã được sinh viên review theo M212. Ngày 02/12, sinh viên xác nhận đã đọc/verify báo cáo tối ưu, proposal và double-check các kết quả audit; đây là xác nhận của sinh viên, không phải AI tự đánh giá thay.
 
 ## 11. Continuous Performance Testing proposal
 
@@ -193,11 +195,11 @@ Skill generic: [k6-performance-testing](.agents/skills/k6-performance-testing/SK
 | Agent skill demo | [YouTube — siVMF85FNkk](https://youtu.be/siVMF85FNkk) |
 | Performance testing demo | [YouTube — Zlo52LXuqNM](https://youtu.be/Zlo52LXuqNM) |
 
-Sinh viên xác nhận đã quay và cung cấp link. Công cụ web không đọc được video nên chưa độc lập xác nhận thời lượng, chế độ unlisted, giọng người quay, đủ Load/Stress/Spike và tool/resource monitor cùng khung hình. Checklist còn lại yêu cầu sinh viên tự kiểm tra các điểm này, không đánh dấu đạt từ một URL.
+Sinh viên đã xác nhận ngày 02/12 rằng hai video đạt và không yêu cầu kiểm tra lại. Phần performance minh họa Load/Stress; Spike không quay thêm vì tương đồng và lý do này đã được sinh viên giải thích trong video. Ghi nhận theo xác nhận của sinh viên, không mô tả như có run Spike quay mới hoặc như AI đã xem video.
 
 ## 13. Dữ liệu quay ngày 02/12, tách khỏi run chính
 
-Đã bảo toàn hai run thực từ worktree video trong repo chính, giữ metadata/provenance, raw gzip, report và monitoring. Chưa tìm thấy run Spike mới trong worktree video; điều này không làm mất Spike A/B chính thức, nhưng cần kiểm tra cảnh Spike trong video.
+Đã bảo toàn hai run thực từ worktree video trong repo chính, giữ metadata/provenance, raw gzip, report và monitoring. Không có run Spike quay mới: sinh viên chủ động lược phần này vì tương đồng và đã giải thích trên video; Spike A/B chính thức vẫn được giữ đầy đủ.
 
 | Run quay | Tải chính | Read/write p95 ms | Correctness | Native exit |
 |---|---|---|---|---|
@@ -216,11 +218,11 @@ AI giúp tổ chức workload, tạo script k6 và tổng hợp nhiều phép đ
 
 ## 15. Khai báo AI, giới hạn và hồ sơ cần xác nhận
 
-AI đã hỗ trợ thiết kế, tạo script/data, phân tích và biên soạn báo cáo. Nguồn raw/process telemetry/snapshot đến từ thực thi công cụ. Video và lời thuyết minh do sinh viên cung cấp; không giả chữ ký, self-assessment, review hoặc bằng chứng chưa có. [AI Audit Report hiện có](ai-audit.md) là phụ lục riêng, còn trường chờ sinh viên; lần tổng hợp này không bật audit hoặc nối chat theo yêu cầu người dùng. Chưa xuất PDF audit để tránh coi bản thiếu review là bản hoàn tất.
+AI đã hỗ trợ thiết kế, tạo script/data, phân tích và biên soạn báo cáo. Nguồn raw/process telemetry/snapshot đến từ thực thi công cụ. Video và lời thuyết minh do sinh viên cung cấp; không tạo giả self-assessment hoặc bằng chứng. [AI Audit Markdown](ai-audit.md) và [PDF](ai-audit.pdf) đã cập nhật theo xác nhận double-check ngày 02/12: lớp/giảng viên, review, kết luận theo ý sinh viên, Mandatory Disclosure và chữ ký họ tên đánh máy được điền theo yêu cầu trực tiếp. Không tạo ảnh chữ ký tay/chữ ký số; transcript và phụ lục nguyên văn giữ nguyên, không bật watcher hoặc nối chat.
 
-Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh riêng còn thiếu và nội dung video chưa được công cụ xác minh. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
+Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh riêng còn thiếu; video đã được sinh viên xác nhận đạt với phạm vi minh họa Load/Stress nêu trên. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
 
-README có bảng self-assessment để sinh viên điền; [checklist rà soát](docs/submission-review-checklist.md) liệt kê đúng các trường cần đọc/điền, điều kiện video/ảnh, sync GitHub và PDF audit. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
+README có bảng self-assessment để sinh viên điền; [checklist rà soát](docs/submission-review-checklist.md) liệt kê đúng các trường cần đọc/điền, các phần còn lại về ảnh/phần cứng, điểm tự chấm, bản PDF và sync GitHub. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
 
 ## Tài liệu nguồn
 

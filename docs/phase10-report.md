@@ -1,5 +1,7 @@
 # Phase 10 — Proposal và chuẩn bị demo Agent Skill
 
+> **Sinh viên xác nhận 02/12/2026:** Võ Hữu Thắng đã đọc, verify và chấp nhận proposal continuous performance testing; không yêu cầu CI thật vì đề yêu cầu đề xuất. Nguồn: [xác nhận sinh viên](../evidence/submission/student-confirmation-20261202.json).
+
 Sinh viên: **Võ Hữu Thắng — 23120355**. Ngày thực hiện: **30/11/2026**, Asia/Bangkok.
 
 **Cập nhật 02/12/2026:** sinh viên đã cung cấp [video Agent Skill](https://youtu.be/siVMF85FNkk) và [video performance testing](https://youtu.be/Zlo52LXuqNM). Trạng thái “chưa quay” dưới đây mô tả thời điểm chuẩn bị 30/11; không phải trạng thái mới nhất. Kịch bản 120s là phương án chuẩn bị, không tự coi đó là nội dung video thực. Xem [báo cáo tổng hợp](../report.md) và [checklist](submission-review-checklist.md) để kiểm tra nội dung video, review và hồ sơ cuối. Proposal vẫn là thiết kế, chưa triển khai CI.

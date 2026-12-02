@@ -1,5 +1,7 @@
 # Đề xuất Continuous Performance Testing cho EShop
 
+> **Sinh viên xác nhận 02/12/2026:** Võ Hữu Thắng đã đọc, verify và chấp nhận proposal continuous performance testing; không yêu cầu CI thật vì đề yêu cầu đề xuất. Nguồn: [xác nhận sinh viên](../evidence/submission/student-confirmation-20261202.json).
+
 Sinh viên: **Võ Hữu Thắng — 23120355**. Ngày soạn: **30/11/2026**, Asia/Bangkok.
 
 ## Mục tiêu và phạm vi

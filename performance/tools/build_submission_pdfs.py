@@ -1,4 +1,4 @@
-"""Render selected Markdown deliverables with Vietnamese fonts; never touches audit."""
+"""Render Markdown with Vietnamese fonts; --include-audit reads the existing audit only."""
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
@@ -9,7 +9,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, PageBreak, Image
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +29,7 @@ STYLES.add(ParagraphStyle(name='CodeVN', fontName='VN', fontSize=8, leading=11, 
 
 def inline(text):
     text = escape(text)
+    text = text.replace('&lt;br&gt;', '<br/>').replace('&lt;br/&gt;', '<br/>')
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<link href="{m[2]}" color="#146c94">{m[1]}</link>', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     text = re.sub(r'`([^`]+)`', r'<font color="#7c2d12">\1</font>', text)
@@ -104,19 +105,37 @@ def parse_markdown(source):
             i+=1;continue
         if line=='<!-- pagebreak -->':
             story.append(PageBreak());i+=1;continue
+        anchor=re.fullmatch(r'<a id="([^"]+)"></a>',line)
+        if anchor:
+            story.append(Paragraph(f'<a name="{anchor[1]}"/>',STYLES['BodyVN']));i+=1;continue
+        picture=re.fullmatch(r'!\[[^]]*\]\(([^)]+)\)',line)
+        if picture:
+            path=ROOT/picture[1]
+            if path.exists():
+                image=Image(str(path));scale=min(491/image.imageWidth,490/image.imageHeight,1)
+                image.drawWidth=image.imageWidth*scale;image.drawHeight=image.imageHeight*scale
+                story.append(image);i+=1;continue
         if line.startswith('```'):
-            language=line[3:];code=[];i+=1
-            while i<len(lines) and not lines[i].strip().startswith('```'):
+            fence=re.match(r'^`+',line)[0]
+            language=line[len(fence):];code=[];i+=1
+            while i<len(lines) and lines[i].strip()!=fence:
                 code.append(lines[i]);i+=1
             story.append(pipeline_drawing(detailed='Poll SUT SHA' in '\n'.join(code)) if language=='mermaid' else Paragraph('<br/>'.join(escape(v) for v in code), STYLES['CodeVN']))
             i+=1;continue
         if line.startswith('|'):
-            rows=[]
+            rows=[];raw_rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
                 cells=[c.strip() for c in lines[i].strip().strip('|').split('|')]
                 if not all(re.fullmatch(r':?-+:?',c) for c in cells):
+                    raw_rows.append(cells)
                     rows.append([Paragraph(inline(c),STYLES['CellVN']) for c in cells])
                 i+=1
+            if raw_rows[0][0]=='Artifact' and len(raw_rows[0])==6:
+                for cells in raw_rows[1:]:
+                    story.append(Paragraph(inline(f'{cells[0]} — {cells[3]}'),STYLES['H3VN']))
+                    for label,value in zip(['Prompt / công cụ','Output','Verdict','Lý do / căn cứ','Bản dùng / sửa'],cells[1:]):
+                        story.append(Paragraph(f'<b>{label}:</b> '+inline(value),STYLES['BodyVN']))
+                continue
             count=max(map(len,rows))
             for row in rows:
                 row.extend([Paragraph('',STYLES['CellVN'])]*(count-len(row)))
@@ -140,7 +159,7 @@ def parse_markdown(source):
         if line.startswith('> '):line=line[2:]
         paragraph=[line]
         i+=1
-        while i<len(lines) and lines[i].strip() and not lines[i].lstrip().startswith(('#','|','- ','```','> ')):
+        while i<len(lines) and lines[i].strip() and not lines[i].lstrip().startswith(('#','|','- ','```','> ','<a ','<!--')):
             paragraph.append(lines[i].strip());i+=1
         paragraph_flow=Paragraph(inline(' '.join(paragraph)),STYLES['BodyVN'])
         if paragraph[0].startswith('Đoạn dưới giữ nguyên bản sinh viên'):
@@ -170,5 +189,11 @@ def build(relative):
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-audit',action='store_true')
+    args=parser.parse_args()
     for relative in ['report.md','docs/ai-critique.md','docs/phase10-continuous-performance-proposal.md']:
         build(relative)
+    if args.include_audit:
+        build('ai-audit.md')

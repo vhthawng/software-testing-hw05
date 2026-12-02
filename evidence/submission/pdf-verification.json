@@ -1,26 +1,11 @@
-[
-  {
-    "file": "report.pdf",
-    "pages": 8,
-    "rendered_pages": 8,
-    "nonempty_pages": true,
-    "vietnamese_text_extracts": true,
-    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
-  },
-  {
-    "file": "docs/ai-critique.pdf",
-    "pages": 1,
-    "rendered_pages": 1,
-    "nonempty_pages": true,
-    "vietnamese_text_extracts": true,
-    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
-  },
-  {
-    "file": "docs/phase10-continuous-performance-proposal.pdf",
-    "pages": 6,
-    "rendered_pages": 6,
-    "nonempty_pages": true,
-    "vietnamese_text_extracts": true,
-    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
-  }
-]
+{
+  "method": "Review source Markdown tables and fields, then export PDF directly",
+  "pdf_parsing_or_rendering_after_latest_user_instruction": false,
+  "files": [
+    "report.pdf",
+    "ai-audit.pdf",
+    "docs/ai-critique.pdf",
+    "docs/phase10-continuous-performance-proposal.pdf"
+  ],
+  "note": "Supersedes earlier PDF visual QA receipt; latest PDFs are not re-parsed per user request."
+}

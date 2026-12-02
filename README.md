@@ -10,12 +10,12 @@ Repository công khai: [vhthawng/software-testing-hw05](https://github.com/vhtha
 - **Demo performance testing:** [YouTube](https://youtu.be/Zlo52LXuqNM).
 - **Demo Agent Skill:** [YouTube](https://youtu.be/siVMF85FNkk).
 - **AI Critique đã được sinh viên review:** [Markdown](docs/ai-critique.md) · [PDF](docs/ai-critique.pdf).
-- **AI Audit phụ lục:** [ai-audit.md](ai-audit.md), còn thông tin/review/chữ ký; PDF audit chờ hoàn thiện bản này.
+- **AI Audit phụ lục:** [Markdown](ai-audit.md) · [PDF](ai-audit.pdf). Review, kết luận, lời khai và chữ ký họ tên đánh máy đã cập nhật theo xác nhận sinh viên 02/12; transcript giữ nguyên.
 - **Continuous Performance Testing:** [proposal](docs/phase10-continuous-performance-proposal.md).
 - **Các mục cần sinh viên kiểm tra trước nộp:** [checklist](docs/submission-review-checklist.md).
 - **Git commit log:** [git-log.txt](git-log.txt).
 
-Hai video do sinh viên cung cấp. Chưa xác minh độc lập nội dung/độ dài/unlisted bằng công cụ; xem checklist để kiểm tra. Không tạo ZIP trong lượt hoàn thiện này.
+Sinh viên đã xác nhận hai video đạt ngày 02/12 và không yêu cầu kiểm tra lại. Phần minh họa performance dùng Load/Stress; Spike được lược vì tương đồng và lý do đã trình bày trong video. Không tuyên bố có run Spike quay mới. Không tạo ZIP.
 
 ## Test summary
 
@@ -44,7 +44,7 @@ Ba view tùy biến là output tương đương bên k6; native dashboard là ar
 
 Bốn run B và native dashboards: [Load](results/optimized-load-20261130/k6-dashboard.html), [Stress](results/optimized-stress-20261130/k6-dashboard.html), [Spike](results/optimized-spike-20261130/k6-dashboard.html), [Soak retest](results/optimized-soak-retest-20261130/k6-dashboard.html). [Báo cáo A/B](docs/optimization-bundle-report.md), [raw Soak A](results/soak-20261130-phase8-20/raw.ndjson.gz), [Soak B đầu bị gián đoạn](results/optimized-soak-20261130/interrupted-run.json).
 
-Hai run quay ngày 02/12 được giữ riêng: [Load demo](results/video-load-20261202-092731-430/report/index.html) và [Stress demo](results/video-stress-20261202-094920-745/report/index.html). Load demo thiếu native exit code (null), không đọc thành exit 0; các số liệu vẫn được lưu. Chưa tìm thấy run Spike mới trong worktree video, cần tự kiểm tra cảnh tương ứng trong video; Spike chính thức vẫn đầy đủ.
+Hai run quay ngày 02/12 được giữ riêng: [Load demo](results/video-load-20261202-092731-430/report/index.html) và [Stress demo](results/video-stress-20261202-094920-745/report/index.html). Load demo thiếu native exit code (null), không đọc thành exit 0; các số liệu vẫn được lưu. Sinh viên chủ động không quay Spike vì tương đồng và đã giải thích trên video; Spike chính thức vẫn đầy đủ.
 
 ## Cấu trúc và tái lập
 
@@ -70,4 +70,4 @@ HTML nên mở local để xem đầy đủ; GitHub thường hiển thị sourc
 | 6 | Agent Skills | 10 | Chờ sinh viên |
 | | **Tổng** | **100** | **Chờ sinh viên** |
 
-Không tự chấm hoặc ký thay sinh viên. Trước nộp cần hoàn thiện audit, review nội dung mới, kiểm tra video/ảnh theo đề và xem [checklist](docs/submission-review-checklist.md). Bản audit hiện có được giữ nguyên; ghi chat tự động đã tạm dừng theo yêu cầu.
+Không tự chấm điểm thay sinh viên. Audit đã được double-check, báo cáo tối ưu và proposal đã được sinh viên duyệt; chữ ký audit là họ tên đánh máy theo yêu cầu trực tiếp. Ảnh/phần cứng, self-assessment và các mục còn lại xem [checklist](docs/submission-review-checklist.md). Ghi chat tự động vẫn tạm dừng; lần này chỉ cập nhật review/thông tin, không nối transcript.

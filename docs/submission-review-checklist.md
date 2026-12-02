@@ -1,66 +1,55 @@
 # Checklist cần sinh viên rà soát trước nộp
 
-Ngày rà soát: **02/12/2026**. Sinh viên: **Võ Hữu Thắng — 23120355**. Không tạo ZIP theo yêu cầu; không tự đánh dấu human review hay ký. Dấu chưa chọn là việc còn cần xác nhận, không có nghĩa mọi nội dung đó đều sai.
+Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm thử phần mềm - CQ2023/3**. Giảng viên: **Lâm Quang Vũ**. Dấu [x] dưới đây ghi theo xác nhận trực tiếp của sinh viên hoặc bước kỹ thuật đã thực hiện, không phải AI tự chấm. Không tạo ZIP, không bật ghi chat.
 
-## 1. Đọc và xác nhận nội dung mới
+## 1. Nội dung và human review
 
-- [ ] Đọc [báo cáo chính](../report.md) và [PDF](../report.pdf): phân biệt A/B/demo, correctness fail trên A, Spike B recovery tương đối chưa đạt, Soak gián đoạn giữ nguyên và giới hạn capacity/endurance.
-- [ ] Đọc [báo cáo tối ưu](optimization-bundle-report.md): chấp nhận bằng chứng validation/retest và giới hạn trước/sau lịch sử. Chưa có lời xác nhận review mới cho tài liệu này trong hồ sơ.
-- [ ] Đọc [continuous testing proposal](phase10-continuous-performance-proposal.md): scope là proposal, chưa có CI thật; advisory 5/10ms chưa calibration. Review này chưa được ghi nhận.
-- [ ] Đọc [README](../README.md) và điền self-assessment từng hàng/tổng; không cần tự chấm đủ 100 nếu còn thiếu bằng chứng.
-- [ ] Kiểm tra PDF hiển thị đúng tiếng Việt, bảng/flowchart và liên kết; kiểm tra lại sau mọi chỉnh sửa Markdown bằng công cụ build PDF.
+- [ ] Đọc bản cuối [báo cáo chính Markdown](../report.md) sau lần cập nhật mới nhất; PDF được xuất trực tiếp từ Markdown.
+- [x] **Báo cáo tối ưu/retest:** sinh viên đã đọc, verify và xác nhận oke; giữ nguyên kết quả/ngoại lệ, không chuyển Spike recovery fail thành PASS.
+- [x] **Continuous proposal:** sinh viên đã verify và chấp nhận. Không cần triển khai CI thật vì đề yêu cầu proposal.
+- [x] **Audit:** sinh viên đã double-check các kết quả và xác nhận đạt; cập nhật các verdict còn chờ của output có thật.
+- [x] AI Critique, misinterpretation hunt và phân loại tối ưu Phase 9 đã có review M212; lần xác nhận này không yêu cầu review lại như chưa từng duyệt.
+- [ ] Điền **self-assessment** từng hàng và tổng trong [README](../README.md); chưa có điểm do sinh viên cung cấp.
 
-AI Critique, misinterpretation hunt và phân loại tối ưu Phase 9 **đã có xác nhận M212**; không yêu cầu bạn xác nhận lại như thể chưa từng review. Tuy nhiên mục Task 2 đang chỉ ra hai lỗi thực về bàn giao/tổng kết, chưa có ví dụ AI thực sự đọc sai số raw; tự cân nhắc mức đáp ứng yêu cầu và giải thích trung thực, không tạo lỗi giả.
+## 2. Audit đã cập nhật theo yêu cầu
 
-## 2. Audit hiện có — chưa thay đổi ở lượt này
+- [x] Điền lớp/khóa, giảng viên, họ tên, MSSV, ngày xác nhận.
+- [x] 48 lượt có output đã được sinh viên xác nhận: 47 VALID, A43 giữ INCOMPLETE để ghi nhận chấp nhận sau sửa. Không còn output đang chờ verdict.
+- [x] A14/A25 được xử lý là **không có output**, giữ prompt và không tạo kết quả giả; không tính hai lượt này vào độ chính xác AI.
+- [x] Bổ sung lý do/căn cứ và cách dùng/sửa từng hàng theo xác nhận double-check; không khai sinh viên tự viết toàn bộ mã do AI hỗ trợ.
+- [x] Kết luận **126 từ**: dùng AI cho tác vụ lặp lại/implement, con người chịu trách nhiệm review đúng dữ liệu, đúng ý mình và đạt yêu cầu.
+- [x] Mandatory Disclosure được điền dựa trên vai trò thực tế của sinh viên/AI và nguồn bằng chứng.
+- [x] Chữ ký là **VÕ HỮU THẮNG đánh máy**, được điền theo yêu cầu trực tiếp. Không tạo ảnh chữ ký tay hoặc chứng thư số.
+- [x] [AI Audit PDF](../ai-audit.pdf) được xuất từ Markdown đã cập nhật. Phụ lục M001–M258 và JSONL giữ nguyên; chỉ sửa phần review/thông tin.
+- [x] Đã kiểm tra cấu trúc bảng Markdown audit và thông tin điền; xuất lại PDF trực tiếp từ Markdown, không parse/render PDF theo yêu cầu mới nhất.
+- [ ] Phạm vi log: transcript vẫn kết thúc M258 ngày 30/11 theo yêu cầu dừng lưu. Đề yêu cầu ghi toàn bộ quá trình AI; sinh viên quyết định cách hoàn thiện phần log sau mốc này nếu cần. Lần cập nhật review không tự nối lại prompt/output mới.
 
-- [ ] Điền lớp/khóa trong [ai-audit.md](../ai-audit.md:21).
-- [ ] Xử lý 10 verdict còn chờ: **A14, A25, A42, A44, A45, A46, A47, A48, A49, A50**. A14/A25 không có output ghi nhận, nên chú thích lượt bị ngắt thay vì tự coi VALID.
-- [ ] Hoàn thiện cột lý do/dẫn chiếu kỹ thuật và bản SV sửa: hiện **49 dòng** còn placeholder. Với artifact dùng nguyên, ghi rõ dùng nguyên và lý do; không nhất thiết phải sửa mọi artifact.
-- [ ] Mục 5: viết **80–150 chữ** kết luận dùng AI; khác AI Critique 243 từ đã có.
-- [ ] Mục 6: thay placeholder Mandatory Disclosure bằng lời khai đúng thực tế; không khai tự viết phần không thực sự tự viết.
-- [ ] Phần chữ ký: họ tên, MSSV, lớp/khóa, giảng viên, ngày, chữ ký; giữ thông tin chính xác của bạn.
-- [ ] Sau khi chốt review, cập nhật bảng thống kê verdict rồi xuất **AI Audit PDF**. Chưa tạo PDF audit từ bản còn thiếu để tránh nhầm đã hoàn tất.
-- [ ] Đề yêu cầu log toàn bộ quá trình AI; audit hiện kết thúc ở M258 ngày 30/11 vì bạn đã yêu cầu dừng lưu. Quyết định cách đáp ứng phần log sau thời điểm này trước nộp. Không tự nối lại, không trigger skill hoặc sửa transcript khi bạn chưa yêu cầu.
+## 3. Video — đã được sinh viên xác nhận, không kiểm tra lại
 
-## 3. Hai video đã có link — kiểm tra nội dung thật
-
-| Video | Link sinh viên cung cấp |
+| Video | Link |
 |---|---|
 | Agent Skill | [siVMF85FNkk](https://youtu.be/siVMF85FNkk) |
 | Performance testing | [Zlo52LXuqNM](https://youtu.be/Zlo52LXuqNM) |
 
-- [ ] Mở bằng cửa sổ chưa đăng nhập để xác nhận link xem được và chế độ **unlisted**.
-- [ ] Video performance tổng **ít nhất 6 phút**, giọng thuyết minh tiếng Việt của chính bạn.
-- [ ] Có đủ Load/Stress/Spike và **tool + resource monitor cùng khung hình**, đúng PID/backend, thời điểm và run được giải thích. Hiện project chỉ tìm thấy hai run quay mới Load/Stress; không thấy run Spike quay mới, cần kiểm tra cảnh Spike trong video.
-- [ ] Video skill thấy input/source, gọi skill thật, sinh/kiểm tra load test và kết quả/giới hạn; workflow nhỏ khác workflow chính cần được nói đúng như thực tế đã quay, không mô tả script 120s cũ là nội dung video nếu không dùng nó.
-- [ ] Không nhầm số liệu A/B lịch sử với run quay mới. Demo Load native exit null phải nói thiếu mã, không nói exit 0.
+- [x] Sinh viên xác nhận **video đạt** và không yêu cầu AI verify lại; ghi nhận theo xác nhận này về phần trình bày tool/resource monitor, giọng thuyết minh và điều kiện video.
+- [x] Ghi đúng phạm vi: phần demo performance minh họa **Load/Stress**, không quay thêm Spike vì tương đồng; sinh viên cho biết đã nói rõ lý do trên video. Không khai có run Spike quay mới.
+- [x] Ba scenario chính thức Load/Stress/Spike vẫn có đủ script/raw/report; phạm vi video minh họa không xóa kết quả Spike A/B.
 
-Công cụ web không fetch được nội dung YouTube; hai URL không đủ để tự chứng nhận các điều kiện trên.
+Nguồn xác nhận: [student-confirmation-20261202.json](../evidence/submission/student-confirmation-20261202.json). Không đổi mô tả thành “AI đã xem và xác minh video”.
 
-## 4. Ảnh và phần cứng
+## 4. Ảnh và phần cứng — sinh viên xác nhận CHƯA
 
-- [ ] Bổ sung ảnh resource monitor/hardware theo yêu cầu đề, hoặc hỏi giảng viên xác nhận nếu muốn dùng video/CSV thay thế. Hiện không có ảnh riêng các phần này; không giả bằng chứng lịch sử.
-- [ ] Kiểm tra hostname **DESKTOP-3TLJCRH** có khớp các bài trước như đề yêu cầu không. Bảng cấu hình và environment JSON đã có, nhưng chưa có dữ liệu đối chiếu bài trước.
-- [ ] Hai GitHub issues chưa có screenshot; bổ sung ảnh thật nếu yêu cầu nộp vẫn áp dụng. Ảnh workflow trong audit không phải ảnh bug.
+- [ ] Bổ sung ảnh resource monitor/hardware theo đề, hoặc có xác nhận của giảng viên nếu dùng video/CSV thay thế. Hiện chưa có ảnh riêng; không giả bằng chứng lịch sử.
+- [ ] Đối chiếu hostname **DESKTOP-3TLJCRH** với các bài trước. Bảng cấu hình/JSON đã có nhưng chưa có bằng chứng đối chiếu.
+- [ ] Bổ sung ảnh bug trên GitHub nếu yêu cầu nộp áp dụng; ảnh workflow trong audit không phải ảnh bug.
 
-User đã yêu cầu không chụp ảnh trong các lượt trước; tác vụ tổng hợp này không tự mở tool chụp hoặc tạo ảnh giả.
+Lần cập nhật này không tự chụp ảnh hoặc khởi động lại hạ tầng.
 
-## 5. Tính đầy đủ và đồng bộ hồ sơ
+## 5. Hồ sơ, đồng bộ và nộp bài
 
-- [ ] Review rồi **push các commit mới lên repo public**; lúc kiểm tra remote main còn ở `7abe870`, chưa có toàn bộ retest/proposal/báo cáo mới. Tác vụ này không tự push hoặc sửa/đóng GitHub issue.
-- [ ] BUG-001 đã sửa/retest B cục bộ nhưng issue #1 còn mở; việc đóng/đăng retest là lựa chọn riêng cần yêu cầu, không bắt buộc đóng chỉ để nộp. BUG-002 vẫn chưa sửa và phải ghi đúng.
-- [ ] Bảo đảm gửi kèm `ai-audit.md`, `ai-audit/` (attachments/transcript) và các file cần thiết dù hiện còn **untracked**. Chỉ dùng git archive sẽ bỏ sót chúng.
-- [ ] Giữ performance/config/workflows/data cùng named test plans; raw gzip đầy đủ và ba HTML report folders. Mở thử report offline và kiểm tra link.
-- [ ] Git log text đã xuất; cập nhật nếu thêm bước đáng kể sau export. Không rewrite lịch sử hoặc tạo commit giả cho các bước trước.
-- [ ] Sau sửa nội dung, xuất lại PDF main/critique/proposal nếu liên quan. Audit PDF chỉ xuất khi bạn chốt phần audit; Markdown và PDF phải cùng nội dung.
-- [ ] Kiểm tra Moodle về hạn nộp và giới hạn dung lượng. ZIP hiện **không tạo theo yêu cầu**, không coi đây là thiếu sót của lượt này; thực hiện đóng gói sau khi bạn yêu cầu.
-
-## Phần đã có, tránh làm lại không cần thiết
-
-- Bốn scenario, CSV, full raw gzip, options/metadata/native summary, monitoring và reports.
-- Ba report views khác nhau, native dashboards B, snapshot và kiểm chứng A/B.
-- Hai GitHub bugs đã đăng; repo đã public.
-- Skill generic, proposal có flowchart và trade-off; hai link video do bạn cung cấp.
-- AI Critique 243 từ đã được bạn review; bản phân tích Phase 9 có nguồn raw đối chiếu.
-- README, báo cáo chính Markdown/PDF, AI Critique PDF và Git log text đã được tổng hợp trong lượt này.
+- [ ] Push các commit mới lên repo public sau khi chốt nội dung; lần kiểm tra gần nhất remote còn ở 7abe870. Không tự push trong lượt này.
+- [x] Audit Markdown/PDF, transcript/attachments và manifest được đưa vào commit main cục bộ trong lần cập nhật này; không còn phụ thuộc file untracked để đính kèm audit.
+- [x] Hai GitHub bugs đã đăng. BUG-001 sửa/retest B cục bộ nhưng issue vẫn mở; BUG-002 chưa sửa. Không bắt buộc đóng issue chỉ để nộp.
+- [x] Test plans, CSV/dependencies, full raw gzip và ba report views đã có; dữ liệu demo được giữ riêng.
+- [x] Git log text, báo cáo chính, critique và proposal PDF đã có; cập nhật checksum/PDF sau thay đổi lần này.
+- [ ] Kiểm tra Moodle về hạn nộp, giới hạn dung lượng và các quy định ảnh/chữ ký. **ZIP chưa tạo theo yêu cầu**, chỉ đóng gói khi sinh viên yêu cầu.

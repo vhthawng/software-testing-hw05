@@ -1,0 +1,25 @@
+{
+  "date_local": "2026-12-02",
+  "reviewed_by": "Võ Hữu Thắng",
+  "student_id": "23120355",
+  "class": "Kiểm thử phần mềm - CQ2023/3",
+  "lecturer": "Lâm Quang Vũ",
+  "source": "Direct user confirmation in current chat; not appended to frozen transcript",
+  "accepted": [
+    "optimization bundle report/results",
+    "continuous performance testing proposal (no live CI required)",
+    "existing audit output after double-check",
+    "both supplied demo videos"
+  ],
+  "video_scope": "Load/Stress demonstrations; Spike omitted as similar and omission explained in video per student",
+  "hardware_and_screenshots_complete": false,
+  "signature": "Typed name VÕ HỮU THẮNG at explicit user request; no handwriting/cryptographic signature generated",
+  "audit_output_reviews": {
+    "VALID": 47,
+    "INCOMPLETE_accepted_after_edit": 1,
+    "no_output_excluded": 2
+  },
+  "audit_appendix_sha256": "e83704879930db1785c8c95be451aaac57514637dbe8a16f8f9824455f05d8f9",
+  "transcript_sha256": "e6def5cd5a00e52e8db25a6b88f7e16d7cf4768887a3de1850a4c4d8618475d7",
+  "conclusion_word_count_whitespace": 126
+}

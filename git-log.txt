@@ -1,3 +1,11 @@
+commit de65deb781eb9169986a19fa63f4fd9d9d65198e
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:35:23+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:35:23+07:00
+
+    docs: attach original hardware evidence and finalize student evidence scope
+
 commit e47296143940a9df27bac7c054f58d0d07e9f016
 Author:     vhthawng <vohuuthangwork@gmail.com>
 AuthorDate: 2026-12-02T11:27:12+07:00

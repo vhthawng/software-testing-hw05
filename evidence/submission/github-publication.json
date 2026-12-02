@@ -8,14 +8,15 @@
       "number": 1,
       "url": "https://github.com/vhthawng/software-testing-hw05/issues/1",
       "state": "OPEN",
-      "body_sha256_utf8": "29f98348da9540606a444eefc905a1cc420ac310000611791cbedc7f5e5ec44e"
+      "body_sha256_utf8": "dd9f820fb85873a35b76a594e9b6a602866a3b269d49b805330c119468f5c5fe"
     },
     {
       "number": 2,
       "url": "https://github.com/vhthawng/software-testing-hw05/issues/2",
       "state": "OPEN",
-      "body_sha256_utf8": "635a151648af7c339663f5de1af8762d41b8925795d89337354f9f4839155c4b"
+      "body_sha256_utf8": "3e75cf49c74181823bfa7b15f8c6b1ec47a65841f652de08d19903303e2a0ed4"
     }
   ],
-  "note": "Content refs verified after initial push; subsequent receipt/log-only main commit is pushed and checked separately. No push to ttbhanh/eshop-sut, issues remain open."
+  "note": "Content refs verified after initial push; subsequent receipt/log-only main commit is pushed and checked separately. No push to ttbhanh/eshop-sut, issues remain open.",
+  "latest_evidence_scope": "Student supplied unchanged dxdiag image; no extra CPU/RAM, scenario or bug images requested; Git commit log only, no new chat history."
 }

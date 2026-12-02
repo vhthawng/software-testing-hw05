@@ -7,7 +7,7 @@
 | BUG-001 | [#1](https://github.com/vhthawng/software-testing-hw05/issues/1) | Giỏ hàng không xóa sau checkout thành công |
 | BUG-002 | [#2](https://github.com/vhthawng/software-testing-hw05/issues/2) | Login tăng attempts sai, khóa sau hai lần sai và giữ khóa khoảng 180s thay vì 30s |
 
-Không có ảnh chụp bug được lưu nên không đính kèm ảnh. Ảnh workflow trong AI Audit không phải bằng chứng bug.
+Sinh viên quyết định không bổ sung ảnh bug; không có ảnh bug riêng được đính kèm. Ảnh workflow trong AI Audit không phải bằng chứng bug.
 
 Issues có bước tái hiện, expected/actual, kết quả probe và link raw/report ghim tại commit `fd8a695d7f4bb26dd569471e1f0e0a19dd3a9fdc`. Các commit bằng chứng đã được push fast-forward lên main trước khi tạo Issues; không đăng lên repo SUT của tác giả môn học.
 

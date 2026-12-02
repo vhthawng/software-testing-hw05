@@ -1,5 +1,7 @@
 # Hướng dẫn bổ sung ảnh và phần cứng làm bằng chứng
 
+> **Cập nhật phạm vi:** sinh viên đã gửi ảnh dxdiag và chốt không bổ sung các ảnh CPU/RAM/scenario/bug hoặc dxdiag.txt. Nội dung bên dưới là hướng dẫn tham khảo trước quyết định này, không phải các đầu việc còn thiếu. Xem [checklist hiện tại](submission-review-checklist.md).
+
 Repository: [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05). Chưa chụp ảnh trong lượt soạn hướng dẫn này, không tự khởi động lại hạ tầng.
 
 ## 1. Ảnh phần cứng — có thể chụp ngay, không cần backend

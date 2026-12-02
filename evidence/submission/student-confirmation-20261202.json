@@ -27,5 +27,11 @@
     "collaboration": "Asked AI follow-up prompts to discuss and clarify understanding; student confirms audit contains these interactions",
     "recheck_requested": false,
     "statement_file": "docs/student-metric-review.md"
+  },
+  "evidence_scope_finalized": {
+    "hardware_dxdiag_image_received": true,
+    "resource_monitor_scenario_bug_images": "No additional images requested by student; video and existing reports used",
+    "further_chat_log_after_M258": "Not requested; frozen transcript unchanged",
+    "requested_log": "Git commit log only"
   }
 }

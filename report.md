@@ -21,7 +21,7 @@ Phiên bản B áp dụng cùng lúc index orders, SQLite WAL, cache catalog và
 |---|---|
 | Hostname | DESKTOP-3TLJCRH |
 | CPU | AMD Ryzen 7 5700U, 8 nhân /16 logical processors |
-| RAM hệ thống báo | 7.893.950.464 bytes, khoảng 7,35 GiB |
+| RAM lắp đặt / hệ thống sử dụng được | 8192MB trên dxdiag (~8GiB) / 7.893.950.464 bytes (~7,35GiB) từ CIM |
 | OS | Windows 11 Home Single Language, 10.0.26200 |
 | Runtime | Node.js v24.20.0, npm 11.19.0, k6 v2.2.0 |
 | Backend | Node.js/Express, sqlite3 binding, SQLite |
@@ -31,7 +31,11 @@ Phiên bản B áp dụng cùng lúc index orders, SQLite WAL, cache catalog và
 | URL các run chính | http://127.0.0.1:3000 |
 | URL demo performance 02/12 | http://127.0.0.1:3002, database riêng |
 
-Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname cần sinh viên đối chiếu với các bài trước; project chưa có bằng chứng cho phép xác nhận điều đó. Chưa có ảnh phần cứng/resource monitor riêng trong hồ sơ; [hướng dẫn chụp và lưu nguồn](docs/evidence-capture-guide.md).
+Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname cần sinh viên đối chiếu với các bài trước; project chưa có bằng chứng cho phép xác nhận điều đó. Ảnh phần cứng đã được sinh viên cung cấp, lưu nguyên bytes. Sinh viên quyết định không bổ sung ảnh resource monitor/scenario/bug riêng, dùng video và bằng chứng số liệu hiện có.
+
+![Ảnh dxdiag do sinh viên cung cấp, hiển thị 02/12/2026 11:31:04](evidence/screenshots/hardware-dxdiag.png)
+
+Ảnh: DESKTOP-3TLJCRH, Dell Inspiron 5515, Ryzen 7 5700U (16 CPUs), RAM 8192MB, Windows 11 build 26200. [Nguồn và checksum ảnh](evidence/screenshots/hardware-image-provenance.json).
 
 ## 3. Phạm vi và workflow
 
@@ -138,7 +142,7 @@ Số sau là sampled peak toàn run của backend B, không chỉ measurement. C
 | Spike | 4,25 | 130,55 | 144,41 |
 | Soak retest | 3,79 | 122,11 | 144,18 |
 
-B collector max gap khoảng 1,15–1,25s. WAL peak khoảng 4,13–4,15MB, SHM 32.768 bytes. Chưa đo trực tiếp checkpoint latency, IOPS hoặc GC, không suy nguyên nhân từ file size/working set. Native k6 dashboard chứa metrics k6; CPU/RAM backend đến từ monitoring.csv/report riêng. Task Manager trong video là bằng chứng bổ sung, chưa thay thế ảnh riêng mà đề yêu cầu.
+B collector max gap khoảng 1,15–1,25s. WAL peak khoảng 4,13–4,15MB, SHM 32.768 bytes. Chưa đo trực tiếp checkpoint latency, IOPS hoặc GC, không suy nguyên nhân từ file size/working set. Native k6 dashboard chứa metrics k6; CPU/RAM backend đến từ monitoring.csv/report riêng. Sinh viên sử dụng Task Manager trong video làm bằng chứng trình bày tài nguyên và quyết định không bổ sung ảnh monitor riêng.
 
 ## 9. Ba report views và artifact
 
@@ -157,7 +161,7 @@ Mỗi thư mục run có raw NDJSON đầy đủ nén gzip lossless, native summ
 - [BUG-001 — GitHub #1](https://github.com/vhthawng/software-testing-hw05/issues/1): giỏ không xóa sau checkout. Tái hiện trên A, đã sửa và retest cục bộ trên B; issue đã được cập nhật retest ngày 02/12 theo yêu cầu sinh viên và vẫn mở.
 - [BUG-002 — GitHub #2](https://github.com/vhthawng/software-testing-hw05/issues/2): attempts tăng 2, khóa sau hai lần sai, khoảng 180s thay vì chính sách ba lần/30s. Probe ngoài tải; chưa sửa, issue vẫn mở.
 
-Hai issues có steps/expected/actual và bằng chứng file, chưa có screenshot. [Danh mục bug](docs/issues/README.md).
+Hai issues có steps/expected/actual và bằng chứng file; sinh viên quyết định không bổ sung screenshot bug. [Danh mục bug](docs/issues/README.md).
 
 AI analysis đã kiểm tra 124 artifact lịch sử và đối chiếu 295 endpoint-phase populations bằng analyzer của skill; báo [verification](evidence/phase9/verification.json). Các sai sót thực gồm bỏ native Stress dashboard dù chỉ được yêu cầu bỏ ảnh, và thiếu CPU/RAM trong tổng kết đầu. Chúng là thiếu sót thực thi/bàn giao, không phải lỗi đọc metric. Các nhận định metric định lượng đã đối chiếu là đúng; không tạo lỗi metric giả để đủ số lượng. Xem [misinterpretation hunt](docs/phase9-misinterpretation-hunt.md) và [phân loại đề xuất khả thi/hallucinated](docs/phase9-optimization-review.md).
 
@@ -220,9 +224,9 @@ AI giúp tổ chức workload, tạo script k6 và tổng hợp nhiều phép đ
 
 AI đã hỗ trợ thiết kế, tạo script/data, phân tích và biên soạn báo cáo. Nguồn raw/process telemetry/snapshot đến từ thực thi công cụ. Video và lời thuyết minh do sinh viên cung cấp; không tạo giả self-assessment hoặc bằng chứng. [AI Audit Markdown](ai-audit.md) và [PDF](ai-audit.pdf) đã cập nhật theo xác nhận double-check ngày 02/12: lớp/giảng viên, review, kết luận theo ý sinh viên, Mandatory Disclosure và chữ ký họ tên đánh máy được điền theo yêu cầu trực tiếp. Không tạo ảnh chữ ký tay/chữ ký số; transcript và phụ lục nguyên văn giữ nguyên, không bật watcher hoặc nối chat.
 
-Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh riêng còn thiếu; video đã được sinh viên xác nhận đạt với phạm vi minh họa Load/Stress nêu trên. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
+Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh monitor/scenario/bug riêng không được bổ sung theo quyết định sinh viên; ảnh dxdiag đã có, video được sinh viên xác nhận đạt với phạm vi Load/Stress nêu trên. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
 
-README có bảng self-assessment để sinh viên điền; [checklist rà soát](docs/submission-review-checklist.md) liệt kê đúng các trường cần đọc/điền, các phần còn lại về ảnh/phần cứng, điểm tự chấm, bản PDF và sync GitHub. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
+README có bảng self-assessment để sinh viên điền; [checklist rà soát](docs/submission-review-checklist.md) liệt kê đúng các trường cần đọc/điền, điểm tự chấm, kiểm tra bản cuối và các bước nộp; phạm vi ảnh/log đã được sinh viên chốt. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
 
 ## Tài liệu nguồn
 

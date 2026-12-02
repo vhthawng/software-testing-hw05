@@ -79,6 +79,7 @@ def main():
         paths.update(p for p in (ROOT/'ai-audit/attachments').rglob('*') if p.is_file())
     for base in [ROOT/'evidence/demo',directory,ROOT/'results/video-load-20261202-092731-430',ROOT/'results/video-stress-20261202-094920-745']:
         paths.update(p for p in base.rglob('*') if p.is_file() and p.name!='artifact-manifest.json')
+    paths.update(p for p in (ROOT/'evidence/screenshots').rglob('*') if p.is_file())
     manifest=[dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=digest(p)) for p in sorted(paths)]
     (directory/'artifact-manifest.json').write_bytes((json.dumps(dict(files=manifest,scope='Consolidated reports, PDFs and copied demo evidence; existing baselines verified separately'),ensure_ascii=False,indent=2)+'\n').encode())
     print(f'PASS: {checked_links} local links, {len(historical)} historical hashes, {len(bundle)} bundle hashes, 2 full demo archives, {len(pdf_names)} PDFs; audit transcript unchanged')

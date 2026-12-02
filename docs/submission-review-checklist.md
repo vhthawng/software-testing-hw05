@@ -22,7 +22,7 @@ Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm th�
 - [x] Chữ ký là **VÕ HỮU THẮNG đánh máy**, được điền theo yêu cầu trực tiếp. Không tạo ảnh chữ ký tay hoặc chứng thư số.
 - [x] [AI Audit PDF](../ai-audit.pdf) được xuất từ Markdown đã cập nhật. Phụ lục M001–M258 và JSONL giữ nguyên; chỉ sửa phần review/thông tin.
 - [x] Đã kiểm tra cấu trúc bảng Markdown audit và thông tin điền; xuất lại PDF trực tiếp từ Markdown, không parse/render PDF theo yêu cầu mới nhất.
-- [ ] Phạm vi log: transcript vẫn kết thúc M258 ngày 30/11 theo yêu cầu dừng lưu. Đề yêu cầu ghi toàn bộ quá trình AI; sinh viên quyết định cách hoàn thiện phần log sau mốc này nếu cần. Lần cập nhật review không tự nối lại prompt/output mới.
+- [x] Phạm vi log đã chốt theo sinh viên: lấy **Git commit log**, không lấy thêm chat log sau M258. Audit/transcript giữ nguyên, không bật ghi chat.
 
 ## 3. Video — đã được sinh viên xác nhận, không kiểm tra lại
 
@@ -37,15 +37,16 @@ Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm th�
 
 Nguồn xác nhận: [student-confirmation-20261202.json](../evidence/submission/student-confirmation-20261202.json). Không đổi mô tả thành “AI đã xem và xác minh video”.
 
-## 4. Ảnh và phần cứng — sinh viên xác nhận CHƯA
+## 4. Ảnh và phần cứng — đã cập nhật theo quyết định sinh viên
 
-[Hướng dẫn chụp từng ảnh](evidence-capture-guide.md) · [thư mục lưu và ghi nguồn](../evidence/screenshots/README.md).
+- [x] Đã nhận và lưu nguyên [ảnh dxdiag](../evidence/screenshots/hardware-dxdiag.png): hostname DESKTOP-3TLJCRH, Dell Inspiron 5515, Ryzen 7 5700U (16 CPUs), RAM lắp đặt 8192MB, Windows 11 build 26200. [Nguồn và hash](../evidence/screenshots/hardware-image-provenance.json).
+- [x] Không bổ sung ảnh CPU/RAM: sinh viên chọn dùng video demo đã có.
+- [x] Không bổ sung ảnh Load/Stress: sinh viên chọn dùng báo cáo và video.
+- [x] Không bổ sung ảnh Spike: sinh viên chốt phạm vi video demo, không yêu cầu chạy/chụp thêm.
+- [x] Không bổ sung ảnh bug issues theo quyết định sinh viên; issues và bằng chứng file vẫn được giữ.
+- [ ] Đối chiếu hostname với các bài trước nếu chưa làm; ảnh hiện tại khớp hostname environment HW05, chưa có bằng chứng bài trước trong project.
 
-- [ ] Bổ sung ảnh resource monitor/hardware theo đề, hoặc có xác nhận của giảng viên nếu dùng video/CSV thay thế. Hiện chưa có ảnh riêng; không giả bằng chứng lịch sử.
-- [ ] Đối chiếu hostname **DESKTOP-3TLJCRH** với các bài trước. Bảng cấu hình/JSON đã có nhưng chưa có bằng chứng đối chiếu.
-- [ ] Bổ sung ảnh bug trên GitHub nếu yêu cầu nộp áp dụng; ảnh workflow trong audit không phải ảnh bug.
-
-Lần cập nhật này không tự chụp ảnh hoặc khởi động lại hạ tầng.
+Các dấu [x] về không bổ sung là ghi nhận quyết định phạm vi của sinh viên, không khẳng định các ảnh không có đã được tạo. Không khởi động lại hạ tầng.
 
 ## 5. Hồ sơ, đồng bộ và nộp bài
 
@@ -54,4 +55,4 @@ Lần cập nhật này không tự chụp ảnh hoặc khởi động lại h�
 - [x] Hai GitHub bugs đã đăng và cập nhật: BUG-001 bổ sung kết quả retest B/patch, BUG-002 ghi rõ chưa sửa. Cả hai vẫn OPEN; không tạo issue trùng hoặc tự đóng.
 - [x] Test plans, CSV/dependencies, full raw gzip và ba report views đã có; dữ liệu demo được giữ riêng.
 - [x] Git log text, báo cáo chính, critique và proposal PDF đã có; cập nhật checksum/PDF sau thay đổi lần này.
-- [ ] Kiểm tra Moodle về hạn nộp, giới hạn dung lượng và các quy định ảnh/chữ ký. **ZIP chưa tạo theo yêu cầu**, chỉ đóng gói khi sinh viên yêu cầu.
+- [ ] Kiểm tra Moodle về hạn nộp, giới hạn dung lượng và các quy định nộp/chữ ký. **ZIP chưa tạo theo yêu cầu**, chỉ đóng gói khi sinh viên yêu cầu.

@@ -1,0 +1,14 @@
+{
+  "source": "User-provided image attachment in current chat",
+  "file": "evidence/screenshots/hardware-dxdiag.png",
+  "sha256": "c2bdc42cc00aac9a69448615f048544efcbcaafb2da405343327455ee9167a71",
+  "unchanged_attachment_bytes": true,
+  "displayed_local_time": "2026-12-02 11:31:04",
+  "hostname": "DESKTOP-3TLJCRH",
+  "os": "Windows 11 Home Single Language 64-bit, build 26200",
+  "manufacturer": "Dell Inc.",
+  "model": "Inspiron 5515",
+  "processor": "AMD Ryzen 7 5700U with Radeon Graphics (16 CPUs), ~1.8GHz",
+  "installed_memory_display": "8192MB RAM",
+  "note": "Installed memory in dxdiag differs from usable memory reported by OS/CIM; both values preserved."
+}

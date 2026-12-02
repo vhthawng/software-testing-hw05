@@ -1,0 +1,30 @@
+{
+  "zip": "D:\\university\\software-testing\\HW05\\submission\\compact\\23120355_HW05_AI_Performance_100.zip",
+  "bytes": 19574313,
+  "under_20MB": true,
+  "raw_core_lossless": true,
+  "raw_archives": [
+    {
+      "run_id": "load-20261130-0008",
+      "archive": "results/load-20261130-0008/raw.ndjson.xz",
+      "original_raw_sha256": "4ce6d4b05906249f835050b1d8eed9f9a7e9d98764ec96297e623bbbd366c98b",
+      "archive_sha256": "b3ffcef9b380a3703e488d986754db891c12c868a8d7ac13baf12f9b137ef729"
+    },
+    {
+      "run_id": "stress-20261130-phase6",
+      "archive": "results/stress-20261130-phase6/raw.ndjson.xz",
+      "original_raw_sha256": "0f234ef12e4bb71112cd45da331262dc34ee00cbe2016705e4bf887782f382ec",
+      "archive_sha256": "26400023d14253e365b0b18d3511c55c1dd2d0c49d697e037590cbd6458d84ca"
+    },
+    {
+      "run_id": "spike-20261130-phase7",
+      "archive": "results/spike-20261130-phase7/raw.ndjson.xz",
+      "original_raw_sha256": "a0f3a6963204975040ef9bc5673ac8f1eaea36f710b611a9a995292c5ee00161",
+      "archive_sha256": "156ff50efa44a0dc70c6bdd67734785f6fa54d305b566af648cbcfb705856d91"
+    }
+  ],
+  "files": 315,
+  "full_zip_preserved": true,
+  "zip_crc_verified": true,
+  "local_markdown_and_html_links_verified": true
+}

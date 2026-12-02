@@ -1,0 +1,21 @@
+{
+  "date_local": "2026-12-02",
+  "repository": "https://github.com/vhthawng/software-testing-hw05",
+  "published_content_commit": "b61435664a5106b18bc5c1361b529c411832cb23",
+  "published_demo_branch": "60b4e74bc5e97c699ca4315e0204d192f7029b91",
+  "issues": [
+    {
+      "number": 1,
+      "url": "https://github.com/vhthawng/software-testing-hw05/issues/1",
+      "state": "OPEN",
+      "body_sha256_utf8": "29f98348da9540606a444eefc905a1cc420ac310000611791cbedc7f5e5ec44e"
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/vhthawng/software-testing-hw05/issues/2",
+      "state": "OPEN",
+      "body_sha256_utf8": "635a151648af7c339663f5de1af8762d41b8925795d89337354f9f4839155c4b"
+    }
+  ],
+  "note": "Content refs verified after initial push; subsequent receipt/log-only main commit is pushed and checked separately. No push to ttbhanh/eshop-sut, issues remain open."
+}

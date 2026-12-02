@@ -49,9 +49,9 @@ Lần cập nhật này không tự chụp ảnh hoặc khởi động lại h�
 
 ## 5. Hồ sơ, đồng bộ và nộp bài
 
-- [ ] Push các commit mới lên repo public sau khi chốt nội dung; lần kiểm tra gần nhất remote còn ở 7abe870. Không tự push trong lượt này.
+- [x] Đã push main và nhánh codex/performance-video-demo lên [repo bàn giao](https://github.com/vhthawng/software-testing-hw05), cập nhật issues #1/#2 ngày 02/12 theo yêu cầu; các receipt/log cuối được đồng bộ cùng hồ sơ.
 - [x] Audit Markdown/PDF, transcript/attachments và manifest được đưa vào commit main cục bộ trong lần cập nhật này; không còn phụ thuộc file untracked để đính kèm audit.
-- [x] Hai GitHub bugs đã đăng. BUG-001 sửa/retest B cục bộ nhưng issue vẫn mở; BUG-002 chưa sửa. Không bắt buộc đóng issue chỉ để nộp.
+- [x] Hai GitHub bugs đã đăng và cập nhật: BUG-001 bổ sung kết quả retest B/patch, BUG-002 ghi rõ chưa sửa. Cả hai vẫn OPEN; không tạo issue trùng hoặc tự đóng.
 - [x] Test plans, CSV/dependencies, full raw gzip và ba report views đã có; dữ liệu demo được giữ riêng.
 - [x] Git log text, báo cáo chính, critique và proposal PDF đã có; cập nhật checksum/PDF sau thay đổi lần này.
 - [ ] Kiểm tra Moodle về hạn nộp, giới hạn dung lượng và các quy định ảnh/chữ ký. **ZIP chưa tạo theo yêu cầu**, chỉ đóng gói khi sinh viên yêu cầu.

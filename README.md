@@ -32,7 +32,7 @@ Workflow chung: **đăng ký → đăng nhập → xem catalog/sản phẩm → 
 
 SLO thực nghiệm: read/write p95 ≤300/800ms; HTTP p99 ≤1500ms; workflow p95 ≤8s; HTTP lỗi ≤1%; completion ≥99%; correctness 100%. **Không gọi tất cả run PASS** hoặc 40/s là capacity tối đa.
 
-**Bug count: 2 lỗi chức năng**, đã đăng [#1 giỏ không xóa](https://github.com/vhthawng/software-testing-hw05/issues/1) và [#2 lockout sai](https://github.com/vhthawng/software-testing-hw05/issues/2). BUG-001 đã sửa/retest cục bộ trên B, issue vẫn mở; BUG-002 chưa sửa. Performance degradation ở A được báo trong kết quả, không tạo thêm issue hiệu năng riêng.
+**Bug count: 2 lỗi chức năng**, đã đăng [#1 giỏ không xóa](https://github.com/vhthawng/software-testing-hw05/issues/1) và [#2 lockout sai](https://github.com/vhthawng/software-testing-hw05/issues/2). BUG-001 đã sửa/retest cục bộ trên B và cập nhật bằng chứng lên issue #1 ngày 02/12, issue vẫn mở; BUG-002 chưa sửa và đã cập nhật issue #2. Performance degradation ở A được báo trong kết quả, không tạo thêm issue hiệu năng riêng.
 
 ## Test plans, raw và ba report views
 

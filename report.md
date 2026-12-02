@@ -154,7 +154,7 @@ Mỗi thư mục run có raw NDJSON đầy đủ nén gzip lossless, native summ
 
 ## 10. Bugs, AI analysis và human review
 
-- [BUG-001 — GitHub #1](https://github.com/vhthawng/software-testing-hw05/issues/1): giỏ không xóa sau checkout. Tái hiện trên A, đã sửa và retest cục bộ trên B; issue vẫn mở. Không tự đóng hoặc đăng thêm retest khi chưa được yêu cầu.
+- [BUG-001 — GitHub #1](https://github.com/vhthawng/software-testing-hw05/issues/1): giỏ không xóa sau checkout. Tái hiện trên A, đã sửa và retest cục bộ trên B; issue đã được cập nhật retest ngày 02/12 theo yêu cầu sinh viên và vẫn mở.
 - [BUG-002 — GitHub #2](https://github.com/vhthawng/software-testing-hw05/issues/2): attempts tăng 2, khóa sau hai lần sai, khoảng 180s thay vì chính sách ba lần/30s. Probe ngoài tải; chưa sửa, issue vẫn mở.
 
 Hai issues có steps/expected/actual và bằng chứng file, chưa có screenshot. [Danh mục bug](docs/issues/README.md).

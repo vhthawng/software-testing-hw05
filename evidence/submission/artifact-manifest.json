@@ -23,12 +23,12 @@
     {
       "path": "ai-audit.pdf",
       "bytes": 617352,
-      "sha256": "c38e343539eee0222096789cee4699782ebfccbf8a21dc63bbc6ebd1a3c398c0"
+      "sha256": "3c2b2c09d1f46fc910dc700bbf91906d74354cbcff6330f5ea366d2369a525b5"
     },
     {
       "path": "docs/ai-critique.pdf",
       "bytes": 82032,
-      "sha256": "edf1aeacf524c5a6b0ce1e951de34bda2d9f4f7db7576040358a619bba64d330"
+      "sha256": "98189e9b078b97f5cd3a4411b97f95d5061d1600a45305b3c371023ae53ae492"
     },
     {
       "path": "docs/demo-environment.md",
@@ -42,8 +42,8 @@
     },
     {
       "path": "docs/issues/README.md",
-      "bytes": 1444,
-      "sha256": "6c828ffb1f6d38a9492874cd450a1892eeb9af99ffca0b652c26c93970f320df"
+      "bytes": 1535,
+      "sha256": "e36ae621a916274c9504c9765183cf5bd2e88f4d0710f4b2104b46da413c4c70"
     },
     {
       "path": "docs/phase10-continuous-performance-proposal.md",
@@ -53,7 +53,7 @@
     {
       "path": "docs/phase10-continuous-performance-proposal.pdf",
       "bytes": 103380,
-      "sha256": "81efb228daebcbcafcf93c02beb5a1cca211e1eddbd7947d27ebd92bc55cf0a1"
+      "sha256": "681ca3f0104703d91d5647a40eee246ac22c28c961a4a77bc9e5edc5d96ab71c"
     },
     {
       "path": "docs/phase10-report.md",
@@ -72,8 +72,8 @@
     },
     {
       "path": "docs/submission-review-checklist.md",
-      "bytes": 6093,
-      "sha256": "18d09dc5148e821128830bc0ab7067408d1b631d6c2add488b6616d158e89dbc"
+      "bytes": 6207,
+      "sha256": "4645d86cefbd3df2786b54df7989d43efd7d545cf0334dc106c93dd6cdacb2cd"
     },
     {
       "path": "evidence/demo/provenance.json",
@@ -91,6 +91,11 @@
       "sha256": "4c421ff6b0c52c473ff5435c753c533b60694f96b0900c51568be81f7acf8bc8"
     },
     {
+      "path": "evidence/submission/github-publication.json",
+      "bytes": 890,
+      "sha256": "7c554d5bc68676684be5036f88ae860f29bb8f80ad5f2d22423ecb474b156c0a"
+    },
+    {
       "path": "evidence/submission/pdf-verification.json",
       "bytes": 394,
       "sha256": "d13fc79119f6b25d92b1bfd5609f350b88945ba565f847fdd61d747cacac2e6e"
@@ -103,12 +108,12 @@
     {
       "path": "evidence/submission/verification.json",
       "bytes": 1829,
-      "sha256": "470f7e8a03d1de2e9d1ea29c50d65cf7068d6274dc699a78b71f5cc3ba10ebce"
+      "sha256": "f98e31fdc4b9d06319ea54cc5d855a6e183a1ba72e08b1593d1efa0174de25f1"
     },
     {
       "path": "git-log.txt",
-      "bytes": 6186,
-      "sha256": "987bbc8837b2f26dd880cb0c0fa9fb16790fbfa151c52ab83463b499146e9fee"
+      "bytes": 6483,
+      "sha256": "e5fc30a8cebd120452a7a0b3e240ba03b1bee73ad9fc1f73c310cdc626416208"
     },
     {
       "path": "performance/tools/build_submission_pdfs.py",
@@ -122,18 +127,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 8004,
-      "sha256": "db94a78f1d2c969af4043fd829ead27d4d033f9734bc7ce683bbbd98587373af"
+      "bytes": 8093,
+      "sha256": "f4c96cdab853031026a28afe8539056bad74a2f9eb065ce555b7bc1a67049202"
     },
     {
       "path": "report.md",
       "bytes": 26152,
-      "sha256": "0ca60a06d87a21d643484e94cd8d113cda6f6629c32e7973bebd89df47a1be81"
+      "sha256": "b3ba9a445c93b6cf175e9d756461cdf160f7bffaf145f5e8e2af182dfef07498"
     },
     {
       "path": "report.pdf",
-      "bytes": 122800,
-      "sha256": "7b4cbafbb7a1f80ba5146bc2a693698639ecc01682a06bdb1982196476cc9b8d"
+      "bytes": 122806,
+      "sha256": "6338efce177b40351c8fbf1398b9f2beb0e0ce3ed421d50d6836ca59a24c4daf"
     },
     {
       "path": "results/video-load-20261202-092731-430/after.json",

@@ -1,3 +1,11 @@
+commit b61435664a5106b18bc5c1361b529c411832cb23
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:24:46+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:24:46+07:00
+
+    docs: add evidence capture guide and student metric review explanation
+
 commit 8c7bc7b7686566d4ebdeee82a1365da288623ea0
 Author:     vhthawng <vohuuthangwork@gmail.com>
 AuthorDate: 2026-12-02T11:17:22+07:00

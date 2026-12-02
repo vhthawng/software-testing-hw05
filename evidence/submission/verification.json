@@ -17,26 +17,26 @@
   "pdfs": [
     {
       "file": "report.pdf",
-      "bytes": 122800,
-      "sha256": "7b4cbafbb7a1f80ba5146bc2a693698639ecc01682a06bdb1982196476cc9b8d",
+      "bytes": 122806,
+      "sha256": "6338efce177b40351c8fbf1398b9f2beb0e0ce3ed421d50d6836ca59a24c4daf",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/ai-critique.pdf",
       "bytes": 82032,
-      "sha256": "edf1aeacf524c5a6b0ce1e951de34bda2d9f4f7db7576040358a619bba64d330",
+      "sha256": "98189e9b078b97f5cd3a4411b97f95d5061d1600a45305b3c371023ae53ae492",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "docs/phase10-continuous-performance-proposal.pdf",
       "bytes": 103380,
-      "sha256": "81efb228daebcbcafcf93c02beb5a1cca211e1eddbd7947d27ebd92bc55cf0a1",
+      "sha256": "681ca3f0104703d91d5647a40eee246ac22c28c961a4a77bc9e5edc5d96ab71c",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {
       "file": "ai-audit.pdf",
       "bytes": 617352,
-      "sha256": "c38e343539eee0222096789cee4699782ebfccbf8a21dc63bbc6ebd1a3c398c0",
+      "sha256": "3c2b2c09d1f46fc910dc700bbf91906d74354cbcff6330f5ea366d2369a525b5",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     }
   ],

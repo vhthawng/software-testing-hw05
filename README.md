@@ -13,6 +13,7 @@ Repository công khai: [vhthawng/software-testing-hw05](https://github.com/vhtha
 - **AI Audit phụ lục:** [Markdown](ai-audit.md) · [PDF](ai-audit.pdf). Review, kết luận, lời khai và chữ ký họ tên đánh máy đã cập nhật theo xác nhận sinh viên 02/12; transcript giữ nguyên.
 - **Continuous Performance Testing:** [proposal](docs/phase10-continuous-performance-proposal.md).
 - **Các mục cần sinh viên kiểm tra trước nộp:** [checklist](docs/submission-review-checklist.md).
+- **Cây thư mục bài nộp:** [submission-structure.md](docs/submission-structure.md), chưa tạo ZIP.
 - **Git commit log:** [git-log.txt](git-log.txt), chỉ gồm output Git log.
 - **Ảnh phần cứng đã có:** [dxdiag](evidence/screenshots/hardware-dxdiag.png) · [nguồn ảnh](evidence/screenshots/README.md). Sinh viên không bổ sung các ảnh monitor/scenario/bug riêng.
 - **Giải trình review số liệu:** [student-metric-review.md](docs/student-metric-review.md).
@@ -60,16 +61,16 @@ Source SUT clone local bị ignore; để tái tạo B, checkout A `85af3ba...` 
 
 HTML nên mở local để xem đầy đủ; GitHub thường hiển thị source HTML. Các file PDF không thay thế raw và dependencies. Repository bàn giao là [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05); trạng thái đồng bộ được ghi trong checklist.
 
-## Self-assessment — sinh viên điền
+## Self-assessment — sinh viên chốt 100/100
 
 | STT | Tiêu chí | Điểm tối đa | Điểm tự đánh giá |
 |---|---|---:|---|
-| 1 | Task 1 — Load testing | 30 | Chờ sinh viên |
-| 2 | Task 1 — Stress testing | 20 | Chờ sinh viên |
-| 3 | Task 1 — Spike testing | 20 | Chờ sinh viên |
-| 4 | Task 2 — AI analysis và misinterpretation hunt | 10 | Chờ sinh viên |
-| 5 | Task 3 — Continuous Performance Testing proposal | 10 | Chờ sinh viên |
-| 6 | Agent Skills | 10 | Chờ sinh viên |
-| | **Tổng** | **100** | **Chờ sinh viên** |
+| 1 | Task 1 — Load testing | 30 | 30 |
+| 2 | Task 1 — Stress testing | 20 | 20 |
+| 3 | Task 1 — Spike testing | 20 | 20 |
+| 4 | Task 2 — AI analysis và misinterpretation hunt | 10 | 10 |
+| 5 | Task 3 — Continuous Performance Testing proposal | 10 | 10 |
+| 6 | Agent Skills | 10 | 10 |
+| | **Tổng** | **100** | **100** |
 
-Không tự chấm điểm thay sinh viên. Audit đã được double-check, báo cáo tối ưu và proposal đã được sinh viên duyệt; chữ ký audit là họ tên đánh máy theo yêu cầu trực tiếp. Self-assessment và các mục còn lại xem [checklist](docs/submission-review-checklist.md). Ghi chat tự động vẫn tạm dừng; lần này chỉ cập nhật review/thông tin, không nối transcript.
+Điểm 100/100 được điền theo yêu cầu trực tiếp của sinh viên, không phải AI tự chấm. Audit đã được double-check, báo cáo tối ưu và proposal đã được sinh viên duyệt; chữ ký audit là họ tên đánh máy theo yêu cầu trực tiếp. Sinh viên đã đọc báo cáo bản cuối, chốt điểm tự đánh giá, không yêu cầu đối chiếu hostname thêm và xác nhận Moodle còn hạn. Trạng thái hồ sơ xem [checklist](docs/submission-review-checklist.md). Ghi chat tự động vẫn tạm dừng; lần này chỉ cập nhật review/thông tin, không nối transcript.

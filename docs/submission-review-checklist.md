@@ -4,12 +4,12 @@ Cập nhật **02/12/2026**, Võ Hữu Thắng — 23120355. Lớp: **Kiểm th�
 
 ## 1. Nội dung và human review
 
-- [ ] Đọc bản cuối [báo cáo chính Markdown](../report.md) sau lần cập nhật mới nhất; PDF được xuất trực tiếp từ Markdown.
+- [x] Sinh viên xác nhận đã đọc bản cuối [báo cáo chính Markdown](../report.md); PDF được xuất trực tiếp từ Markdown.
 - [x] **Báo cáo tối ưu/retest:** sinh viên đã đọc, verify và xác nhận oke; giữ nguyên kết quả/ngoại lệ, không chuyển Spike recovery fail thành PASS.
 - [x] **Continuous proposal:** sinh viên đã verify và chấp nhận. Không cần triển khai CI thật vì đề yêu cầu proposal.
 - [x] **Audit:** sinh viên đã double-check các kết quả và xác nhận đạt; cập nhật các verdict còn chờ của output có thật.
 - [x] AI Critique, misinterpretation hunt và phân loại tối ưu Phase 9 đã có review M212. Sinh viên bổ sung: đã có kinh nghiệm seminar performance, tự đọc số liệu và prompt thảo luận với AI; xác nhận trao đổi có trong audit, không cần kiểm tra lại. [Giải trình](student-metric-review.md).
-- [ ] Điền **self-assessment** từng hàng và tổng trong [README](../README.md); chưa có điểm do sinh viên cung cấp.
+- [x] Sinh viên yêu cầu self-assessment đầy đủ: 30/30, 20/20, 20/20, 10/10, 10/10, 10/10; tổng **100/100**, đã điền trong [README](../README.md).
 
 ## 2. Audit đã cập nhật theo yêu cầu
 
@@ -44,7 +44,7 @@ Nguồn xác nhận: [student-confirmation-20261202.json](../evidence/submission
 - [x] Không bổ sung ảnh Load/Stress: sinh viên chọn dùng báo cáo và video.
 - [x] Không bổ sung ảnh Spike: sinh viên chốt phạm vi video demo, không yêu cầu chạy/chụp thêm.
 - [x] Không bổ sung ảnh bug issues theo quyết định sinh viên; issues và bằng chứng file vẫn được giữ.
-- [ ] Đối chiếu hostname với các bài trước nếu chưa làm; ảnh hiện tại khớp hostname environment HW05, chưa có bằng chứng bài trước trong project.
+- [x] Sinh viên không yêu cầu đối chiếu hostname thêm; ảnh hiện tại khớp hostname environment HW05, không tự khai đã kiểm tra bài trước.
 
 Các dấu [x] về không bổ sung là ghi nhận quyết định phạm vi của sinh viên, không khẳng định các ảnh không có đã được tạo. Không khởi động lại hạ tầng.
 
@@ -55,4 +55,4 @@ Các dấu [x] về không bổ sung là ghi nhận quyết định phạm vi c�
 - [x] Hai GitHub bugs đã đăng và cập nhật: BUG-001 bổ sung kết quả retest B/patch, BUG-002 ghi rõ chưa sửa. Cả hai vẫn OPEN; không tạo issue trùng hoặc tự đóng.
 - [x] Test plans, CSV/dependencies, full raw gzip và ba report views đã có; dữ liệu demo được giữ riêng.
 - [x] Git log text, báo cáo chính, critique và proposal PDF đã có; cập nhật checksum/PDF sau thay đổi lần này.
-- [ ] Kiểm tra Moodle về hạn nộp, giới hạn dung lượng và các quy định nộp/chữ ký. **ZIP chưa tạo theo yêu cầu**, chỉ đóng gói khi sinh viên yêu cầu.
+- [x] Sinh viên xác nhận **Moodle còn hạn**. ZIP chưa tạo theo yêu cầu; chỉ lập sơ đồ cấu trúc trước khi đóng gói, không tự khai đã nộp Moodle hoặc đã kiểm tra quota upload.

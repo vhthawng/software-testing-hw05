@@ -33,5 +33,21 @@
     "resource_monitor_scenario_bug_images": "No additional images requested by student; video and existing reports used",
     "further_chat_log_after_M258": "Not requested; frozen transcript unchanged",
     "requested_log": "Git commit log only"
+  },
+  "final_student_decisions": {
+    "main_report_read": true,
+    "self_assessment": [
+      30,
+      20,
+      20,
+      10,
+      10,
+      10
+    ],
+    "self_assessment_total": 100,
+    "additional_hostname_comparison_requested": false,
+    "moodle_deadline_open_per_student": true,
+    "submission_uploaded": false,
+    "zip_requested": false
   }
 }

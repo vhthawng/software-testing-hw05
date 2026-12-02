@@ -1,5 +1,5 @@
 {
-  "local_links_checked": 101,
+  "local_links_checked": 102,
   "historical_artifact_hashes_verified": 124,
   "bundle_deliverable_hashes_verified": 150,
   "demo": [
@@ -17,8 +17,8 @@
   "pdfs": [
     {
       "file": "report.pdf",
-      "bytes": 154808,
-      "sha256": "93c632053d8b0da7c8fb4e086ad94eba635fd939dd60835daea96d40d34bf4f0",
+      "bytes": 154834,
+      "sha256": "b04655d9f6afa4e54c1a68d2e76a4179ac44859767ee2d09f2446e016e59fda0",
       "content_check": "Markdown reviewed; PDF exported directly. No PDF parsing/rendering per user preference."
     },
     {

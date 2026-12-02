@@ -9,7 +9,7 @@ Repository: [vhthawng/software-testing-hw05](https://github.com/vhthawng/softwar
 
 ## 1. Tóm tắt kết quả
 
-Bài làm kiểm thử backend EShop bằng k6, dùng cùng workflow khách hàng mới đăng ký và mua hàng cho Load, Stress, Spike và Soak. AI hỗ trợ thiết kế, triển khai, phân tích; sinh viên đã review các nội dung Phase 9 theo xác nhận lưu trong hồ sơ. Ngày 02/12, sinh viên xác nhận đã verify báo cáo tối ưu, chấp nhận proposal và double-check audit. Bản tổng hợp/PDF cuối vẫn được giữ trong checklist để sinh viên kiểm tra trình bày trước nộp.
+Bài làm kiểm thử backend EShop bằng k6, dùng cùng workflow khách hàng mới đăng ký và mua hàng cho Load, Stress, Spike và Soak. AI hỗ trợ thiết kế, triển khai, phân tích; sinh viên đã review các nội dung Phase 9 theo xác nhận lưu trong hồ sơ. Ngày 02/12, sinh viên xác nhận đã verify báo cáo tối ưu, chấp nhận proposal và double-check audit. Sinh viên cũng đã xác nhận đọc báo cáo tổng hợp và chốt self-assessment 100/100.
 
 Ở phiên bản gốc A, Load 5 workflow/s và Soak 20 workflow/s đạt các ngưỡng hiệu năng trong cửa sổ quan sát. Stress/Spike đặt 40/s phát thiếu tải và vượt read SLO. Cả bốn run A thất bại correctness do giỏ không được xóa sau checkout. Hai lỗi chức năng đã đăng GitHub: giỏ không xóa và login lockout sai chính sách.
 
@@ -31,7 +31,7 @@ Phiên bản B áp dụng cùng lúc index orders, SQLite WAL, cache catalog và
 | URL các run chính | http://127.0.0.1:3000 |
 | URL demo performance 02/12 | http://127.0.0.1:3002, database riêng |
 
-Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname cần sinh viên đối chiếu với các bài trước; project chưa có bằng chứng cho phép xác nhận điều đó. Ảnh phần cứng đã được sinh viên cung cấp, lưu nguyên bytes. Sinh viên quyết định không bổ sung ảnh resource monitor/scenario/bug riêng, dùng video và bằng chứng số liệu hiện có.
+Nguồn: [environment Phase 1](evidence/phase1/environment.json), [báo cáo chuẩn bị](docs/phase1-report.md), [cấu hình demo](docs/demo-environment.md). Binding SQLite Node thực tế của B là 3.52.0. SQLite Python dùng để đọc snapshot là công cụ khác, không thay cho phiên bản binding Node. Hostname trong ảnh khớp environment HW05; sinh viên không yêu cầu đối chiếu thêm với bài trước. Ảnh phần cứng đã được sinh viên cung cấp, lưu nguyên bytes. Sinh viên quyết định không bổ sung ảnh resource monitor/scenario/bug riêng, dùng video và bằng chứng số liệu hiện có.
 
 ![Ảnh dxdiag do sinh viên cung cấp, hiển thị 02/12/2026 11:31:04](evidence/screenshots/hardware-dxdiag.png)
 
@@ -226,7 +226,7 @@ AI đã hỗ trợ thiết kế, tạo script/data, phân tích và biên soạn
 
 Giới hạn: cùng máy, catalog nhỏ, một bộ B so với A lịch sử, soak chỉ 12 phút measurement, chưa có profiling nguyên nhân sâu, ảnh monitor/scenario/bug riêng không được bổ sung theo quyết định sinh viên; ảnh dxdiag đã có, video được sinh viên xác nhận đạt với phạm vi Load/Stress nêu trên. Nhận định chưa có đủ bằng chứng được giữ ở mức giả thuyết. Không tuyên bố tất cả test đạt, không gọi 40/s là capacity tối đa.
 
-README có bảng self-assessment để sinh viên điền; [checklist rà soát](docs/submission-review-checklist.md) liệt kê đúng các trường cần đọc/điền, điểm tự chấm, kiểm tra bản cuối và các bước nộp; phạm vi ảnh/log đã được sinh viên chốt. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
+README có self-assessment 100/100 theo lựa chọn sinh viên; [checklist rà soát](docs/submission-review-checklist.md) ghi nhận báo cáo đã đọc, điểm tự chấm đã chốt và Moodle còn hạn; phạm vi ảnh/log đã được sinh viên chốt. [Git log dạng text](git-log.txt) ghi các bước thực hiện. Không tạo ZIP theo yêu cầu hiện tại.
 
 ## Tài liệu nguồn
 

@@ -1,4 +1,16 @@
-Exported 2026-12-02; procedure history through 4c22fb9a01cc3dc7cabe8ed03ae8b21ed37edc8e. Later log-export-only commits may follow.
+Exported 2026-12-02; procedure history through a4b4bba5eb6f1aab365661d1a440be6e2bdc3f4b. Later export-only commits may follow.
+
+commit a4b4bba5eb6f1aab365661d1a440be6e2bdc3f4b
+Author: vhthawng
+Date: 2026-12-02T11:17:02+07:00
+
+    docs: record student review disclosure typed signature and video acceptance
+
+commit 738e444e33dfae2a0cb67a330ac1275e85beb302
+Author: vhthawng
+Date: 2026-12-02T10:39:03+07:00
+
+    docs: refresh exported procedure history and delivery checksums
 
 commit 4c22fb9a01cc3dc7cabe8ed03ae8b21ed37edc8e
 Author: vhthawng

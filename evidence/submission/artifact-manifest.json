@@ -92,8 +92,8 @@
     },
     {
       "path": "git-log.txt",
-      "bytes": 2597,
-      "sha256": "37eadae122376614b7ee45cdeddd4cc31105ecb4d202e02dad01861c843fe1b2"
+      "bytes": 2939,
+      "sha256": "137815026ed4a3be35602919e6562e35191e3e0ea61060a22267c9da27644dda"
     },
     {
       "path": "performance/tools/build_submission_pdfs.py",

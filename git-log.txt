@@ -1,3 +1,19 @@
+commit 1fa172f4027b8c9ad8d3305ef5c2c4ef5cdc9ad9
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:39:03+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:39:03+07:00
+
+    docs: finalize student self assessment and submission structure
+
+commit 08cee31cce05b658306d23812b50180740372179
+Author:     vhthawng <vohuuthangwork@gmail.com>
+AuthorDate: 2026-12-02T11:35:48+07:00
+Commit:     vhthawng <vohuuthangwork@gmail.com>
+CommitDate: 2026-12-02T11:35:48+07:00
+
+    docs: refresh plain commit log after hardware evidence
+
 commit de65deb781eb9169986a19fa63f4fd9d9d65198e
 Author:     vhthawng <vohuuthangwork@gmail.com>
 AuthorDate: 2026-12-02T11:35:23+07:00

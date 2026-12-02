@@ -1,5 +1,7 @@
 # Kịch bản quay demo skill k6-performance-testing
 
+**Cập nhật 02/12:** đã nhận [link video skill](https://youtu.be/siVMF85FNkk) từ sinh viên. Nội dung bên dưới là kịch bản dự kiến ngày 30/11, không phải bản chép nội dung đã quay; không dùng thông số 120s để mô tả video nếu thực tế sử dụng workflow/catalog 60s. Nội dung và quyền xem video cần được sinh viên kiểm tra theo [checklist](submission-review-checklist.md).
+
 Sinh viên: **Võ Hữu Thắng — 23120355**. Trạng thái: **đã chuẩn bị kịch bản và script; chưa quay video, chưa chạy lượt demo này**. Không có link YouTube để điền ở thời điểm soạn. Demo chính Load/Stress/Spike/Soak được làm sau theo yêu cầu người dùng.
 
 ## Mục tiêu và nội dung phải nhìn thấy

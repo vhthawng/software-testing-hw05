@@ -1,6 +1,6 @@
 # GitHub bug reports
 
-Đã đăng ngày 30/11/2026, repo [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05). Các bug còn mở, chưa sửa SUT.
+Đã đăng ngày 30/11/2026, repo [vhthawng/software-testing-hw05](https://github.com/vhthawng/software-testing-hw05). Kiểm tra ngày 02/12: cả hai issues vẫn mở. BUG-001 đã sửa và retest cục bộ trong gói B, chưa đăng cập nhật retest/đóng issue; BUG-002 chưa sửa. Xem [báo cáo gói tối ưu](../optimization-bundle-report.md).
 
 | Bug | GitHub Issue | Nội dung |
 |---|---|---|

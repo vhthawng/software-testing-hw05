@@ -1,0 +1,29 @@
+﻿{
+    "run_id":  "video-stress-20261202-094920-745",
+    "type":  "optimized-eshop-stress",
+    "hostname":  "DESKTOP-3TLJCRH",
+    "started_at_utc":  "2026-12-02T02:49:25.1212479Z",
+    "backend_pid":  12476,
+    "sut_revision":  "98405519ba0f85285dadc75cc91c256a8599cbc9",
+    "script_revision":  "60b4e74bc5e97c699ca4315e0204d192f7029b91",
+    "script":  "D:\\university\\software-testing\\HW05\\tmp\\performance-video-demo\\performance\\scripts\\23120355_Stress_20261202.js",
+    "planned_seconds":  690,
+    "graceful_stop_seconds":  30,
+    "preallocated_vus":  256,
+    "max_vus":  256,
+    "target_workflows":  11625,
+    "soak_rate":  20,
+    "base_url":  "http://127.0.0.1:3002",
+    "safety_stop":  null,
+    "input_sha256":  {
+                         "performance/workflows/csv.js":  "257993BA84529FE26B8274A3B067ED1B4855C6C58DAF268B7A86E5E60598BEA2",
+                         "performance/config/profiles.js":  "86B90F1A8A8B6B48CB2E3F8A17A82635DBE269E94E5339D27E6651C1E8DF5CAC",
+                         "performance/scripts/23120355_Stress_20261202.js":  "FDC6AA38BEB5336CFBC0347A023791EBAB8ED632DDC14AE4E1ED1EB246F0CDF1",
+                         "performance/scripts/stress.js":  "8DE9CDBEF254AE7D9FE5011B0387D062A78E0D3883D5DB6BFD2D44FCE5251370",
+                         "performance/workflows/new-customer.js":  "E5F65F4021EB47B499631ACDE8D4E5BCD336150A5E9E442ED333AD091FE31AAB",
+                         "performance/data/stress.csv":  "58C860C9115E986C1AFA06361943885BB217613EF6953E62257CD858A56B4212",
+                         "performance/workflows/new-customer-core.js":  "7D2D2453444F5827033076398879EEEFFC93D16B94F07EA4296EB1411215B555"
+                     },
+    "finished_at_utc":  "2026-12-02T03:00:59.4242215Z",
+    "exit_code":  0
+}

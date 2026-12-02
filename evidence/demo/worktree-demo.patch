@@ -1,0 +1,933 @@
+diff --git a/INFO.md b/INFO.md
+new file mode 100644
+index 0000000..d7a7f48
+--- /dev/null
++++ b/INFO.md
+@@ -0,0 +1,75 @@
++# Thông tin môi trường và cấu hình demo Performance Testing
++
++Sinh viên: **Võ Hữu Thắng — 23120355**. Ngày chuẩn bị: **02/12/2026**, UTC+7.
++
++## Môi trường thực tế
++
++| Thành phần | Giá trị |
++|---|---|
++| Hostname | DESKTOP-3TLJCRH |
++| CPU | AMD Ryzen 7 5700U with Radeon Graphics |
++| Nhân / luồng | 8 / 16 |
++| RAM hệ thống báo | 7,893,950,464 bytes (~7.35 GiB) |
++| OS | Microsoft Windows 11 Home Single Language, version 10.0.26200 |
++| Node / k6 | v24.20.0 / v2.2.0 |
++| Backend | Node.js + Express + SQLite |
++| Topology | Backend và k6 cùng máy; có tranh chấp CPU/RAM/I/O |
++| URL demo | http://127.0.0.1:3002 |
++| Database | eshop-sut/backend/database.sqlite riêng trong worktree |
++| Source SUT nền | 98405519ba0f85285dadc75cc91c256a8599cbc9 (B); cổng demo đổi thành 3002 |
++| SQLite binding | 3.52.0 theo readiness của bản B; log session demo xác nhận cấu hình live |
++| Tối ưu | Index orders(user_id,id DESC); WAL; synchronous FULL; busy_timeout 1000ms; catalog cache TTL 60s, tối đa 256 entries; sửa xóa giỏ sau checkout thành công |
++
++## Workflow và dữ liệu
++
++**Đăng ký → đăng nhập → danh mục → danh sách sản phẩm → chi tiết sản phẩm → thêm giỏ → xem giỏ → checkout → lịch sử đơn hàng → kiểm tra giỏ sau checkout.**
++
++- Auth-heavy: register/login; read-heavy: catalog; transactional: cart/checkout/order history.
++- Một workflow đầy đủ gồm **10 HTTP requests**, think-time trung bình **4s ±20%**. Workflow/s khác HTTP request/s.
++- Mỗi iteration một tài khoản CSV độc lập; token/ID lấy từ response thực, không modulo tái dùng dữ liệu trong run.
++- Đầu mỗi session: **5 sản phẩm, 3 danh mục, 2 tài khoản mẫu, 0 đơn hàng**. Quantity=1, không coupon.
++- Assertions: HTTP, token/user, sản phẩm/giỏ, đúng đơn/user/tổng tiền/địa chỉ, giỏ rỗng sau checkout.
++
++## Profile tải
++
++| Scenario | Thời gian | Lịch tải (workflow/s) | VU pre / max | CSV |
++|---|---:|---|---:|---:|
++| Load | 660s /11 phút | Ramp 60s 1→5; warm-up 60s tại 5; đo 480s tại 5; ramp-down 60s | 64 /128 | 5.000 |
++| Stress | 690s /11 phút 30s | Baseline 60s tại 5; ramp 30s tới mỗi bậc 10/20/40, giữ mỗi bậc 120s; ramp 30s về 5; recovery 120s; ramp-down 30s | 256 /256 | 15.000 |
++| Spike | 400s /6 phút 40s | Baseline 120s tại 5; tăng 5s lên 40; peak 60s; giảm 5s về 5; recovery 180s; ramp-down 30s | 256 /256 | 6.000 |
++| Soak bổ sung | 900s /15 phút | Warm-up 60s 1→20; đo 720s tại 20; ramp 30s về 5; recovery 90s | 256 /256 | 40.000 |
++
++**Open arrival model**, L=5 workflow/s; peak Stress/Spike=40/s. Timeout HTTP=5s; graceful stop=30s. Tổng lịch Load+Stress+Spike: **29 phút 10 giây**, chưa tính setup/drain.
++
++## SLO và tiêu chí đánh giá
++
++| Metric | Tiêu chí |
++|---|---|
++| Read p95 | ≤300ms trong phase đo |
++| Write p95 | ≤800ms trong phase đo |
++| HTTP p99 | ≤1500ms |
++| Workflow p95 (có think-time) | ≤8s |
++| HTTP failure | ≤1% |
++| Purchase completion | ≥99% |
++| Business correctness | 100% |
++| Script / dataset errors | 0 |
++| Drops | Load/Soak không drop; Stress/Spike báo drop và tải thực đạt để đánh giá bậc tải |
++| Spike recovery bổ sung | 3 bucket 30s đầy đủ liên tiếp: HTTP tổng p95 ≤120% baseline chính run, error ≤1%, completion ≥99%, không drop |
++
++SLO là ngưỡng thực nghiệm đã chọn, không phải SLA production hoặc ngưỡng bắt buộc do đề cung cấp. Native k6 exit code và gate recovery bổ sung được đánh giá riêng.
++
++## Monitoring và guards
++
++Process được quan sát: **backend Node.js** và **k6**, phân biệt bằng PID. CSV thu process CPU time, working set/private bytes, free RAM, DB/WAL/SHM size khoảng mỗi giây. CPU phân tích chuẩn hóa trên 16 logical processors; CPU tổng thấp không loại trừ bão hòa một thread. Dashboard HTML chứa metric k6; CPU/RAM backend là nguồn riêng.
++
++Guards: free RAM <768MiB trong 15s; private process >1,5GiB trong 30s; backend chết; HTTP failure >50% trong 30s; deadline riêng theo scenario.
++
++## Trạng thái và giới hạn kết luận
++
++Worktree chuẩn bị cho **run quay mới**, không ghi audit. Chưa chạy Load/Stress/Spike mới khi soạn INFO. Ngày test plan/timestamps phản ánh ngày thực thi thực tế.
++
++Results có sẵn từ revision gốc là **bằng chứng lịch sử 30/11**, không phải run quay ngày 02/12. Run mới được định danh video- và lưu metadata/raw/report/monitoring riêng.
++
++B có thể đạt peak 40/s, không cần tạo failure. Trong kết quả lịch sử, B đạt SLO tuyệt đối nhưng Spike chưa đạt recovery tương đối. Những giá trị đó là bối cảnh, không thay kết quả run mới.
++
++Endurance lịch sử đã đo: 20 workflow/s trong 12 phút measurement; chưa chứng minh capacity tối đa hay ổn định nhiều giờ. CPU/RAM/latency một lượt chưa đủ xác nhận bottleneck hoặc memory leak.
+diff --git a/Run-Demo.ps1 b/Run-Demo.ps1
+new file mode 100644
+index 0000000..d4b6648
+--- /dev/null
++++ b/Run-Demo.ps1
+@@ -0,0 +1,63 @@
++param(
++    [Parameter(Mandatory)][ValidateSet('load','stress','spike')][string]$Kind,
++    [switch]$InspectOnly
++)
++$ErrorActionPreference = 'Stop'
++$demoRoot = $PSScriptRoot
++$toolsDir = Join-Path $demoRoot 'performance/tools'
++$python = (Get-Content (Join-Path $demoRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python
++if (-not (Test-Path -LiteralPath $python)) { throw 'Python runtime missing; update performance/config/machine.local.json.' }
++if ($InspectOnly) {
++    & k6 inspect (Join-Path $demoRoot "performance/scripts/$Kind.js")
++    if ($LASTEXITCODE -ne 0) { throw 'k6 inspect failed.' }
++    return
++}
++$runtimeDir = Join-Path $demoRoot 'performance/runtime'
++New-Item -ItemType Directory -Path $runtimeDir -Force | Out-Null
++$lock = $null
++try {
++    $lock = [IO.File]::Open((Join-Path $runtimeDir 'video-demo.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
++    $activeK6 = Get-CimInstance Win32_Process -Filter "Name = 'k6.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($demoRoot) }
++    if ($activeK6) { throw 'A k6 run in this worktree is already active; backend was not reset.' }
++    $listener = @(Get-NetTCPConnection -LocalPort 3002 -State Listen -ErrorAction SilentlyContinue)
++    if ($listener.Count) {
++        $ownerIds = @($listener.OwningProcess | Select-Object -Unique)
++        if ($ownerIds.Count -ne 1) { throw 'Unexpected port ownership; refusing reset.' }
++        $ownedSession = Get-ChildItem -LiteralPath $runtimeDir -Filter session.json -Recurse | Where-Object {
++            $record = Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json
++            $record.status -eq 'ready' -and $record.pid -eq $ownerIds[0]
++        } | Select-Object -First 1
++        if (-not $ownedSession) { throw 'Port 3002 belongs to an unknown session; no process was stopped.' }
++        # Stop-Sut verifies PID start time and server path, then snapshots before stopping.
++        & (Join-Path $toolsDir 'Stop-Sut.ps1') -SessionFile $ownedSession.FullName | Out-Host
++    }
++    $runId = 'video-' + $Kind + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
++    & (Join-Path $toolsDir 'Start-Sut.ps1') -SessionName $runId | Out-Host
++    $sessionFile = Join-Path $runtimeDir "$runId/session.json"
++    & (Join-Path $toolsDir 'Invoke-OptimizedRun.ps1') -SessionFile $sessionFile -Kind $Kind -RunId $runId | Out-Host
++    $runDir = Join-Path $demoRoot "results/$runId"
++    $metadata = Get-Content (Join-Path $runDir 'run-metadata.json') -Raw | ConvertFrom-Json
++    & $python -B -X utf8 (Join-Path $toolsDir 'phase1_data.py') snapshot --output (Join-Path $runDir 'after.sqlite') | Out-Host
++    if ($LASTEXITCODE -ne 0) { throw 'Post-run snapshot failed; raw remains preserved.' }
++    $archiveCode = @'
++import gzip, shutil, sys
++from pathlib import Path
++d = Path(sys.argv[1])
++with (d/'raw.ndjson').open('rb') as src, gzip.open(d/'raw.ndjson.gz', 'wb') as dst:
++    shutil.copyfileobj(src, dst)
++'@
++    & $python -B -X utf8 -c $archiveCode $runDir
++    if ($LASTEXITCODE -ne 0) { throw 'Raw archive failed; original remains preserved.' }
++    if (Test-Path (Join-Path $runDir 'summary.json')) {
++        & $python -B -X utf8 (Join-Path $toolsDir "summarize_$Kind.py") $runDir | Set-Content (Join-Path $runDir 'analysis-console.json') -Encoding utf8
++        if ($LASTEXITCODE -ne 0) { throw 'Analysis failed; raw and native dashboard remain preserved.' }
++    }
++    Write-Host "Results: $runDir"
++    Write-Host "Native dashboard: $runDir/k6-dashboard.html"
++    Write-Host "Analysis report: $runDir/report/index.html"
++    Write-Host "Actual k6 exit: $($metadata.exit_code); safety stop: $($metadata.safety_stop)"
++    if ($null -eq $metadata.exit_code) { exit 1 }
++    exit ([int]$metadata.exit_code)
++} finally {
++    if ($lock) { $lock.Dispose() }
++}
+diff --git a/eshop-sut/backend/server.js b/eshop-sut/backend/server.js
+new file mode 100644
+index 0000000..acffe01
+--- /dev/null
++++ b/eshop-sut/backend/server.js
+@@ -0,0 +1,577 @@
++const express = require("express");
++const cors = require("cors");
++const bodyParser = require("body-parser");
++const db = require("./database");
++const jwt = require("jsonwebtoken");
++
++const app = express();
++const PORT = 3002;
++const SECRET_KEY = "super_secret_key_that_should_not_be_here";
++
++app.use(cors());
++app.use(bodyParser.json());
++const {catalogCacheMiddleware} = require("./catalog-cache");
++app.use(catalogCacheMiddleware);
++
++const userCarts = {};
++
++// ==========================================
++// AUTHENTICATION APIS
++// ==========================================
++
++app.post("/api/register", (req, res) => {
++  const { name, email, password } = req.body;
++  db.run(
++    "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
++    [name, email, password],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "User registered successfully", id: this.lastID });
++    },
++  );
++});
++
++app.post("/api/login", (req, res) => {
++  const { email, password } = req.body;
++
++  db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
++    if (err) return res.status(500).json({ error: err.message });
++    if (!user)
++      return res.status(401).json({ error: "Invalid email or password" });
++
++    if (user.locked_until && new Date() < new Date(user.locked_until)) {
++      return res
++        .status(403)
++        .json({ error: "Tài khoản đã bị khóa. Vui lòng thử lại sau." });
++    }
++
++    if (user.password === password) {
++      db.run(
++        "UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?",
++        [user.id],
++      );
++      const token = jwt.sign({ id: user.id, role: user.role }, SECRET_KEY);
++      res.json({ message: "Login successful", token, user });
++    } else {
++      const newAttempts = user.login_attempts + 2;
++      let lockedUntil = null;
++      if (newAttempts >= 3) {
++        lockedUntil = new Date(Date.now() + 180000).toISOString();
++      }
++      db.run(
++        "UPDATE users SET login_attempts = ?, locked_until = ? WHERE id = ?",
++        [newAttempts, lockedUntil, user.id],
++      );
++      res.status(401).json({ error: "Invalid email or password" });
++    }
++  });
++});
++
++app.post("/api/forgot-password", (req, res) => {
++  const { email } = req.body;
++  db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
++    if (!user) return res.status(404).json({ error: "User not found" });
++    const resetToken = Math.floor(1000 + Math.random() * 9000).toString();
++    db.run(
++      "UPDATE users SET reset_token = ? WHERE id = ?",
++      [resetToken, user.id],
++      (err) => {
++        if (err) return res.status(500).json({ error: err.message });
++        res.json({
++          message: "Mã đặt lại mật khẩu đã được tạo",
++          resetToken: resetToken,
++        });
++      },
++    );
++  });
++});
++
++app.post("/api/reset-password", (req, res) => {
++  const { email, resetToken, newPassword } = req.body;
++  db.run(
++    "UPDATE users SET password = ?, reset_token = NULL WHERE email = ? AND reset_token = ?",
++    [newPassword, email, resetToken],
++    function (err) {
++      if (this.changes === 0)
++        return res.status(400).json({ error: "Invalid token or email" });
++      res.json({ message: "Password reset successfully" });
++    },
++  );
++});
++
++const authenticateToken = (req, res, next) => {
++  const authHeader = req.headers["authorization"];
++  const token = authHeader && authHeader.split(" ")[1];
++  if (token == null) return res.status(401).json({ error: "Unauthorized" });
++
++  jwt.verify(token, SECRET_KEY, (err, user) => {
++    if (err) return res.status(403).json({ error: "Forbidden" });
++    req.user = user;
++    next();
++  });
++};
++
++app.get("/api/users/me", authenticateToken, (req, res) => {
++  db.get("SELECT * FROM users WHERE id = ?", [req.user.id], (err, user) => {
++    res.json(user);
++  });
++});
++
++app.put("/api/users/me", authenticateToken, (req, res) => {
++  const { name, shipping_address, phone, role } = req.body;
++
++  let query = "UPDATE users SET name = ?, shipping_address = ?, phone = ?";
++  let params = [name, shipping_address, phone];
++
++  if (role) {
++    query += ", role = ?";
++    params.push(role);
++  }
++  query += " WHERE id = ?";
++  params.push(req.user.id);
++
++  db.run(query, params, function (err) {
++    if (err) return res.status(500).json({ error: err.message });
++    res.json({ message: "Profile updated" });
++  });
++});
++
++// ==========================================
++// PRODUCT APIS
++// ==========================================
++
++app.get("/api/products", (req, res) => {
++  const searchQuery = req.query.search;
++  if (searchQuery) {
++    const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
++    db.all(query, [], (err, rows) => {
++      if (err)
++        return res
++          .status(500)
++          .send(`<h1>Database Error</h1><p>${err.message}</p>`);
++      res.json(rows);
++    });
++  } else {
++    db.all("SELECT * FROM products", [], (err, rows) => {
++      res.json(rows);
++    });
++  }
++});
++
++app.get("/api/products/:id", (req, res) => {
++  db.get("SELECT * FROM products WHERE id = ?", [req.params.id], (err, row) => {
++    if (!row) return res.status(200).json({});
++    if (row.id % 2 === 0) row.price = row.price.toString();
++    res.json(row);
++  });
++});
++
++app.post("/api/products", (req, res) => {
++  const { name, price, description, imageUrl, category_id } = req.body;
++  db.run(
++    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
++    [name, price, description, imageUrl, category_id],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Product created", id: this.lastID });
++    },
++  );
++});
++
++app.put("/api/products/:id", (req, res) => {
++  const { name, price, description, imageUrl, category_id } = req.body;
++  db.run(
++    "UPDATE products SET name = ?, price = ?, description = ?, imageUrl = ?, category_id = ? WHERE id = ?",
++    [name, price, description, imageUrl, category_id, req.params.id],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Product updated" });
++    },
++  );
++});
++
++app.delete("/api/products/:id", (req, res) => {
++  db.run("DELETE FROM products WHERE id = ?", [req.params.id], function (err) {
++    if (err) return res.status(500).json({ error: err.message });
++    res.json({ message: "Product deleted" });
++  });
++});
++
++// Import products from CSV (parsed on frontend, sent as JSON array)
++app.post("/api/admin/import-products", authenticateToken, (req, res) => {
++  const { products: rows } = req.body;
++
++  if (!rows || !Array.isArray(rows) || rows.length === 0) {
++    return res.status(400).json({ error: "Không có dữ liệu để import" });
++  }
++
++  let inserted = 0;
++  let errors = [];
++
++  const stmt = db.prepare(
++    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
++  );
++
++  rows.forEach((row, index) => {
++    if (!row.name) {
++      errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
++      return;
++    }
++    stmt.run(
++      row.name,
++      row.price,
++      row.description || "",
++      row.imageUrl || "",
++      row.category_id || 1,
++      function (err) {
++        if (err) {
++          errors.push(`Hàng ${index + 2}: ${err.message}`);
++        } else {
++          inserted++;
++        }
++      },
++    );
++  });
++
++  stmt.finalize(() => {
++    res.json({
++      message: `Import hoàn tất: ${inserted}/${rows.length} sản phẩm được thêm`,
++      inserted,
++      errors,
++    });
++  });
++});
++
++app.get("/api/categories", (req, res) => {
++  db.all("SELECT * FROM categories", [], (err, rows) => {
++    res.json(rows);
++  });
++});
++
++app.post("/api/categories", authenticateToken, (req, res) => {
++  const { name } = req.body;
++  db.run("INSERT INTO categories (name) VALUES (?)", [name], function (err) {
++    if (err) return res.status(500).json({ error: err.message });
++    res.json({ message: "Category created", id: this.lastID });
++  });
++});
++
++app.put("/api/categories/:id", authenticateToken, (req, res) => {
++  const { name } = req.body;
++  db.run(
++    "UPDATE categories SET name = ? WHERE id = ?",
++    [name, req.params.id],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Category updated" });
++    },
++  );
++});
++
++app.delete("/api/categories/:id", authenticateToken, (req, res) => {
++  db.run(
++    "DELETE FROM categories WHERE id = ?",
++    [req.params.id],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Category deleted" });
++    },
++  );
++});
++
++// ==========================================
++// CART & CHECKOUT APIS
++// ==========================================
++
++app.get("/api/cart", authenticateToken, (req, res) => {
++  const userId = req.user.id;
++  if (!userCarts[userId]) userCarts[userId] = [];
++  res.json(userCarts[userId]);
++});
++
++app.post("/api/cart", authenticateToken, (req, res) => {
++  const userId = req.user.id;
++  if (!userCarts[userId]) userCarts[userId] = [];
++  userCarts[userId].push(req.body);
++  res.json({ message: "Added to cart" });
++});
++
++app.post("/api/checkout", authenticateToken, (req, res) => {
++  const userId = req.user.id;
++  const { total_amount, shipping_address } = req.body;
++  const purchasedItems = new Set(userCarts[userId] || []);
++
++  db.run(
++    "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
++    [userId, total_amount, "pending", shipping_address],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      const remaining = (userCarts[userId] || []).filter(item => !purchasedItems.has(item));
++      if (remaining.length) userCarts[userId] = remaining; else delete userCarts[userId];
++      res.json({ message: "Checkout successful", orderId: this.lastID });
++    },
++  );
++});
++
++app.get("/api/orders/my-orders", authenticateToken, (req, res) => {
++  db.all(
++    "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC",
++    [req.user.id],
++    (err, orders) => {
++      res.json(orders);
++    },
++  );
++});
++
++app.put("/api/orders/:id/cancel", authenticateToken, (req, res) => {
++  db.get(
++    "SELECT * FROM orders WHERE id = ? AND user_id = ?",
++    [req.params.id, req.user.id],
++    (err, order) => {
++      if (!order) return res.status(404).json({ error: "Order not found" });
++
++      // Lẽ ra phải là: if (order.status !== 'pending' && order.status !== 'confirmed')
++      if (order.status === "delivered" || order.status === "canceled") {
++        return res.status(400).json({ error: "Cannot cancel this order." });
++      }
++
++      db.run(
++        "UPDATE orders SET status = ? WHERE id = ?",
++        ["canceled", req.params.id],
++        function (err) {
++          res.json({ message: "Order canceled successfully" });
++        },
++      );
++    },
++  );
++});
++
++app.get("/api/orders/:id", (req, res) => {
++  db.get("SELECT * FROM orders WHERE id = ?", [req.params.id], (err, order) => {
++    if (!order) return res.status(404).json({ error: "Order not found" });
++    res.json(order);
++  });
++});
++
++// ==========================================
++// COUPON APIS
++// ==========================================
++
++// GET all coupons (public - for admin display)
++app.get("/api/coupons", authenticateToken, (req, res) => {
++  db.all("SELECT * FROM coupons", [], (err, rows) => {
++    res.json(rows);
++  });
++});
++
++// POST apply-coupon
++app.post("/api/apply-coupon", (req, res) => {
++  const { code, total_amount, user_id } = req.body;
++
++  if (!code)
++    return res.status(400).json({ error: "Vui lòng nhập mã giảm giá" });
++
++  db.get(
++    "SELECT * FROM coupons WHERE code = ? AND is_active = 1",
++    [code],
++    (err, coupon) => {
++      if (!coupon) {
++        return res
++          .status(404)
++          .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
++      }
++
++      if (total_amount > coupon.min_order_amount) {
++        const now = new Date();
++        const expiry = new Date(coupon.expired_at);
++        if (expiry < now) {
++          return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
++        }
++
++        if (user_id) {
++          db.get(
++            "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
++            [coupon.id, user_id],
++            (err, result) => {
++              if (result.usage_count >= coupon.max_uses_per_user) {
++                return res.status(400).json({
++                  error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
++                });
++              }
++
++              let discount_amount = 0;
++              if (coupon.type === "percent") {
++                discount_amount = Math.floor(
++                  total_amount * (1 - coupon.discount_value),
++                );
++              } else {
++                discount_amount = coupon.discount_value;
++              }
++
++              const final_amount = total_amount - discount_amount;
++              return res.json({
++                success: true,
++                coupon_id: coupon.id,
++                discount_amount,
++                final_amount,
++                message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
++              });
++            },
++          );
++        } else {
++          let discount_amount = 0;
++          if (coupon.type === "percent") {
++            discount_amount = Math.floor(
++              total_amount * (1 - coupon.discount_value),
++            );
++          } else {
++            discount_amount = coupon.discount_value;
++          }
++          const final_amount = total_amount - discount_amount;
++          return res.json({
++            success: true,
++            coupon_id: coupon.id,
++            discount_amount,
++            final_amount,
++            message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
++          });
++        }
++      } else {
++        return res.status(400).json({
++          error: `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`,
++        });
++      }
++    },
++  );
++});
++
++// POST save coupon usage (called after successful checkout)
++app.post("/api/coupon-usage", authenticateToken, (req, res) => {
++  const { coupon_id } = req.body;
++  db.run(
++    "INSERT INTO coupon_usage (coupon_id, user_id) VALUES (?, ?)",
++    [coupon_id, req.user.id],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Usage recorded" });
++    },
++  );
++});
++
++// ADMIN: CRUD Coupons
++app.post("/api/admin/coupons", authenticateToken, (req, res) => {
++  const {
++    code,
++    type,
++    discount_value,
++    min_order_amount,
++    expired_at,
++    max_uses_per_user,
++  } = req.body;
++  db.run(
++    "INSERT INTO coupons (code, type, discount_value, min_order_amount, expired_at, max_uses_per_user) VALUES (?, ?, ?, ?, ?, ?)",
++    [
++      code,
++      type,
++      discount_value,
++      min_order_amount,
++      expired_at,
++      max_uses_per_user || 1,
++    ],
++    function (err) {
++      if (err) return res.status(500).json({ error: err.message });
++      res.json({ message: "Coupon created", id: this.lastID });
++    },
++  );
++});
++
++app.delete("/api/admin/coupons/:id", authenticateToken, (req, res) => {
++  db.run("DELETE FROM coupons WHERE id = ?", [req.params.id], function (err) {
++    if (err) return res.status(500).json({ error: err.message });
++    res.json({ message: "Coupon deleted" });
++  });
++});
++
++// ==========================================
++// ADMIN APIS
++// ==========================================
++
++app.get("/api/admin/users", authenticateToken, (req, res) => {
++  db.all(
++    "SELECT id, name, email, role, login_attempts, locked_until, shipping_address FROM users",
++    [],
++    (err, users) => {
++      res.json(users);
++    },
++  );
++});
++
++app.delete("/api/admin/users/:id", authenticateToken, (req, res) => {
++  db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
++    res.json({ message: "User deleted" });
++  });
++});
++
++app.get("/api/admin/orders", authenticateToken, (req, res) => {
++  db.all(
++    `
++        SELECT orders.*, users.name as user_name 
++        FROM orders 
++        LEFT JOIN users ON orders.user_id = users.id
++        ORDER BY orders.id DESC
++    `,
++    [],
++    (err, orders) => {
++      res.json(orders);
++    },
++  );
++});
++
++app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
++  const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
++
++  db.get(
++    "SELECT status FROM orders WHERE id = ?",
++    [req.params.id],
++    (err, order) => {
++      if (!order) return res.status(404).json({ error: "Order not found" });
++
++      const currentStatus = order.status;
++      let isValidTransition = false;
++
++      if (
++        currentStatus === "pending" &&
++        (status === "confirmed" || status === "canceled")
++      )
++        isValidTransition = true;
++      if (
++        currentStatus === "confirmed" &&
++        (status === "shipping" || status === "canceled")
++      )
++        isValidTransition = true;
++      if (currentStatus === "shipping" && status === "delivered")
++        isValidTransition = true;
++
++      if (currentStatus === "canceled" && status === "delivered")
++        isValidTransition = true;
++
++      if (!isValidTransition) {
++        return res.status(400).json({
++          error: `Invalid state transition from ${currentStatus} to ${status}`,
++        });
++      }
++
++      db.run(
++        "UPDATE orders SET status = ? WHERE id = ?",
++        [status, req.params.id],
++        function (err) {
++          res.json({ message: "Order status updated" });
++        },
++      );
++    },
++  );
++});
++
++db.ready.then(() => app.listen(PORT, () => {
++  console.log(`Server is running on http://localhost:${PORT}`);
++})).catch(err => { console.error("Database readiness failed",err); process.exit(1); });
+diff --git a/performance/config/demo-hardware.json b/performance/config/demo-hardware.json
+new file mode 100644
+index 0000000..698af91
+--- /dev/null
++++ b/performance/config/demo-hardware.json
+@@ -0,0 +1,10 @@
++{
++  "hostname": "DESKTOP-3TLJCRH",
++  "captured_at_utc": "2026-12-02T02:07:45.9054858Z",
++  "os_version": "10.0.26200",
++  "ram_bytes": 7893950464,
++  "os": "Microsoft Windows 11 Home Single Language",
++  "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
++  "logical_processors": 16,
++  "physical_cores": 8
++}
+diff --git a/performance/config/environment.json b/performance/config/environment.json
+index a73112d..46ecf38 100644
+--- a/performance/config/environment.json
++++ b/performance/config/environment.json
+@@ -1,10 +1,24 @@
+ {
+-  "base_url": "http://127.0.0.1:3000",
++  "base_url": "http://127.0.0.1:3002",
+   "sut_directory": "eshop-sut/backend",
+-  "sut_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
++  "sut_revision": "98405519ba0f85285dadc75cc91c256a8599cbc9",
+   "topology": "SUT and k6 on the same Windows host",
+-  "expected_seed_counts": {"users": 2, "categories": 3, "products": 5, "orders": 0, "coupons": 4, "coupon_usage": 0},
+-  "dataset_counts": {"smoke": 100, "calibration": 2000, "load": 5000, "stress": 15000, "spike": 6000, "soak": 40000},
++  "expected_seed_counts": {
++    "users": 2,
++    "categories": 3,
++    "products": 5,
++    "orders": 0,
++    "coupons": 4,
++    "coupon_usage": 0
++  },
++  "dataset_counts": {
++    "smoke": 100,
++    "calibration": 2000,
++    "load": 5000,
++    "stress": 15000,
++    "spike": 6000,
++    "soak": 40000
++  },
+   "quantity_per_customer": 1,
+   "coupon_enabled": false,
+   "reset_behavior": "Every backend start drops/recreates the database tables and clears in-memory carts. Snapshot before restart."
+diff --git a/performance/scripts/23120355_Load_20261202.js b/performance/scripts/23120355_Load_20261202.js
+new file mode 100644
+index 0000000..9001664
+--- /dev/null
++++ b/performance/scripts/23120355_Load_20261202.js
+@@ -0,0 +1,2 @@
++// Student: 23120355 — Vo Huu Thang
++export {default,options,setup,handleSummary} from './load.js';
+diff --git a/performance/scripts/23120355_Spike_20261202.js b/performance/scripts/23120355_Spike_20261202.js
+new file mode 100644
+index 0000000..63a6a1f
+--- /dev/null
++++ b/performance/scripts/23120355_Spike_20261202.js
+@@ -0,0 +1,2 @@
++// Student: 23120355 — Vo Huu Thang
++export {default,options,setup,handleSummary} from './spike.js';
+diff --git a/performance/scripts/23120355_Stress_20261202.js b/performance/scripts/23120355_Stress_20261202.js
+new file mode 100644
+index 0000000..2312229
+--- /dev/null
++++ b/performance/scripts/23120355_Stress_20261202.js
+@@ -0,0 +1,2 @@
++// Student: 23120355 — Vo Huu Thang
++export {default,options,setup,handleSummary} from './stress.js';
+diff --git a/performance/tools/Invoke-OptimizedRun.ps1 b/performance/tools/Invoke-OptimizedRun.ps1
+index 481868b..a2e5df6 100644
+--- a/performance/tools/Invoke-OptimizedRun.ps1
++++ b/performance/tools/Invoke-OptimizedRun.ps1
+@@ -23,21 +23,31 @@ $env:K6_WEB_DASHBOARD_EXPORT=Join-Path $runDir 'k6-dashboard.html'
+ $env:K6_WEB_DASHBOARD_RECORD=Join-Path $runDir 'dashboard-events.ndjson.gz'
+ $k6File = (Get-Command k6.exe).Source
+ $scenarioName=(Get-Culture).TextInfo.ToTitleCase($Kind)
+-$scriptFile = Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_20261130.js')
++$runDate=Get-Date -Format 'yyyyMMdd'
++$wrapper=Join-Path $projectRoot ('performance/scripts/23120355_'+$scenarioName+'_'+$runDate+'.js')
++if(-not (Test-Path $wrapper)){
++  & ((Get-Content (Join-Path $projectRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python) -X utf8 (Join-Path $PSScriptRoot 'name_test_plans.py') --student-id 23120355 --date $runDate --scenario $scenarioName
++  if($LASTEXITCODE -ne 0){throw 'Wrapper creation failed'}
++}
++$scriptFile = Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_'+$runDate+'.js')
+ & $k6File inspect -e ('SOAK_RATE='+$SoakRate) $scriptFile | Set-Content -LiteralPath (Join-Path $runDir 'effective-options.json') -Encoding utf8
+ if ($LASTEXITCODE -ne 0) { throw 'Inspect failed.' }
+-$metadata = [ordered]@{ run_id=$RunId; type=('optimized-eshop-'+$Kind); hostname=$env:COMPUTERNAME; started_at_utc=[DateTime]::UtcNow.ToString('o'); backend_pid=$session.pid; sut_revision=(git -C (Join-Path $projectRoot 'eshop-sut') rev-parse HEAD); script_revision=(git -C $projectRoot rev-parse HEAD); script=(Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_20261130.js')); planned_seconds=$seconds; graceful_stop_seconds=30; preallocated_vus=$pre; max_vus=$max; target_workflows=$nominal; soak_rate=$SoakRate; base_url='http://127.0.0.1:3000'; safety_stop=$null }
++$metadata = [ordered]@{ run_id=$RunId; type=('optimized-eshop-'+$Kind); hostname=$env:COMPUTERNAME; started_at_utc=[DateTime]::UtcNow.ToString('o'); backend_pid=$session.pid; sut_revision=((Get-Content (Join-Path $projectRoot 'performance/config/environment.json') -Raw | ConvertFrom-Json).sut_revision); script_revision=(git -C $projectRoot rev-parse HEAD); script=(Join-Path $projectRoot ('performance\scripts\23120355_'+$scenarioName+'_'+$runDate+'.js')); planned_seconds=$seconds; graceful_stop_seconds=30; preallocated_vus=$pre; max_vus=$max; target_workflows=$nominal; soak_rate=$SoakRate; base_url='http://127.0.0.1:3002'; safety_stop=$null }
+ $hashes = @{}
+-foreach ($relative in @('performance/config/profiles.js','performance/workflows/new-customer.js','performance/workflows/new-customer-core.js','performance/workflows/csv.js',('performance/data/'+$Kind+'.csv'),('performance/scripts/23120355_'+$scenarioName+'_20261130.js'),('performance/scripts/'+$Kind+'.js'))) { $hashes[$relative]=(Get-FileHash -LiteralPath (Join-Path $projectRoot $relative) -Algorithm SHA256).Hash }
++foreach ($relative in @('performance/config/profiles.js','performance/workflows/new-customer.js','performance/workflows/new-customer-core.js','performance/workflows/csv.js',('performance/data/'+$Kind+'.csv'),('performance/scripts/23120355_'+$scenarioName+'_'+$runDate+'.js'),('performance/scripts/'+$Kind+'.js'))) { $hashes[$relative]=(Get-FileHash -LiteralPath (Join-Path $projectRoot $relative) -Algorithm SHA256).Hash }
+ $metadata.input_sha256=$hashes
+ $metadata | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $runDir 'run-metadata.json') -Encoding utf8
+-$arguments=@('run','--quiet','--no-usage-report','--out',('"json=' + (Join-Path $runDir 'raw.ndjson') + '"'),'-e','RUN_AUTHORIZED=1','-e','BASE_RATE=5','-e',('SOAK_RATE='+$SoakRate),'-e','BASE_URL=http://127.0.0.1:3000','-e',('"OUTPUT_DIR=' + $runDir + '"'),('"'+$scriptFile+'"'))
++$arguments=@('run','--no-usage-report','--out',('"json=' + (Join-Path $runDir 'raw.ndjson') + '"'),'-e','RUN_AUTHORIZED=1','-e','BASE_RATE=5','-e',('SOAK_RATE='+$SoakRate),'-e','BASE_URL=http://127.0.0.1:3002','-e',('"OUTPUT_DIR=' + $runDir + '"'),('"'+$scriptFile+'"'))
+ $testProcess=Start-Process -FilePath $k6File -ArgumentList $arguments -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runDir 'console.log') -RedirectStandardError (Join-Path $runDir 'stderr.log')
++# Retain the Windows process handle so ExitCode remains available after exit.
++$retainedTestHandle=$testProcess.Handle
+ $guardProcess=Start-Process -FilePath ((Get-Content (Join-Path $projectRoot 'performance/config/machine.local.json') -Raw | ConvertFrom-Json).python) -ArgumentList @('-B','-X','utf8',(Join-Path $PSScriptRoot 'http_safety_guard.py'),$runDir,'950') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $runDir 'guard-stderr.log')
++Write-Host "k6 PID=$($testProcess.Id); backend PID=$($session.pid); demo port=3002; output=$runDir"
+ $clock=[Diagnostics.Stopwatch]::StartNew(); $lowMemorySince=$null; $largeProcessSince=@{}; $poll=0; $freeBytes=$null
+ while (-not $testProcess.HasExited) {
+     if (Test-Path (Join-Path $runDir 'http-safety-stop.json')) { $metadata.safety_stop='http_failure_above_50pct_for_30s' }
+     $poll++
++    if($poll % 5 -eq 1){ Write-Host ("k6 {0}: elapsed {1:N0}s / {2}s; backend PID {3}; k6 PID {4}" -f $Kind,$clock.Elapsed.TotalSeconds,$seconds,$session.pid,$testProcess.Id) }
+     if ($poll % 5 -eq 1) {
+         $freeBytes=[long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory*1KB
+         if ($freeBytes -lt 768MB) { if ($null -eq $lowMemorySince) { $lowMemorySince=$clock.Elapsed.TotalSeconds } }
+diff --git a/performance/tools/Start-Sut.ps1 b/performance/tools/Start-Sut.ps1
+index 13c2838..688fd99 100644
+--- a/performance/tools/Start-Sut.ps1
++++ b/performance/tools/Start-Sut.ps1
+@@ -4,8 +4,8 @@ $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+ if ($SessionName -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Invalid session name.' }
+ if (-not $PythonPath) { $PythonPath = (Get-Content -LiteralPath (Join-Path $projectRoot 'performance\config\machine.local.json') -Raw | ConvertFrom-Json).python }
+ if (-not (Test-Path -LiteralPath $PythonPath)) { throw 'Provide -PythonPath pointing to a real Python interpreter.' }
+-$existing = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue
+-if ($existing) { throw 'Port 3000 is already occupied; no process has been stopped or database reset.' }
++$existing = Get-NetTCPConnection -LocalPort 3002 -State Listen -ErrorAction SilentlyContinue
++if ($existing) { throw 'Port 3002 is already occupied; no process has been stopped or database reset.' }
+ $sessionDir = Join-Path $projectRoot "performance\runtime\$SessionName"
+ if (Test-Path -LiteralPath $sessionDir) { throw 'Session directory already exists.' }
+ New-Item -ItemType Directory -Path $sessionDir -Force | Out-Null
+@@ -23,8 +23,8 @@ for ($attempt = 0; $attempt -lt 60; $attempt++) {
+     $backendProcess.Refresh()
+     if ($backendProcess.HasExited) { throw "Backend exited. Read logs in $sessionDir" }
+     try {
+-        $products = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/api/products' -TimeoutSec 2
+-        $categories = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/api/categories' -TimeoutSec 2
++        $products = Invoke-RestMethod -Uri 'http://127.0.0.1:3002/api/products' -TimeoutSec 2
++        $categories = Invoke-RestMethod -Uri 'http://127.0.0.1:3002/api/categories' -TimeoutSec 2
+         if ($products.Count -eq 5 -and $categories.Count -eq 3) { $ready = $true; break }
+     } catch { }
+     Start-Sleep -Milliseconds 500
+diff --git a/performance/tools/summarize_load.py b/performance/tools/summarize_load.py
+index 1fddba4..3a20368 100644
+--- a/performance/tools/summarize_load.py
++++ b/performance/tools/summarize_load.py
+@@ -11,6 +11,33 @@ from pathlib import Path
+ from summarize_smoke import distribution
+ 
+ 
++def resource_view(monitoring, resources):
++    body = '<h2>CPU and RAM — backend and k6</h2><p>Full-run sampled peaks, including warm-up/ramp-down. CPU is normalized across 16 logical processors. Working set is physical process memory; private bytes is a separate measure. Sampling can miss brief peaks.</p>'
++    body += '<table><tr><th>Process</th><th>Samples</th><th>Peak CPU (%)</th><th>Peak working set (MiB)</th><th>Peak private (MiB)</th></tr>'
++    timelines = {}
++    for role in ('backend', 'k6'):
++        value = resources[role]
++        body += f'<tr><td>{role}</td><td>{value["samples"]}</td><td>{value["peak_cpu_percent_of_16_processors"]:.2f}</td><td>{value["peak_working_set_MiB"]:.2f}</td><td>{value["peak_private_MiB"]:.2f}</td></tr>'
++        rows = [r for r in monitoring if r['role'] == role]
++        cpu = []
++        for before, after in zip(rows, rows[1:]):
++            dt = float(after['elapsed_seconds']) - float(before['elapsed_seconds'])
++            if dt > 0:
++                cpu.append((float(after['elapsed_seconds']), max(0, float(after['cpu_seconds_total']) - float(before['cpu_seconds_total'])) / dt / 16 * 100))
++        timelines[role] = {'cpu': cpu, 'ram': [(float(r['elapsed_seconds']), int(r['working_set_bytes']) / 1048576) for r in rows]}
++    body += '</table><p>Blue: backend. Red: k6. Time uses monitoring runner elapsed seconds; measurement is approximately 120–600s.</p>'
++    for key, title in [('cpu', 'CPU (% of total 16 logical processors)'), ('ram', 'Process working set (MiB)')]:
++        points = [point for series in timelines.values() for point in series[key]]
++        xmax = max(x for x, y in points) or 1
++        ymax = max(y for x, y in points) or 1
++        body += f'<h3>{title}</h3><p>Time: 0–{xmax:.0f}s; vertical scale: 0–{ymax:.2f}.</p><svg viewBox="0 0 1000 240" style="width:100%;border:1px solid #aaa" role="img" aria-label="{title}">'
++        for role, color in [('backend', '#1769aa'), ('k6', '#c62828')]:
++            coordinates = ' '.join(f'{20+x/xmax*960:.2f},{220-y/ymax*200:.2f}' for x, y in timelines[role][key])
++            body += f'<polyline fill="none" stroke="{color}" stroke-width="1.5" points="{coordinates}"/>'
++        body += '</svg>'
++    return body
++
++
+ def summarize(directory):
+     raw = directory / 'raw.ndjson.gz'
+     if not raw.exists():
+@@ -151,6 +178,9 @@ def summarize(directory):
+     body = '<!doctype html><meta charset="utf-8"><title>EShop Load Run Summary</title><style>body{font:16px system-ui;max-width:1200px;margin:40px auto;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#f3f4f6;padding:20px}</style>'
+     body += f'<h1>Load Run Summary — {html.escape(metadata["run_id"])}</h1><p>Measurement: 480 seconds, target 5 workflows/s. Performance: {result["performance_pass"]}. Business correctness: {result["business_correctness_pass"]}. Native k6 exit: {metadata["exit_code"]}.</p>'
+     body += f'<p>Measured arrivals: {measurement["workflow_started"]}; HTTP RPS: {measurement["http_rps"]:.3f}; purchase TPS: {measurement["purchase_tps"]:.3f}; dropped iterations: {dropped}.</p>'
++    if metadata['exit_code'] is None:
++        body += '<p><strong>Execution metadata limitation:</strong> native exit code was not captured. The metric gates below are calculated from raw/native summary; they do not establish an observed process exit code.</p>'
++    body += resource_view(monitoring, resources)
+     body += '<h2>Stage summary</h2><table><tr><th>Phase</th><th>Seconds</th><th>Started</th><th>HTTP requests</th><th>HTTP RPS</th><th>Completed purchases</th><th>Purchase TPS</th></tr>'
+     for phase, values in phases.items():
+         body += f'<tr><td>{phase}</td><td>{values["duration_seconds"]}</td><td>{values["workflow_started"]}</td><td>{values["http_reqs"]}</td><td>{values["http_rps"]}</td><td>{values["purchase_completed"]}</td><td>{values["purchase_tps"]}</td></tr>'
+diff --git a/performance/workflows/new-customer.js b/performance/workflows/new-customer.js
+index 365e601..def2fe3 100644
+--- a/performance/workflows/new-customer.js
++++ b/performance/workflows/new-customer.js
+@@ -12,7 +12,7 @@ const purchaseRate=new Rate('purchase_completion_rate'), correctness=new Rate('b
+ const duration=new Trend('workflow_duration',true), active=new Trend('workflow_active_duration',true);
+ const failures=new Counter('step_failures'), scriptErrors=new Counter('script_errors'), dataErrors=new Counter('dataset_errors');
+ const names={register:'POST /api/register',login:'POST /api/login',categories:'GET /api/categories',products:'GET /api/products',product_detail:'GET /api/products/:id',cart_add:'POST /api/cart',cart_before:'GET /api/cart before',checkout:'POST /api/checkout',order_history:'GET /api/orders/my-orders',cart_after:'GET /api/cart after'};
+-const base=__ENV.BASE_URL || 'http://127.0.0.1:3000';
++const base=__ENV.BASE_URL || 'http://127.0.0.1:3002';
+ if(!/^https?:\/\//.test(base)) throw new Error('Invalid BASE_URL');
+ http.setResponseCallback(http.expectedStatuses(200));
+ 

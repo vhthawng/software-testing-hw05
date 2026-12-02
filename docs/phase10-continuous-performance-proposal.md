@@ -1,22 +1,24 @@
-# Phase 10 — Đề xuất Continuous Performance Testing
+# Đề xuất Continuous Performance Testing cho EShop
 
 Sinh viên: **Võ Hữu Thắng — 23120355**. Ngày soạn: **30/11/2026**, Asia/Bangkok.
 
-## Trạng thái và phạm vi
+## Mục tiêu và phạm vi
 
-Tài liệu đáp ứng phần **proposal Task 3**: theo dõi commit SUT, quyết định có chạy performance test, phát hiện regression p95, có flowchart và phân tích trade-off. Đây là thiết kế đề xuất; chưa triển khai GitHub Actions, chưa cài lịch theo dõi commit và chưa có kết quả chạy pipeline. Demo skill được chuẩn bị riêng trong [kịch bản](skill-demo-script.md); video chưa quay. Demo chính thuộc Phase 11 và được hoãn theo yêu cầu sinh viên.
+Đề xuất xây dựng pipeline kiểm thử hiệu năng liên tục cho backend EShop: theo dõi thay đổi mã nguồn, lựa chọn phép thử phù hợp, phát hiện suy giảm p95 và lưu bằng chứng để hỗ trợ quyết định chấp nhận thay đổi. Pipeline kết hợp kiểm tra tính đúng nghiệp vụ, SLO tuyệt đối và so sánh với baseline có phiên bản.
+
+Phạm vi gồm cơ chế kích hoạt, môi trường thực thi, dữ liệu, lịch tải, tiêu chí đánh giá, quản lý baseline và chi phí vận hành. Các cấu hình dưới đây là thiết kế đề xuất; cần triển khai thử và đo độ nhiễu trên runner trước khi dùng làm release gate.
 
 Đề xuất dùng lại workflow New Customer Registration & Purchase, bao phủ auth-heavy, read-heavy và transactional. Mỗi workflow có 10 HTTP requests, sử dụng một dòng CSV và tài khoản độc lập, có assertion cho token, sản phẩm, giỏ, order history và giỏ sau checkout. Xem [kết quả A/B](optimization-bundle-report.md) và [phân tích baseline A](phase9-report.md).
 
 ## Vì sao cần pipeline này?
 
-Các run thủ công cho thấy HTTP thành công chưa đủ để kết luận đúng: A có purchase completion 100% nhưng business correctness 0% vì BUG-001. Stress A đặt 40 workflow/s chỉ phát 37,117/s; đọc p95 mà bỏ qua drops sẽ làm sai so sánh. B cải thiện latency và correctness, nhưng Spike B chưa đạt recovery tương đối. Pipeline phải đánh giá correctness, tải thực đạt, môi trường và latency riêng, giữ mọi kết quả thất bại thay vì chỉ xuất report đẹp.
+Các run thủ công cho thấy HTTP thành công chưa đủ để kết luận đúng: A có purchase completion 100% nhưng business correctness 0% vì BUG-001. Stress A đặt 40 workflow/s chỉ phát 37,117/s; đọc p95 mà bỏ qua drops sẽ làm sai so sánh. B cải thiện latency và correctness, nhưng Spike B chưa đạt recovery tương đối. Pipeline phải đánh giá correctness, tải thực đạt, môi trường và latency riêng, đồng thời giữ bằng chứng của các lượt thất bại.
 
 Mục tiêu PR check là phát hiện regression ở tải đại diện thấp, không tự động tìm capacity trên mỗi commit. Stress/Spike/Soak phục vụ đánh giá sức chịu tải và ổn định được tách sang lượt có kiểm soát.
 
 ## Theo dõi commit đúng repository
 
-SUT clone nằm trong `eshop-sut/`, bị ignore ở repo bài tập. Vì vậy push vào repo bài tập **không tự theo dõi** commit mới của repository SUT. Đề xuất một controller kiểm tra SHA của nhánh SUT được cấu hình mỗi 30 phút; so với SHA cuối đã xử lý, lấy diff và pin SHA đích khi triển khai test. Khi người quản lý SUT cho phép, có thể dùng webhook gọi `repository_dispatch` để giảm độ trễ; không cần sửa repo giảng viên để mô tả proposal.
+Mã nguồn SUT và bộ kiểm thử nằm ở hai repository riêng. Pipeline cần theo dõi revision của cả hai để xác định chính xác phiên bản ứng dụng và workload được đo. Đề xuất một controller kiểm tra SHA của nhánh SUT được cấu hình mỗi 30 phút; so với SHA cuối đã xử lý, lấy diff và pin SHA đích khi triển khai test. Nếu có quyền cấu hình sự kiện từ repository SUT, có thể dùng webhook gọi `repository_dispatch` để giảm độ trễ.
 
 Push/PR trong repo test cũng được xét nếu thay workflow, assertion, dữ liệu hoặc cấu hình runner. Tài liệu thuần túy có thể bỏ qua tải. Nếu đổi schema/SQL, backend handlers, auth, dependencies/lockfile, cache hoặc workload thì chạy. Diff không phân loại được hoặc chạm file cấu hình chung thì chạy thay vì đoán không ảnh hưởng. Cho phép chạy tay khi cần xác nhận.
 
@@ -75,7 +77,7 @@ flowchart TD
 | Stress / Spike | Giữ profile đã đo: Stress 690s và Spike 400s, peak 40/s, 256/256 VU | Dùng stress.csv 15.000 và spike.csv 6.000 | Theo yêu cầu hoặc trước release, sau thay đổi DB/cache/auth lớn |
 | Soak | Giữ profile 900s, measurement 720s tại 20/s, 256/256 VU | soak.csv 40.000; danh nghĩa 15.855 starts | Nightly khi có thay đổi liên quan; nếu không đổi có thể bỏ qua |
 
-Các profile CI **chưa được code/chạy**. `load.js` hiện đo 480s, `smoke.js` hiện 5 iterations; phải tạo profile CI riêng và inspect, không gọi chúng rồi tuyên bố là cấu hình 180s/3 iterations. Các run lịch sử chỉ làm cơ sở chọn L=5, không giả làm baseline của profile CI mới.
+Tạo profile CI riêng để cố định thời lượng và dữ liệu của pipeline. Các script thủ công hiện có dùng measurement 480s cho Load và 5 iterations cho Smoke, nên cần điều chỉnh cấu hình riêng thành 180s/3 iterations và kiểm tra effective options trước khi tích hợp. Các run lịch sử là cơ sở chọn L=5; baseline CI cần được thu bằng chính profile mới.
 
 Budget nominal một PR: smoke khoảng 12–15s nếu mỗi workflow ~4s, cộng 240s load và thời gian drain/setup. Khoảng 4–6 phút là ước lượng lập kế hoạch, không là số đo pipeline. Một lượt xác nhận tăng thêm khoảng 4–6 phút. Stress+Spike+Soak có lịch tải tổng 1.990s (~33 phút 10s), chưa tính reset/drain; không chạy tất cả trên mọi commit.
 
@@ -116,7 +118,7 @@ Spike recovery là gate riêng: ba bucket 30s đầy đủ liên tiếp với HT
 
 Mỗi job lưu run ID, trigger/target/test SHA, thời gian UTC, hardware/runtime/dependency versions, input hash, options, raw NDJSON gzip lossless, native summary/exit code/stdout/stderr, native dashboard HTML, monitoring và snapshot theo budget. Lưu thêm bảng endpoint `reference/candidate/n/p95/delta/ratio/verdict`, lý do skip/invalid/fail và hash liên kết report. Dashboard là k6 metrics; CPU/RAM backend nằm trong monitoring/report riêng.
 
-Đề xuất retention: raw và report của PR pass 14 ngày; failure/confirmation/reference/release 90 ngày. Đây là policy đề xuất phụ thuộc quota, không cài lịch xóa dữ liệu bài tập. Baseline đã pin giữ tới khi có bản thay thế được duyệt. Không đưa token/session credentials vào log công khai. Phần lớn raw lặp lại nén tốt nhưng vẫn cần budget I/O/upload; native HTML không thay raw.
+Đề xuất retention: raw và report của PR pass 14 ngày; failure/confirmation/reference/release 90 ngày, tùy quota lưu trữ. Baseline đã pin giữ tới khi có bản thay thế được duyệt. Khi áp dụng retention, chỉ xóa artifact trong phạm vi được quản lý và giữ reference đang dùng. Không đưa token/session credentials vào log công khai. Phần lớn raw lặp lại nén tốt nhưng vẫn cần budget I/O/upload; native HTML không thay raw.
 
 Chỉ promote baseline sau review, môi trường tương thích, correctness/SLO đạt và bộ reference được thu đủ. Không promote tự động sau mỗi commit, vì chấp nhận từng suy giảm nhỏ sẽ khiến baseline trôi. Đổi runner/profile/data/Node/WAL/cache policy phải tạo reference version mới. Nếu sửa lỗi nghiệp vụ làm workload khác, ghi khác biệt thay vì so như không đổi.
 
@@ -135,6 +137,6 @@ Chỉ promote baseline sau review, môi trường tương thích, correctness/SL
 
 AI hỗ trợ đọc diff, đề xuất scope, sinh script và giải thích số liệu. Code/runner quyết định gate theo quy tắc có phiên bản; AI không được tự nới SLO, loại failure hoặc ký review. Proposal có thể áp dụng cho endpoint khác bằng cách thay contract/workload/data/SLO, vẫn giữ nguyên nguyên tắc bằng chứng.
 
-## Kết luận dùng trong báo cáo chính
+## Kết luận
 
 Continuous performance testing nên theo dõi đúng commit SUT, chỉ chạy tải khi thay đổi có khả năng tác động, kiểm tra correctness trước latency và so p95 trên reference tương thích. Với EShop, đề xuất check 5 workflow/s trong 3 phút measurement sau 1 phút warm-up, giữ raw/monitoring và dùng gate tuyệt đối cùng cảnh báo tương đối có absolute floor. Stress/Spike/Soak chạy theo thay đổi lớn hoặc lịch riêng. Chi phí runner, độ trễ poll và false alarms được đánh đổi bằng diff filtering, runner độc quyền, một lượt xác nhận và human review trước đổi baseline. Đây là proposal cần đo noise và tạo reference mới trước khi triển khai làm release gate.

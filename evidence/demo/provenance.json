@@ -1,0 +1,23 @@
+{
+  "demo_branch": "codex/performance-video-demo",
+  "demo_head": "60b4e74bc5e97c699ca4315e0204d192f7029b91",
+  "runs": [
+    {
+      "run_id": "video-load-20261202-092731-430",
+      "source": "D:\\university\\software-testing\\HW05\\tmp\\performance-video-demo\\results\\video-load-20261202-092731-430",
+      "copied_files": 17,
+      "raw_original_retained_in_demo_worktree": true,
+      "archive_in_main": "results/video-load-20261202-092731-430/raw.ndjson.gz",
+      "exit_code": null
+    },
+    {
+      "run_id": "video-stress-20261202-094920-745",
+      "source": "D:\\university\\software-testing\\HW05\\tmp\\performance-video-demo\\results\\video-stress-20261202-094920-745",
+      "copied_files": 17,
+      "raw_original_retained_in_demo_worktree": true,
+      "archive_in_main": "results/video-stress-20261202-094920-745/raw.ndjson.gz",
+      "exit_code": 0
+    }
+  ],
+  "note": "Copied full available demo artifacts except uncompressed raw (lossless gzip included), no fabricated Spike recording run. Existing local metadata/source paths preserved."
+}

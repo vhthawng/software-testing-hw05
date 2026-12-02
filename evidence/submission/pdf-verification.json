@@ -1,0 +1,26 @@
+[
+  {
+    "file": "report.pdf",
+    "pages": 8,
+    "rendered_pages": 8,
+    "nonempty_pages": true,
+    "vietnamese_text_extracts": true,
+    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
+  },
+  {
+    "file": "docs/ai-critique.pdf",
+    "pages": 1,
+    "rendered_pages": 1,
+    "nonempty_pages": true,
+    "vietnamese_text_extracts": true,
+    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
+  },
+  {
+    "file": "docs/phase10-continuous-performance-proposal.pdf",
+    "pages": 6,
+    "rendered_pages": 6,
+    "nonempty_pages": true,
+    "vietnamese_text_extracts": true,
+    "notes": "Embedded Arial font; each page rendered for visual QA; flowcharts drawn as vector graphics."
+  }
+]

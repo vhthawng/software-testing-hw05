@@ -1,0 +1,42 @@
+{
+  "local_links_checked": 85,
+  "historical_artifact_hashes_verified": 124,
+  "bundle_deliverable_hashes_verified": 150,
+  "demo": [
+    {
+      "run_id": "video-load-20261202-092731-430",
+      "full_raw_archive_hash_verified": true,
+      "exit_code": null
+    },
+    {
+      "run_id": "video-stress-20261202-094920-745",
+      "full_raw_archive_hash_verified": true,
+      "exit_code": 0
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "report.pdf",
+      "pages": 8,
+      "sha256": "efc831ee857b1edd1c05effb129a63a50167bb1ea7ae7e1a020eb4d9f9089fa4",
+      "vietnamese_extracts": true
+    },
+    {
+      "file": "docs/ai-critique.pdf",
+      "pages": 1,
+      "sha256": "0531b9b85d821c216bc1dae4a132ec29e9f59ede127186298518cd42024ac588",
+      "vietnamese_extracts": true
+    },
+    {
+      "file": "docs/phase10-continuous-performance-proposal.pdf",
+      "pages": 6,
+      "sha256": "ab6e6f56521fa7882894760df5e8404f7412ae1e3f4a4bbd6e9597572d507ae0",
+      "vietnamese_extracts": true
+    }
+  ],
+  "videos": "User-provided links; content and visibility not independently verified",
+  "pending_review": "docs/submission-review-checklist.md",
+  "audit_transcript_modified": false,
+  "audit_logging_invoked": false,
+  "submission_zip_created": false
+}

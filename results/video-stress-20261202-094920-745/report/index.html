@@ -1,0 +1,2441 @@
+<!doctype html><meta charset="utf-8"><title>Stress Endpoint x Stage</title><style>body{font:15px system-ui;margin:35px}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:8px}pre{white-space:pre-wrap}</style><h1>Stress — Endpoint × Load Stage Aggregate</h1><p>Highest measured passing rate: 40. Exit 0. Business correctness: 1.0. Recovery meets SLO: True.</p><table><tr><th>Stage</th><th>Target/s</th><th>Achieved starts/s</th><th>HTTP RPS</th><th>Purchase TPS</th><th>HTTP failure</th><th>Read p95 ms</th><th>Write p95 ms</th><th>Performance gates</th></tr><tr><td>baseline</td><td>5</td><td>4.983333333333333</td><td>47.93333333333333</td><td>4.65</td><td>0.0</td><td>2.2071099999999992</td><td>6.645314999999995</td><td>True</td></tr><tr><td>plateau_2x</td><td>10</td><td>10.0</td><td>99.875</td><td>9.975</td><td>0.0</td><td>2.3409</td><td>6.541149999999997</td><td>True</td></tr><tr><td>plateau_4x</td><td>20</td><td>20.0</td><td>199.85</td><td>19.975</td><td>0.0</td><td>3.1405099999999995</td><td>7.550630000000004</td><td>True</td></tr><tr><td>plateau_8x</td><td>40</td><td>40.0</td><td>399.725</td><td>39.925</td><td>0.0</td><td>5.970459999999998</td><td>11.579110000000004</td><td>True</td></tr><tr><td>recovery</td><td>5</td><td>5.0</td><td>50.391666666666666</td><td>5.083333333333333</td><td>0.0</td><td>2.33105</td><td>6.862550000000001</td><td>True</td></tr></table><h2>Endpoint × stage latency, ms</h2><table><tr><th>Stage</th><th>Endpoint</th><th>n</th><th>p50</th><th>p95</th><th>p99</th><th>max</th></tr><tr><td>baseline</td><td>GET /api/cart after</td><td>279</td><td>1.085</td><td>2.002</td><td>2.656</td><td>4.529</td></tr><tr><td>baseline</td><td>GET /api/cart before</td><td>283</td><td>1.127</td><td>2.026</td><td>4.136</td><td>4.918</td></tr><tr><td>baseline</td><td>GET /api/categories</td><td>294</td><td>1.100</td><td>2.071</td><td>2.494</td><td>3.758</td></tr><tr><td>baseline</td><td>GET /api/orders/my-orders</td><td>279</td><td>1.574</td><td>3.597</td><td>6.469</td><td>12.134</td></tr><tr><td>baseline</td><td>GET /api/products</td><td>294</td><td>0.871</td><td>1.740</td><td>2.535</td><td>3.313</td></tr><tr><td>baseline</td><td>GET /api/products/:id</td><td>289</td><td>1.105</td><td>2.023</td><td>2.819</td><td>3.536</td></tr><tr><td>baseline</td><td>POST /api/cart</td><td>283</td><td>1.708</td><td>3.035</td><td>4.306</td><td>9.675</td></tr><tr><td>baseline</td><td>POST /api/checkout</td><td>279</td><td>5.497</td><td>7.253</td><td>9.588</td><td>13.160</td></tr><tr><td>baseline</td><td>POST /api/login</td><td>297</td><td>2.296</td><td>4.966</td><td>7.839</td><td>10.996</td></tr><tr><td>baseline</td><td>POST /api/register</td><td>299</td><td>5.022</td><td>7.391</td><td>11.679</td><td>22.101</td></tr><tr><td>plateau_2x</td><td>GET /api/cart after</td><td>1197</td><td>1.062</td><td>2.146</td><td>3.197</td><td>5.909</td></tr><tr><td>plateau_2x</td><td>GET /api/cart before</td><td>1197</td><td>1.095</td><td>1.917</td><td>3.075</td><td>15.752</td></tr><tr><td>plateau_2x</td><td>GET /api/categories</td><td>1200</td><td>1.063</td><td>1.839</td><td>2.662</td><td>4.967</td></tr><tr><td>plateau_2x</td><td>GET /api/orders/my-orders</td><td>1197</td><td>1.585</td><td>4.142</td><td>5.817</td><td>11.065</td></tr><tr><td>plateau_2x</td><td>GET /api/products</td><td>1200</td><td>0.564</td><td>1.535</td><td>2.147</td><td>16.752</td></tr><tr><td>plateau_2x</td><td>GET /api/products/:id</td><td>1200</td><td>1.071</td><td>1.829</td><td>2.650</td><td>6.060</td></tr><tr><td>plateau_2x</td><td>POST /api/cart</td><td>1197</td><td>1.586</td><td>2.557</td><td>3.218</td><td>6.521</td></tr><tr><td>plateau_2x</td><td>POST /api/checkout</td><td>1197</td><td>5.474</td><td>7.871</td><td>11.105</td><td>16.848</td></tr><tr><td>plateau_2x</td><td>POST /api/login</td><td>1200</td><td>2.227</td><td>4.685</td><td>6.452</td><td>8.413</td></tr><tr><td>plateau_2x</td><td>POST /api/register</td><td>1200</td><td>4.722</td><td>6.270</td><td>8.716</td><td>13.212</td></tr><tr><td>plateau_4x</td><td>GET /api/cart after</td><td>2397</td><td>1.066</td><td>2.522</td><td>4.120</td><td>17.073</td></tr><tr><td>plateau_4x</td><td>GET /api/cart before</td><td>2397</td><td>1.082</td><td>2.138</td><td>2.879</td><td>8.980</td></tr><tr><td>plateau_4x</td><td>GET /api/categories</td><td>2398</td><td>1.023</td><td>1.812</td><td>2.852</td><td>12.165</td></tr><tr><td>plateau_4x</td><td>GET /api/orders/my-orders</td><td>2397</td><td>1.808</td><td>5.461</td><td>8.316</td><td>15.344</td></tr><tr><td>plateau_4x</td><td>GET /api/products</td><td>2398</td><td>0.567</td><td>1.696</td><td>3.064</td><td>9.774</td></tr><tr><td>plateau_4x</td><td>GET /api/products/:id</td><td>2401</td><td>1.054</td><td>2.011</td><td>3.229</td><td>11.175</td></tr><tr><td>plateau_4x</td><td>POST /api/cart</td><td>2397</td><td>1.493</td><td>2.687</td><td>4.248</td><td>13.211</td></tr><tr><td>plateau_4x</td><td>POST /api/checkout</td><td>2397</td><td>5.534</td><td>9.076</td><td>11.816</td><td>18.348</td></tr><tr><td>plateau_4x</td><td>POST /api/login</td><td>2400</td><td>2.636</td><td>6.640</td><td>10.064</td><td>21.369</td></tr><tr><td>plateau_4x</td><td>POST /api/register</td><td>2400</td><td>4.767</td><td>7.958</td><td>10.755</td><td>20.328</td></tr><tr><td>plateau_8x</td><td>GET /api/cart after</td><td>4791</td><td>1.107</td><td>4.380</td><td>9.421</td><td>487.653</td></tr><tr><td>plateau_8x</td><td>GET /api/cart before</td><td>4803</td><td>1.106</td><td>3.637</td><td>9.207</td><td>488.207</td></tr><tr><td>plateau_8x</td><td>GET /api/categories</td><td>4798</td><td>1.056</td><td>3.775</td><td>7.715</td><td>469.553</td></tr><tr><td>plateau_8x</td><td>GET /api/orders/my-orders</td><td>4790</td><td>3.105</td><td>10.653</td><td>19.239</td><td>596.199</td></tr><tr><td>plateau_8x</td><td>GET /api/products</td><td>4798</td><td>0.613</td><td>3.207</td><td>8.192</td><td>151.375</td></tr><tr><td>plateau_8x</td><td>GET /api/products/:id</td><td>4795</td><td>1.046</td><td>3.532</td><td>9.621</td><td>464.825</td></tr><tr><td>plateau_8x</td><td>POST /api/cart</td><td>4803</td><td>1.523</td><td>4.243</td><td>12.054</td><td>464.210</td></tr><tr><td>plateau_8x</td><td>POST /api/checkout</td><td>4790</td><td>5.868</td><td>13.590</td><td>27.364</td><td>715.168</td></tr><tr><td>plateau_8x</td><td>POST /api/login</td><td>4799</td><td>3.816</td><td>12.115</td><td>20.338</td><td>696.747</td></tr><tr><td>plateau_8x</td><td>POST /api/register</td><td>4800</td><td>5.178</td><td>11.495</td><td>21.334</td><td>649.514</td></tr><tr><td>recovery</td><td>GET /api/cart after</td><td>610</td><td>1.082</td><td>2.541</td><td>3.646</td><td>15.721</td></tr><tr><td>recovery</td><td>GET /api/cart before</td><td>606</td><td>1.081</td><td>2.038</td><td>2.778</td><td>6.395</td></tr><tr><td>recovery</td><td>GET /api/categories</td><td>601</td><td>1.109</td><td>2.017</td><td>2.429</td><td>11.051</td></tr><tr><td>recovery</td><td>GET /api/orders/my-orders</td><td>610</td><td>1.587</td><td>3.993</td><td>5.736</td><td>12.591</td></tr><tr><td>recovery</td><td>GET /api/products</td><td>601</td><td>0.582</td><td>1.552</td><td>2.126</td><td>4.154</td></tr><tr><td>recovery</td><td>GET /api/products/:id</td><td>603</td><td>1.132</td><td>2.119</td><td>2.680</td><td>7.219</td></tr><tr><td>recovery</td><td>POST /api/cart</td><td>606</td><td>1.634</td><td>2.597</td><td>3.233</td><td>4.254</td></tr><tr><td>recovery</td><td>POST /api/checkout</td><td>610</td><td>5.642</td><td>8.695</td><td>12.975</td><td>295.935</td></tr><tr><td>recovery</td><td>POST /api/login</td><td>600</td><td>3.216</td><td>4.953</td><td>7.003</td><td>147.679</td></tr><tr><td>recovery</td><td>POST /api/register</td><td>600</td><td>4.948</td><td>7.654</td><td>12.136</td><td>284.948</td></tr></table><pre>{
+  &quot;run_id&quot;: &quot;video-stress-20261202-094920-745&quot;,
+  &quot;raw_uncompressed_sha256&quot;: &quot;3127a3fb2725ae2f69e3c018ce483fe96876d415203c17aba013532a0c65fe00&quot;,
+  &quot;exit_code&quot;: 0,
+  &quot;safety_stop&quot;: null,
+  &quot;run_valid&quot;: true,
+  &quot;all_run&quot;: {
+    &quot;dataset_errors&quot;: 0,
+    &quot;workflow_started&quot;: 11624,
+    &quot;purchase_completed&quot;: 11624,
+    &quot;iterations&quot;: 11624,
+    &quot;http_reqs&quot;: 116240,
+    &quot;script_errors&quot;: 0,
+    &quot;purchase_completion_rate&quot;: {
+      &quot;n&quot;: 11624,
+      &quot;true&quot;: 11624,
+      &quot;rate&quot;: 1.0
+    },
+    &quot;checks&quot;: {
+      &quot;n&quot;: 406840,
+      &quot;true&quot;: 406840,
+      &quot;rate&quot;: 1.0
+    },
+    &quot;http_req_failed&quot;: {
+      &quot;n&quot;: 116240,
+      &quot;true&quot;: 0,
+      &quot;rate&quot;: 0.0
+    },
+    &quot;business_correct_rate&quot;: {
+      &quot;n&quot;: 11624,
+      &quot;true&quot;: 11624,
+      &quot;rate&quot;: 1.0
+    },
+    &quot;workflow_duration_ms&quot;: {
+      &quot;n&quot;: 11624,
+      &quot;min&quot;: 3271,
+      &quot;avg&quot;: 4041.5127322780454,
+      &quot;p50&quot;: 4039.0,
+      &quot;p95&quot;: 4404.85,
+      &quot;p99&quot;: 4558.540000000001,
+      &quot;max&quot;: 5201
+    },
+    &quot;http_req_duration_ms&quot;: {
+      &quot;n&quot;: 116240,
+      &quot;min&quot;: 0,
+      &quot;avg&quot;: 3.1782121515829322,
+      &quot;p50&quot;: 1.5719500000000002,
+      &quot;p95&quot;: 7.430609999999998,
+      &quot;p99&quot;: 13.030705000000001,
+      &quot;max&quot;: 715.1675
+    },
+    &quot;workflow_active_duration_ms&quot;: {
+      &quot;n&quot;: 11624,
+      &quot;min&quot;: 19,
+      &quot;avg&quot;: 38.12869924294563,
+      &quot;p50&quot;: 31.0,
+      &quot;p95&quot;: 50.0,
+      &quot;p99&quot;: 279.5400000000009,
+      &quot;max&quot;: 861
+    }
+  },
+  &quot;phases&quot;: {
+    &quot;baseline&quot;: {
+      &quot;workflow_started&quot;: 299,
+      &quot;purchase_completed&quot;: 279,
+      &quot;http_reqs&quot;: 2876,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 279,
+        &quot;true&quot;: 279,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 10061,
+        &quot;true&quot;: 10061,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 2876,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 279,
+        &quot;true&quot;: 279,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 279,
+        &quot;min&quot;: 3522,
+        &quot;avg&quot;: 4048.2150537634407,
+        &quot;p50&quot;: 4060.0,
+        &quot;p95&quot;: 4390.4,
+        &quot;p99&quot;: 4477.259999999999,
+        &quot;max&quot;: 4625
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 2876,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.302890611961057,
+        &quot;p50&quot;: 1.5340500000000001,
+        &quot;p95&quot;: 5.884125,
+        &quot;p99&quot;: 7.660875,
+        &quot;max&quot;: 22.1012
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 279,
+        &quot;min&quot;: 21,
+        &quot;avg&quot;: 28.799283154121863,
+        &quot;p50&quot;: 27.0,
+        &quot;p95&quot;: 38.0,
+        &quot;p99&quot;: 50.87999999999988,
+        &quot;max&quot;: 58
+      },
+      &quot;duration_seconds&quot;: 60,
+      &quot;achieved_starts_per_second&quot;: 4.983333333333333,
+      &quot;http_rps&quot;: 47.93333333333333,
+      &quot;purchase_tps&quot;: 4.65,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 279,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1608301075268816,
+          &quot;p50&quot;: 1.0851,
+          &quot;p95&quot;: 2.001759999999999,
+          &quot;p99&quot;: 2.656441999999998,
+          &quot;max&quot;: 4.5295
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 283,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2550081272084805,
+          &quot;p50&quot;: 1.1272,
+          &quot;p95&quot;: 2.02602,
+          &quot;p99&quot;: 4.135926000000001,
+          &quot;max&quot;: 4.9179
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 294,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.185909863945578,
+          &quot;p50&quot;: 1.09985,
+          &quot;p95&quot;: 2.071255,
+          &quot;p99&quot;: 2.4941289999999987,
+          &quot;max&quot;: 3.7577
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 279,
+          &quot;min&quot;: 0.5279,
+          &quot;avg&quot;: 1.8667559139784944,
+          &quot;p50&quot;: 1.5743,
+          &quot;p95&quot;: 3.596949999999996,
+          &quot;p99&quot;: 6.468889999999969,
+          &quot;max&quot;: 12.1342
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 294,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.886420068027211,
+          &quot;p50&quot;: 0.87135,
+          &quot;p95&quot;: 1.7395949999999951,
+          &quot;p99&quot;: 2.5353229999999995,
+          &quot;max&quot;: 3.3127
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 289,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1833328719723184,
+          &quot;p50&quot;: 1.1048,
+          &quot;p95&quot;: 2.022799999999999,
+          &quot;p99&quot;: 2.8185400000000005,
+          &quot;max&quot;: 3.536
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 283,
+          &quot;min&quot;: 0.5123,
+          &quot;avg&quot;: 1.841987632508834,
+          &quot;p50&quot;: 1.7083,
+          &quot;p95&quot;: 3.03463,
+          &quot;p99&quot;: 4.305788000000005,
+          &quot;max&quot;: 9.6753
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 279,
+          &quot;min&quot;: 3.5183,
+          &quot;avg&quot;: 5.655697849462365,
+          &quot;p50&quot;: 5.4969,
+          &quot;p95&quot;: 7.2531799999999995,
+          &quot;p99&quot;: 9.58814999999998,
+          &quot;max&quot;: 13.1598
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 297,
+          &quot;min&quot;: 0.5042,
+          &quot;avg&quot;: 2.618519865319865,
+          &quot;p50&quot;: 2.2957,
+          &quot;p95&quot;: 4.96556,
+          &quot;p99&quot;: 7.839380000000016,
+          &quot;max&quot;: 10.9964
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 299,
+          &quot;min&quot;: 3.4271,
+          &quot;avg&quot;: 5.334711705685619,
+          &quot;p50&quot;: 5.0225,
+          &quot;p95&quot;: 7.391239999999999,
+          &quot;p99&quot;: 11.678765999999891,
+          &quot;max&quot;: 22.1012
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 1158,
+          &quot;min&quot;: 0.5042,
+          &quot;avg&quot;: 3.86183195164076,
+          &quot;p50&quot;: 4.1476500000000005,
+          &quot;p95&quot;: 6.645314999999995,
+          &quot;p99&quot;: 9.425220000000003,
+          &quot;max&quot;: 22.1012
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 1718,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2521024447031432,
+          &quot;p50&quot;: 1.11895,
+          &quot;p95&quot;: 2.2071099999999992,
+          &quot;p99&quot;: 3.850169999999998,
+          &quot;max&quot;: 12.1342
+        }
+      },
+      &quot;target_rate&quot;: 5,
+      &quot;performance_gates&quot;: {
+        &quot;achieved_arrivals&quot;: true,
+        &quot;no_stage_drops&quot;: true,
+        &quot;http_error&quot;: true,
+        &quot;completion&quot;: true,
+        &quot;http_p99&quot;: true,
+        &quot;workflow_p95&quot;: true,
+        &quot;endpoint_p95&quot;: true,
+        &quot;read_p95&quot;: true,
+        &quot;write_p95&quot;: true
+      },
+      &quot;performance_pass&quot;: true
+    },
+    &quot;ramp_2x&quot;: {
+      &quot;workflow_started&quot;: 225,
+      &quot;purchase_completed&quot;: 208,
+      &quot;http_reqs&quot;: 2153,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 208,
+        &quot;true&quot;: 208,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 7529,
+        &quot;true&quot;: 7529,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 2153,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 208,
+        &quot;true&quot;: 208,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 208,
+        &quot;min&quot;: 3458,
+        &quot;avg&quot;: 4034.0384615384614,
+        &quot;p50&quot;: 4021.0,
+        &quot;p95&quot;: 4399.6,
+        &quot;p99&quot;: 4569.95,
+        &quot;max&quot;: 4587
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 2153,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.1845549930329775,
+        &quot;p50&quot;: 1.4817,
+        &quot;p95&quot;: 5.678799999999999,
+        &quot;p99&quot;: 6.742412000000001,
+        &quot;max&quot;: 13.9825
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 208,
+        &quot;min&quot;: 21,
+        &quot;avg&quot;: 27.360576923076923,
+        &quot;p50&quot;: 27.0,
+        &quot;p95&quot;: 33.0,
+        &quot;p99&quot;: 38.93000000000001,
+        &quot;max&quot;: 46
+      },
+      &quot;duration_seconds&quot;: 30,
+      &quot;achieved_starts_per_second&quot;: 7.5,
+      &quot;http_rps&quot;: 71.76666666666667,
+      &quot;purchase_tps&quot;: 6.933333333333334,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 208,
+          &quot;min&quot;: 0.5213,
+          &quot;avg&quot;: 1.2073399038461539,
+          &quot;p50&quot;: 1.09015,
+          &quot;p95&quot;: 2.18736,
+          &quot;p99&quot;: 3.323831,
+          &quot;max&quot;: 5.62
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 213,
+          &quot;min&quot;: 0.5108,
+          &quot;avg&quot;: 1.1693887323943661,
+          &quot;p50&quot;: 1.1191,
+          &quot;p95&quot;: 1.991299999999998,
+          &quot;p99&quot;: 2.183696,
+          &quot;max&quot;: 2.2055
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 220,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0898922727272726,
+          &quot;p50&quot;: 1.06715,
+          &quot;p95&quot;: 1.925905,
+          &quot;p99&quot;: 2.6045860000000003,
+          &quot;max&quot;: 3.5521
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 208,
+          &quot;min&quot;: 0.5257,
+          &quot;avg&quot;: 1.8137639423076923,
+          &quot;p50&quot;: 1.5788,
+          &quot;p95&quot;: 3.22148,
+          &quot;p99&quot;: 4.3687260000000006,
+          &quot;max&quot;: 10.9235
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 220,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.8308949999999999,
+          &quot;p50&quot;: 0.6383000000000001,
+          &quot;p95&quot;: 1.6271799999999998,
+          &quot;p99&quot;: 2.122399,
+          &quot;max&quot;: 3.0017
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 216,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1388953703703704,
+          &quot;p50&quot;: 1.07895,
+          &quot;p95&quot;: 1.840075,
+          &quot;p99&quot;: 2.3960049999999997,
+          &quot;max&quot;: 6.1974
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 213,
+          &quot;min&quot;: 0.5066,
+          &quot;avg&quot;: 1.674649765258216,
+          &quot;p50&quot;: 1.625,
+          &quot;p95&quot;: 2.8646799999999994,
+          &quot;p99&quot;: 3.1841239999999997,
+          &quot;max&quot;: 3.833
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 208,
+          &quot;min&quot;: 3.2922,
+          &quot;avg&quot;: 5.545396153846154,
+          &quot;p50&quot;: 5.39095,
+          &quot;p95&quot;: 6.965149999999995,
+          &quot;p99&quot;: 10.440928000000017,
+          &quot;max&quot;: 13.9825
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 222,
+          &quot;min&quot;: 0.5069,
+          &quot;avg&quot;: 2.4562445945945943,
+          &quot;p50&quot;: 2.21795,
+          &quot;p95&quot;: 4.431429999999996,
+          &quot;p99&quot;: 6.613761999999999,
+          &quot;max&quot;: 7.7072
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 225,
+          &quot;min&quot;: 2.6802,
+          &quot;avg&quot;: 4.897216888888889,
+          &quot;p50&quot;: 4.8829,
+          &quot;p95&quot;: 6.26838,
+          &quot;p99&quot;: 7.545707999999995,
+          &quot;max&quot;: 8.8277
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 868,
+          &quot;min&quot;: 0.5066,
+          &quot;avg&quot;: 3.637445737327189,
+          &quot;p50&quot;: 3.78235,
+          &quot;p95&quot;: 6.320614999999999,
+          &quot;p99&quot;: 7.599282000000005,
+          &quot;max&quot;: 13.9825
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 1285,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2031470817120624,
+          &quot;p50&quot;: 1.0998,
+          &quot;p95&quot;: 2.19334,
+          &quot;p99&quot;: 3.3613360000000188,
+          &quot;max&quot;: 10.9235
+        }
+      }
+    },
+    &quot;plateau_2x&quot;: {
+      &quot;workflow_started&quot;: 1200,
+      &quot;purchase_completed&quot;: 1197,
+      &quot;http_reqs&quot;: 11985,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 1197,
+        &quot;true&quot;: 1197,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 41949,
+        &quot;true&quot;: 41949,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 11985,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 1197,
+        &quot;true&quot;: 1197,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 1197,
+        &quot;min&quot;: 3271,
+        &quot;avg&quot;: 4036.876357560568,
+        &quot;p50&quot;: 4035.0,
+        &quot;p95&quot;: 4407.2,
+        &quot;p99&quot;: 4523.04,
+        &quot;max&quot;: 4706
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 11985,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.1832899207342513,
+        &quot;p50&quot;: 1.4303,
+        &quot;p95&quot;: 5.768159999999999,
+        &quot;p99&quot;: 7.637127999999996,
+        &quot;max&quot;: 16.8481
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 1197,
+        &quot;min&quot;: 20,
+        &quot;avg&quot;: 27.634920634920636,
+        &quot;p50&quot;: 27.0,
+        &quot;p95&quot;: 34.0,
+        &quot;p99&quot;: 39.039999999999964,
+        &quot;max&quot;: 48
+      },
+      &quot;duration_seconds&quot;: 120,
+      &quot;achieved_starts_per_second&quot;: 10.0,
+      &quot;http_rps&quot;: 99.875,
+      &quot;purchase_tps&quot;: 9.975,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 1197,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1127828738512948,
+          &quot;p50&quot;: 1.0617,
+          &quot;p95&quot;: 2.14582,
+          &quot;p99&quot;: 3.197451999999992,
+          &quot;max&quot;: 5.9094
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 1197,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1773401002506265,
+          &quot;p50&quot;: 1.0952,
+          &quot;p95&quot;: 1.9168200000000002,
+          &quot;p99&quot;: 3.0748519999999995,
+          &quot;max&quot;: 15.7521
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 1200,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0671974166666667,
+          &quot;p50&quot;: 1.06345,
+          &quot;p95&quot;: 1.8387599999999997,
+          &quot;p99&quot;: 2.6623329999999994,
+          &quot;max&quot;: 4.9668
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 1197,
+          &quot;min&quot;: 0.5047,
+          &quot;avg&quot;: 1.9175670843776107,
+          &quot;p50&quot;: 1.5849,
+          &quot;p95&quot;: 4.141720000000001,
+          &quot;p99&quot;: 5.817223999999988,
+          &quot;max&quot;: 11.0649
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 1200,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.792587,
+          &quot;p50&quot;: 0.56415,
+          &quot;p95&quot;: 1.534845,
+          &quot;p99&quot;: 2.147372999999999,
+          &quot;max&quot;: 16.7524
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 1200,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0925638333333334,
+          &quot;p50&quot;: 1.0706,
+          &quot;p95&quot;: 1.8286249999999995,
+          &quot;p99&quot;: 2.6501520000000003,
+          &quot;max&quot;: 6.0602
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 1197,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.6026928153717628,
+          &quot;p50&quot;: 1.5856,
+          &quot;p95&quot;: 2.55702,
+          &quot;p99&quot;: 3.2181479999999976,
+          &quot;max&quot;: 6.5209
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 1197,
+          &quot;min&quot;: 2.7252,
+          &quot;avg&quot;: 5.716454636591479,
+          &quot;p50&quot;: 5.4738,
+          &quot;p95&quot;: 7.870980000000001,
+          &quot;p99&quot;: 11.104875999999996,
+          &quot;max&quot;: 16.8481
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 1200,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 2.4986039166666667,
+          &quot;p50&quot;: 2.22655,
+          &quot;p95&quot;: 4.6847650000000005,
+          &quot;p99&quot;: 6.452329999999999,
+          &quot;max&quot;: 8.4129
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 1200,
+          &quot;min&quot;: 2.5803,
+          &quot;avg&quot;: 4.856635499999999,
+          &quot;p50&quot;: 4.7224,
+          &quot;p95&quot;: 6.269739999999999,
+          &quot;p99&quot;: 8.715660999999999,
+          &quot;max&quot;: 13.2123
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;read&quot;: {
+          &quot;n&quot;: 7191,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.193077861215408,
+          &quot;p50&quot;: 1.0839,
+          &quot;p95&quot;: 2.3409,
+          &quot;p99&quot;: 4.164250000000005,
+          &quot;max&quot;: 16.7524
+        },
+        &quot;write&quot;: {
+          &quot;n&quot;: 4794,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 3.668608010012515,
+          &quot;p50&quot;: 3.9129500000000004,
+          &quot;p95&quot;: 6.541149999999997,
+          &quot;p99&quot;: 8.963223999999997,
+          &quot;max&quot;: 16.8481
+        }
+      },
+      &quot;target_rate&quot;: 10,
+      &quot;performance_gates&quot;: {
+        &quot;achieved_arrivals&quot;: true,
+        &quot;no_stage_drops&quot;: true,
+        &quot;http_error&quot;: true,
+        &quot;completion&quot;: true,
+        &quot;http_p99&quot;: true,
+        &quot;workflow_p95&quot;: true,
+        &quot;endpoint_p95&quot;: true,
+        &quot;read_p95&quot;: true,
+        &quot;write_p95&quot;: true
+      },
+      &quot;performance_pass&quot;: true
+    },
+    &quot;ramp_4x&quot;: {
+      &quot;workflow_started&quot;: 450,
+      &quot;purchase_completed&quot;: 413,
+      &quot;http_reqs&quot;: 4291,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 413,
+        &quot;true&quot;: 413,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 15002,
+        &quot;true&quot;: 15002,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 4291,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 413,
+        &quot;true&quot;: 413,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 413,
+        &quot;min&quot;: 3507,
+        &quot;avg&quot;: 4015.6658595641647,
+        &quot;p50&quot;: 4023.0,
+        &quot;p95&quot;: 4371.4,
+        &quot;p99&quot;: 4524.52,
+        &quot;max&quot;: 4651
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 4291,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.250858844092286,
+        &quot;p50&quot;: 1.4364,
+        &quot;p95&quot;: 5.9191,
+        &quot;p99&quot;: 8.148690000000013,
+        &quot;max&quot;: 22.3835
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 413,
+        &quot;min&quot;: 20,
+        &quot;avg&quot;: 28.435835351089587,
+        &quot;p50&quot;: 28.0,
+        &quot;p95&quot;: 36.0,
+        &quot;p99&quot;: 41.879999999999995,
+        &quot;max&quot;: 50
+      },
+      &quot;duration_seconds&quot;: 30,
+      &quot;achieved_starts_per_second&quot;: 15.0,
+      &quot;http_rps&quot;: 143.03333333333333,
+      &quot;purchase_tps&quot;: 13.766666666666667,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 413,
+          &quot;min&quot;: 0.5176,
+          &quot;avg&quot;: 1.0826777239709442,
+          &quot;p50&quot;: 1.0658,
+          &quot;p95&quot;: 2.0956399999999995,
+          &quot;p99&quot;: 2.8059119999999997,
+          &quot;max&quot;: 4.0597
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 422,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1968962085308057,
+          &quot;p50&quot;: 1.087,
+          &quot;p95&quot;: 2.324975,
+          &quot;p99&quot;: 3.8798680000000116,
+          &quot;max&quot;: 7.0153
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 442,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0683289592760181,
+          &quot;p50&quot;: 1.0489,
+          &quot;p95&quot;: 1.9408099999999995,
+          &quot;p99&quot;: 3.38230299999999,
+          &quot;max&quot;: 8.1449
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 413,
+          &quot;min&quot;: 0.5292,
+          &quot;avg&quot;: 2.1858917675544793,
+          &quot;p50&quot;: 1.7029,
+          &quot;p95&quot;: 4.847279999999998,
+          &quot;p99&quot;: 6.875843999999997,
+          &quot;max&quot;: 7.9657
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 442,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.7740891402714932,
+          &quot;p50&quot;: 0.56535,
+          &quot;p95&quot;: 1.3758499999999998,
+          &quot;p99&quot;: 2.0864219999999962,
+          &quot;max&quot;: 10.0319
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 429,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0354867132867132,
+          &quot;p50&quot;: 1.0608,
+          &quot;p95&quot;: 1.8114399999999995,
+          &quot;p99&quot;: 2.3998159999999995,
+          &quot;max&quot;: 2.9546
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 422,
+          &quot;min&quot;: 0.5054,
+          &quot;avg&quot;: 1.6345767772511848,
+          &quot;p50&quot;: 1.54925,
+          &quot;p95&quot;: 2.78498,
+          &quot;p99&quot;: 4.207609000000008,
+          &quot;max&quot;: 8.5539
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 413,
+          &quot;min&quot;: 3.3214,
+          &quot;avg&quot;: 5.716532445520581,
+          &quot;p50&quot;: 5.364,
+          &quot;p95&quot;: 8.356959999999997,
+          &quot;p99&quot;: 11.982415999999999,
+          &quot;max&quot;: 20.6331
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 445,
+          &quot;min&quot;: 0.527,
+          &quot;avg&quot;: 2.733071011235955,
+          &quot;p50&quot;: 2.2871,
+          &quot;p95&quot;: 5.712639999999998,
+          &quot;p99&quot;: 7.734708,
+          &quot;max&quot;: 12.2689
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 450,
+          &quot;min&quot;: 2.7501,
+          &quot;avg&quot;: 5.062038666666666,
+          &quot;p50&quot;: 4.74075,
+          &quot;p95&quot;: 7.417205,
+          &quot;p99&quot;: 9.281533999999999,
+          &quot;max&quot;: 22.3835
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 1730,
+          &quot;min&quot;: 0.5054,
+          &quot;avg&quot;: 3.7831521965317916,
+          &quot;p50&quot;: 4.004099999999999,
+          &quot;p95&quot;: 7.008554999999999,
+          &quot;p99&quot;: 9.930319000000003,
+          &quot;max&quot;: 22.3835
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 2561,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2157680593518156,
+          &quot;p50&quot;: 1.0762,
+          &quot;p95&quot;: 2.7208,
+          &quot;p99&quot;: 4.939000000000007,
+          &quot;max&quot;: 10.0319
+        }
+      }
+    },
+    &quot;plateau_4x&quot;: {
+      &quot;workflow_started&quot;: 2400,
+      &quot;purchase_completed&quot;: 2397,
+      &quot;http_reqs&quot;: 23982,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 2397,
+        &quot;true&quot;: 2397,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 83942,
+        &quot;true&quot;: 83942,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 23982,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 2397,
+        &quot;true&quot;: 2397,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 2397,
+        &quot;min&quot;: 3370,
+        &quot;avg&quot;: 4035.057989153108,
+        &quot;p50&quot;: 4036.0,
+        &quot;p95&quot;: 4381.2,
+        &quot;p99&quot;: 4523.04,
+        &quot;max&quot;: 4667
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 23982,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.3245597531481943,
+        &quot;p50&quot;: 1.4463499999999998,
+        &quot;p95&quot;: 6.170095000000002,
+        &quot;p99&quot;: 9.21712499999999,
+        &quot;max&quot;: 21.3686
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 2397,
+        &quot;min&quot;: 19,
+        &quot;avg&quot;: 29.694201084689194,
+        &quot;p50&quot;: 29.0,
+        &quot;p95&quot;: 38.0,
+        &quot;p99&quot;: 45.039999999999964,
+        &quot;max&quot;: 65
+      },
+      &quot;duration_seconds&quot;: 120,
+      &quot;achieved_starts_per_second&quot;: 20.0,
+      &quot;http_rps&quot;: 199.85,
+      &quot;purchase_tps&quot;: 19.975,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 2397,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1932440133500208,
+          &quot;p50&quot;: 1.0662,
+          &quot;p95&quot;: 2.5215999999999976,
+          &quot;p99&quot;: 4.11974,
+          &quot;max&quot;: 17.0727
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 2397,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1461292448894451,
+          &quot;p50&quot;: 1.0817,
+          &quot;p95&quot;: 2.1383599999999996,
+          &quot;p99&quot;: 2.8794999999999984,
+          &quot;max&quot;: 8.9801
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 2398,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.002561759799833,
+          &quot;p50&quot;: 1.0232,
+          &quot;p95&quot;: 1.8116700000000001,
+          &quot;p99&quot;: 2.8523870000000104,
+          &quot;max&quot;: 12.165
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 2397,
+          &quot;min&quot;: 0.5043,
+          &quot;avg&quot;: 2.40295052148519,
+          &quot;p50&quot;: 1.8076,
+          &quot;p95&quot;: 5.4614999999999965,
+          &quot;p99&quot;: 8.315707999999997,
+          &quot;max&quot;: 15.3444
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 2398,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.8103898248540451,
+          &quot;p50&quot;: 0.56705,
+          &quot;p95&quot;: 1.6957600000000004,
+          &quot;p99&quot;: 3.063988000000002,
+          &quot;max&quot;: 9.7745
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 2401,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.0529836734693878,
+          &quot;p50&quot;: 1.0541,
+          &quot;p95&quot;: 2.0114,
+          &quot;p99&quot;: 3.2292,
+          &quot;max&quot;: 11.1755
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 2397,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.5584743012098456,
+          &quot;p50&quot;: 1.4933,
+          &quot;p95&quot;: 2.6867199999999998,
+          &quot;p99&quot;: 4.248387999999999,
+          &quot;max&quot;: 13.2114
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 2397,
+          &quot;min&quot;: 2.5616,
+          &quot;avg&quot;: 5.878972966207759,
+          &quot;p50&quot;: 5.5344,
+          &quot;p95&quot;: 9.076279999999999,
+          &quot;p99&quot;: 11.815532,
+          &quot;max&quot;: 18.3483
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 2400,
+          &quot;min&quot;: 0.5038,
+          &quot;avg&quot;: 3.1189774166666666,
+          &quot;p50&quot;: 2.6361,
+          &quot;p95&quot;: 6.640084999999998,
+          &quot;p99&quot;: 10.06436699999997,
+          &quot;max&quot;: 21.3686
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 2400,
+          &quot;min&quot;: 2.28,
+          &quot;avg&quot;: 5.079776375,
+          &quot;p50&quot;: 4.76725,
+          &quot;p95&quot;: 7.958139999999994,
+          &quot;p99&quot;: 10.755272999999994,
+          &quot;max&quot;: 20.3275
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;read&quot;: {
+          &quot;n&quot;: 14388,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.267933124826244,
+          &quot;p50&quot;: 1.0751,
+          &quot;p95&quot;: 3.1405099999999995,
+          &quot;p99&quot;: 5.548636999999996,
+          &quot;max&quot;: 17.0727
+        },
+        &quot;write&quot;: {
+          &quot;n&quot;: 9594,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 3.909169293308318,
+          &quot;p50&quot;: 4.0571,
+          &quot;p95&quot;: 7.550630000000004,
+          &quot;p99&quot;: 10.757824,
+          &quot;max&quot;: 21.3686
+        }
+      },
+      &quot;target_rate&quot;: 20,
+      &quot;performance_gates&quot;: {
+        &quot;achieved_arrivals&quot;: true,
+        &quot;no_stage_drops&quot;: true,
+        &quot;http_error&quot;: true,
+        &quot;completion&quot;: true,
+        &quot;http_p99&quot;: true,
+        &quot;workflow_p95&quot;: true,
+        &quot;endpoint_p95&quot;: true,
+        &quot;read_p95&quot;: true,
+        &quot;write_p95&quot;: true
+      },
+      &quot;performance_pass&quot;: true
+    },
+    &quot;ramp_8x&quot;: {
+      &quot;workflow_started&quot;: 900,
+      &quot;purchase_completed&quot;: 825,
+      &quot;http_reqs&quot;: 8576,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 825,
+        &quot;true&quot;: 825,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 29991,
+        &quot;true&quot;: 29991,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 8576,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 825,
+        &quot;true&quot;: 825,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 825,
+        &quot;min&quot;: 3411,
+        &quot;avg&quot;: 4032.2654545454548,
+        &quot;p50&quot;: 4037.0,
+        &quot;p95&quot;: 4397.4,
+        &quot;p99&quot;: 4496.84,
+        &quot;max&quot;: 4623
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 8576,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.6295030550373135,
+        &quot;p50&quot;: 1.55815,
+        &quot;p95&quot;: 7.211425,
+        &quot;p99&quot;: 11.694075000000002,
+        &quot;max&quot;: 30.4508
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 825,
+        &quot;min&quot;: 19,
+        &quot;avg&quot;: 32.307878787878785,
+        &quot;p50&quot;: 31.0,
+        &quot;p95&quot;: 44.0,
+        &quot;p99&quot;: 57.0,
+        &quot;max&quot;: 68
+      },
+      &quot;duration_seconds&quot;: 30,
+      &quot;achieved_starts_per_second&quot;: 30.0,
+      &quot;http_rps&quot;: 285.8666666666667,
+      &quot;purchase_tps&quot;: 27.5,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 825,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.404068121212121,
+          &quot;p50&quot;: 1.077,
+          &quot;p95&quot;: 3.69638,
+          &quot;p99&quot;: 6.5962919999999965,
+          &quot;max&quot;: 19.8566
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 842,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2037546318289787,
+          &quot;p50&quot;: 1.0759,
+          &quot;p95&quot;: 2.3742849999999986,
+          &quot;p99&quot;: 4.294995000000001,
+          &quot;max&quot;: 7.9102
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 881,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.096017253121453,
+          &quot;p50&quot;: 1.0236,
+          &quot;p95&quot;: 2.2916,
+          &quot;p99&quot;: 4.136080000000005,
+          &quot;max&quot;: 16.5217
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 826,
+          &quot;min&quot;: 0.5175,
+          &quot;avg&quot;: 3.1497361985472154,
+          &quot;p50&quot;: 2.2612,
+          &quot;p95&quot;: 7.3621,
+          &quot;p99&quot;: 11.0333,
+          &quot;max&quot;: 24.7112
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 881,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.8511207718501702,
+          &quot;p50&quot;: 0.568,
+          &quot;p95&quot;: 1.8004,
+          &quot;p99&quot;: 3.618380000000008,
+          &quot;max&quot;: 5.8103
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 864,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1017483796296297,
+          &quot;p50&quot;: 1.0375,
+          &quot;p95&quot;: 2.4786549999999896,
+          &quot;p99&quot;: 4.523398000000001,
+          &quot;max&quot;: 8.9275
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 842,
+          &quot;min&quot;: 0.5044,
+          &quot;avg&quot;: 1.5957093824228028,
+          &quot;p50&quot;: 1.46485,
+          &quot;p95&quot;: 2.949509999999999,
+          &quot;p99&quot;: 5.134809,
+          &quot;max&quot;: 8.6943
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 826,
+          &quot;min&quot;: 3.1474,
+          &quot;avg&quot;: 6.501391888619855,
+          &quot;p50&quot;: 5.7238500000000005,
+          &quot;p95&quot;: 11.258675,
+          &quot;p99&quot;: 16.53235,
+          &quot;max&quot;: 27.1515
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 889,
+          &quot;min&quot;: 0.5064,
+          &quot;avg&quot;: 3.832970753655793,
+          &quot;p50&quot;: 3.0445,
+          &quot;p95&quot;: 8.067339999999998,
+          &quot;p99&quot;: 14.922084,
+          &quot;max&quot;: 30.4508
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 900,
+          &quot;min&quot;: 2.1343,
+          &quot;avg&quot;: 5.542701444444445,
+          &quot;p50&quot;: 5.109999999999999,
+          &quot;p95&quot;: 9.280999999999997,
+          &quot;p99&quot;: 13.222018999999992,
+          &quot;max&quot;: 19.0967
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 3457,
+          &quot;min&quot;: 0.5044,
+          &quot;avg&quot;: 4.370749002024877,
+          &quot;p50&quot;: 4.3545,
+          &quot;p95&quot;: 9.289399999999999,
+          &quot;p99&quot;: 13.987124,
+          &quot;max&quot;: 30.4508
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 5119,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.4535922836491502,
+          &quot;p50&quot;: 1.077,
+          &quot;p95&quot;: 4.285059999999994,
+          &quot;p99&quot;: 7.478891999999981,
+          &quot;max&quot;: 24.7112
+        }
+      }
+    },
+    &quot;plateau_8x&quot;: {
+      &quot;workflow_started&quot;: 4800,
+      &quot;purchase_completed&quot;: 4791,
+      &quot;http_reqs&quot;: 47967,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 4791,
+        &quot;true&quot;: 4791,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 167876,
+        &quot;true&quot;: 167876,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 47967,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 4791,
+        &quot;true&quot;: 4791,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 4791,
+        &quot;min&quot;: 3340,
+        &quot;avg&quot;: 4053.8741390106447,
+        &quot;p50&quot;: 4047.0,
+        &quot;p95&quot;: 4433.5,
+        &quot;p99&quot;: 4627.300000000001,
+        &quot;max&quot;: 5201
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 47967,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 4.296207661517293,
+        &quot;p50&quot;: 1.6842,
+        &quot;p95&quot;: 9.20548,
+        &quot;p99&quot;: 17.79399199999999,
+        &quot;max&quot;: 715.1675
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 4791,
+        &quot;min&quot;: 19,
+        &quot;avg&quot;: 49.22187434773534,
+        &quot;p50&quot;: 35.0,
+        &quot;p95&quot;: 65.0,
+        &quot;p99&quot;: 488.10000000000036,
+        &quot;max&quot;: 861
+      },
+      &quot;duration_seconds&quot;: 120,
+      &quot;achieved_starts_per_second&quot;: 40.0,
+      &quot;http_rps&quot;: 399.725,
+      &quot;purchase_tps&quot;: 39.925,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 4791,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.8082594030473806,
+          &quot;p50&quot;: 1.1066,
+          &quot;p95&quot;: 4.37985,
+          &quot;p99&quot;: 9.42062000000006,
+          &quot;max&quot;: 487.6527
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 4803,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.845998750780762,
+          &quot;p50&quot;: 1.106,
+          &quot;p95&quot;: 3.637169999999999,
+          &quot;p99&quot;: 9.207483999999996,
+          &quot;max&quot;: 488.2065
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 4798,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 2.514379137140475,
+          &quot;p50&quot;: 1.0557,
+          &quot;p95&quot;: 3.7748499999999954,
+          &quot;p99&quot;: 7.714850999999933,
+          &quot;max&quot;: 469.5526
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 4790,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 4.727079394572025,
+          &quot;p50&quot;: 3.10475,
+          &quot;p95&quot;: 10.65299,
+          &quot;p99&quot;: 19.238852999999988,
+          &quot;max&quot;: 596.1991
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 4798,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.3847167361400583,
+          &quot;p50&quot;: 0.61315,
+          &quot;p95&quot;: 3.20666,
+          &quot;p99&quot;: 8.191551999999993,
+          &quot;max&quot;: 151.3748
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 4795,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 2.468796392075078,
+          &quot;p50&quot;: 1.0458,
+          &quot;p95&quot;: 3.5321,
+          &quot;p99&quot;: 9.620808000000135,
+          &quot;max&quot;: 464.8251
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 4803,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 3.3016607328752863,
+          &quot;p50&quot;: 1.5227,
+          &quot;p95&quot;: 4.243299999999998,
+          &quot;p99&quot;: 12.054271999999994,
+          &quot;max&quot;: 464.2099
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 4790,
+          &quot;min&quot;: 2.0745,
+          &quot;avg&quot;: 9.551134425887264,
+          &quot;p50&quot;: 5.86805,
+          &quot;p95&quot;: 13.58995,
+          &quot;p99&quot;: 27.364148999999937,
+          &quot;max&quot;: 715.1675
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 4799,
+          &quot;min&quot;: 0.5052,
+          &quot;avg&quot;: 6.935636674307148,
+          &quot;p50&quot;: 3.8163,
+          &quot;p95&quot;: 12.11460999999999,
+          &quot;p99&quot;: 20.337985999999997,
+          &quot;max&quot;: 696.7474
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 4800,
+          &quot;min&quot;: 2.0137,
+          &quot;avg&quot;: 8.430439229166666,
+          &quot;p50&quot;: 5.1783,
+          &quot;p95&quot;: 11.49471,
+          &quot;p99&quot;: 21.334326000000083,
+          &quot;max&quot;: 649.5143
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;read&quot;: {
+          &quot;n&quot;: 28775,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 2.45762480625543,
+          &quot;p50&quot;: 1.1054,
+          &quot;p95&quot;: 5.970459999999998,
+          &quot;p99&quot;: 13.125926,
+          &quot;max&quot;: 596.1991
+        },
+        &quot;write&quot;: {
+          &quot;n&quot;: 19192,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 7.052836551688203,
+          &quot;p50&quot;: 4.63905,
+          &quot;p95&quot;: 11.579110000000004,
+          &quot;p99&quot;: 21.276052,
+          &quot;max&quot;: 715.1675
+        }
+      },
+      &quot;target_rate&quot;: 40,
+      &quot;performance_gates&quot;: {
+        &quot;achieved_arrivals&quot;: true,
+        &quot;no_stage_drops&quot;: true,
+        &quot;http_error&quot;: true,
+        &quot;completion&quot;: true,
+        &quot;http_p99&quot;: true,
+        &quot;workflow_p95&quot;: true,
+        &quot;endpoint_p95&quot;: true,
+        &quot;read_p95&quot;: true,
+        &quot;write_p95&quot;: true
+      },
+      &quot;performance_pass&quot;: true
+    },
+    &quot;ramp_recovery&quot;: {
+      &quot;workflow_started&quot;: 675,
+      &quot;purchase_completed&quot;: 809,
+      &quot;http_reqs&quot;: 7501,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 809,
+        &quot;true&quot;: 809,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 26300,
+        &quot;true&quot;: 26300,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 7501,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 809,
+        &quot;true&quot;: 809,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 809,
+        &quot;min&quot;: 3482,
+        &quot;avg&quot;: 4027.5982694684794,
+        &quot;p50&quot;: 4028.0,
+        &quot;p95&quot;: 4370.599999999999,
+        &quot;p99&quot;: 4503.92,
+        &quot;max&quot;: 4609
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 7501,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.7531436208505533,
+        &quot;p50&quot;: 1.5925,
+        &quot;p95&quot;: 7.9601,
+        &quot;p99&quot;: 12.7347,
+        &quot;max&quot;: 21.8264
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 809,
+        &quot;min&quot;: 22,
+        &quot;avg&quot;: 34.42521631644005,
+        &quot;p50&quot;: 33.0,
+        &quot;p95&quot;: 48.0,
+        &quot;p99&quot;: 52.91999999999996,
+        &quot;max&quot;: 66
+      },
+      &quot;duration_seconds&quot;: 30,
+      &quot;achieved_starts_per_second&quot;: 22.5,
+      &quot;http_rps&quot;: 250.03333333333333,
+      &quot;purchase_tps&quot;: 26.966666666666665,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 809,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.3319740420271942,
+          &quot;p50&quot;: 1.0761,
+          &quot;p95&quot;: 3.36978,
+          &quot;p99&quot;: 5.91351599999999,
+          &quot;max&quot;: 12.2291
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 771,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.3387111543450065,
+          &quot;p50&quot;: 1.094,
+          &quot;p95&quot;: 2.7346000000000004,
+          &quot;p99&quot;: 4.819329999999997,
+          &quot;max&quot;: 17.2233
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 710,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1793011267605633,
+          &quot;p50&quot;: 1.04895,
+          &quot;p95&quot;: 2.638859999999999,
+          &quot;p99&quot;: 5.796037999999989,
+          &quot;max&quot;: 11.983
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 809,
+          &quot;min&quot;: 0.5075,
+          &quot;avg&quot;: 3.059018665018541,
+          &quot;p50&quot;: 2.1095,
+          &quot;p95&quot;: 7.922979999999985,
+          &quot;p99&quot;: 12.169459999999976,
+          &quot;max&quot;: 21.8264
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 710,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.9122277464788732,
+          &quot;p50&quot;: 0.5700000000000001,
+          &quot;p95&quot;: 2.2197149999999994,
+          &quot;p99&quot;: 4.026765999999998,
+          &quot;max&quot;: 6.7633
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 742,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1819954177897574,
+          &quot;p50&quot;: 1.058,
+          &quot;p95&quot;: 2.618704999999999,
+          &quot;p99&quot;: 4.413947000000011,
+          &quot;max&quot;: 9.5551
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 771,
+          &quot;min&quot;: 0.5083,
+          &quot;avg&quot;: 1.6294440985732814,
+          &quot;p50&quot;: 1.5235,
+          &quot;p95&quot;: 2.9991000000000003,
+          &quot;p99&quot;: 5.701509999999974,
+          &quot;max&quot;: 7.7622
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 809,
+          &quot;min&quot;: 3.2462,
+          &quot;avg&quot;: 6.428041038318913,
+          &quot;p50&quot;: 5.6679,
+          &quot;p95&quot;: 11.617199999999988,
+          &quot;p99&quot;: 15.02844799999999,
+          &quot;max&quot;: 21.3152
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 695,
+          &quot;min&quot;: 1.0363,
+          &quot;avg&quot;: 4.725435539568346,
+          &quot;p50&quot;: 3.6826,
+          &quot;p95&quot;: 11.859189999999998,
+          &quot;p99&quot;: 15.247273999999969,
+          &quot;max&quot;: 20.152
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 675,
+          &quot;min&quot;: 2.5666,
+          &quot;avg&quot;: 5.872711851851852,
+          &quot;p50&quot;: 5.1933,
+          &quot;p95&quot;: 10.679499999999999,
+          &quot;p99&quot;: 13.975793999999997,
+          &quot;max&quot;: 20.3043
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 2950,
+          &quot;min&quot;: 0.5083,
+          &quot;avg&quot;: 4.645710101694916,
+          &quot;p50&quot;: 4.520849999999999,
+          &quot;p95&quot;: 10.420024999999987,
+          &quot;p99&quot;: 14.274901999999951,
+          &quot;max&quot;: 21.3152
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 4551,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.5263646451329378,
+          &quot;p50&quot;: 1.0967,
+          &quot;p95&quot;: 4.409599999999999,
+          &quot;p99&quot;: 8.3289,
+          &quot;max&quot;: 21.8264
+        }
+      }
+    },
+    &quot;recovery&quot;: {
+      &quot;workflow_started&quot;: 600,
+      &quot;purchase_completed&quot;: 610,
+      &quot;http_reqs&quot;: 6047,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 610,
+        &quot;true&quot;: 610,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 21167,
+        &quot;true&quot;: 21167,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 6047,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 610,
+        &quot;true&quot;: 610,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 610,
+        &quot;min&quot;: 3391,
+        &quot;avg&quot;: 4026.273770491803,
+        &quot;p50&quot;: 4029.0,
+        &quot;p95&quot;: 4394.1,
+        &quot;p99&quot;: 4552.029999999999,
+        &quot;max&quot;: 4679
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 6047,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.509612551678518,
+        &quot;p50&quot;: 1.484,
+        &quot;p95&quot;: 5.98006,
+        &quot;p99&quot;: 8.565059999999997,
+        &quot;max&quot;: 295.9351
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 610,
+        &quot;min&quot;: 23,
+        &quot;avg&quot;: 32.96065573770492,
+        &quot;p50&quot;: 31.0,
+        &quot;p95&quot;: 39.0,
+        &quot;p99&quot;: 56.90999999999997,
+        &quot;max&quot;: 321
+      },
+      &quot;duration_seconds&quot;: 120,
+      &quot;achieved_starts_per_second&quot;: 5.0,
+      &quot;http_rps&quot;: 50.391666666666666,
+      &quot;purchase_tps&quot;: 5.083333333333333,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 610,
+          &quot;min&quot;: 0.5133,
+          &quot;avg&quot;: 1.2035298360655737,
+          &quot;p50&quot;: 1.0819,
+          &quot;p95&quot;: 2.5409549999999994,
+          &quot;p99&quot;: 3.646451999999999,
+          &quot;max&quot;: 15.7206
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 606,
+          &quot;min&quot;: 0.5066,
+          &quot;avg&quot;: 1.1343402640264026,
+          &quot;p50&quot;: 1.0809,
+          &quot;p95&quot;: 2.038025,
+          &quot;p99&quot;: 2.777685,
+          &quot;max&quot;: 6.3949
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 601,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.167765557404326,
+          &quot;p50&quot;: 1.109,
+          &quot;p95&quot;: 2.0173,
+          &quot;p99&quot;: 2.4289,
+          &quot;max&quot;: 11.0511
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 610,
+          &quot;min&quot;: 0.5217,
+          &quot;avg&quot;: 1.8748042622950818,
+          &quot;p50&quot;: 1.5866,
+          &quot;p95&quot;: 3.993409999999998,
+          &quot;p99&quot;: 5.736030999999996,
+          &quot;max&quot;: 12.5907
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 601,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.7842094841930116,
+          &quot;p50&quot;: 0.5815,
+          &quot;p95&quot;: 1.5524,
+          &quot;p99&quot;: 2.1259,
+          &quot;max&quot;: 4.1541
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 603,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.1786129353233832,
+          &quot;p50&quot;: 1.1324,
+          &quot;p95&quot;: 2.11854,
+          &quot;p99&quot;: 2.680338000000002,
+          &quot;max&quot;: 7.2193
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 606,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.6657831683168318,
+          &quot;p50&quot;: 1.6336,
+          &quot;p95&quot;: 2.59685,
+          &quot;p99&quot;: 3.232830000000001,
+          &quot;max&quot;: 4.2544
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 610,
+          &quot;min&quot;: 2.6487,
+          &quot;avg&quot;: 6.599740983606558,
+          &quot;p50&quot;: 5.64195,
+          &quot;p95&quot;: 8.694984999999997,
+          &quot;p99&quot;: 12.974862999999957,
+          &quot;max&quot;: 295.9351
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 600,
+          &quot;min&quot;: 1.2153,
+          &quot;avg&quot;: 3.7231033333333334,
+          &quot;p50&quot;: 3.2161,
+          &quot;p95&quot;: 4.952569999999998,
+          &quot;p99&quot;: 7.003102999999998,
+          &quot;max&quot;: 147.6791
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 600,
+          &quot;min&quot;: 2.8057,
+          &quot;avg&quot;: 5.762373166666666,
+          &quot;p50&quot;: 4.9483999999999995,
+          &quot;p95&quot;: 7.653694999999999,
+          &quot;p99&quot;: 12.135978999999974,
+          &quot;max&quot;: 284.9477
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;read&quot;: {
+          &quot;n&quot;: 3631,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.2252918204351417,
+          &quot;p50&quot;: 1.1017,
+          &quot;p95&quot;: 2.33105,
+          &quot;p99&quot;: 4.062829999999997,
+          &quot;max&quot;: 15.7206
+        },
+        &quot;write&quot;: {
+          &quot;n&quot;: 2416,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 4.439814776490066,
+          &quot;p50&quot;: 4.1719,
+          &quot;p95&quot;: 6.862550000000001,
+          &quot;p99&quot;: 10.71956999999999,
+          &quot;max&quot;: 295.9351
+        }
+      },
+      &quot;target_rate&quot;: 5,
+      &quot;performance_gates&quot;: {
+        &quot;achieved_arrivals&quot;: true,
+        &quot;no_stage_drops&quot;: true,
+        &quot;http_error&quot;: true,
+        &quot;completion&quot;: true,
+        &quot;http_p99&quot;: true,
+        &quot;workflow_p95&quot;: true,
+        &quot;endpoint_p95&quot;: true,
+        &quot;read_p95&quot;: true,
+        &quot;write_p95&quot;: true
+      },
+      &quot;performance_pass&quot;: true
+    },
+    &quot;ramp_down&quot;: {
+      &quot;workflow_started&quot;: 75,
+      &quot;purchase_completed&quot;: 94,
+      &quot;http_reqs&quot;: 859,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 94,
+        &quot;true&quot;: 94,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 3012,
+        &quot;true&quot;: 3012,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 859,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 94,
+        &quot;true&quot;: 94,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 94,
+        &quot;min&quot;: 3554,
+        &quot;avg&quot;: 4048.7659574468084,
+        &quot;p50&quot;: 4085.5,
+        &quot;p95&quot;: 4338.2,
+        &quot;p99&quot;: 4522.07,
+        &quot;max&quot;: 4523
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 859,
+        &quot;min&quot;: 0,
+        &quot;avg&quot;: 2.411485448195576,
+        &quot;p50&quot;: 1.4139,
+        &quot;p95&quot;: 7.07072,
+        &quot;p99&quot;: 9.354563999999995,
+        &quot;max&quot;: 18.451
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 94,
+        &quot;min&quot;: 24,
+        &quot;avg&quot;: 32.0531914893617,
+        &quot;p50&quot;: 32.0,
+        &quot;p95&quot;: 40.0,
+        &quot;p99&quot;: 42.20999999999998,
+        &quot;max&quot;: 45
+      },
+      &quot;duration_seconds&quot;: 30,
+      &quot;achieved_starts_per_second&quot;: 2.5,
+      &quot;http_rps&quot;: 28.633333333333333,
+      &quot;purchase_tps&quot;: 3.1333333333333333,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 94,
+          &quot;min&quot;: 0.5289,
+          &quot;avg&quot;: 1.109309574468085,
+          &quot;p50&quot;: 1.0844,
+          &quot;p95&quot;: 1.6719000000000002,
+          &quot;p99&quot;: 2.425108,
+          &quot;max&quot;: 2.4757
+        },
+        &quot;GET /api/cart before&quot;: {
+          &quot;n&quot;: 90,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.9803455555555556,
+          &quot;p50&quot;: 1.0370499999999998,
+          &quot;p95&quot;: 1.5305349999999998,
+          &quot;p99&quot;: 2.3621399999999997,
+          &quot;max&quot;: 2.7217
+        },
+        &quot;GET /api/categories&quot;: {
+          &quot;n&quot;: 80,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.14741375,
+          &quot;p50&quot;: 1.12435,
+          &quot;p95&quot;: 1.8923549999999998,
+          &quot;p99&quot;: 2.537197999999993,
+          &quot;max&quot;: 3.4329
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 94,
+          &quot;min&quot;: 0.5261,
+          &quot;avg&quot;: 1.8003478723404254,
+          &quot;p50&quot;: 1.5906,
+          &quot;p95&quot;: 3.96618,
+          &quot;p99&quot;: 5.766989,
+          &quot;max&quot;: 5.8718
+        },
+        &quot;GET /api/products&quot;: {
+          &quot;n&quot;: 80,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 0.68781875,
+          &quot;p50&quot;: 0.5575000000000001,
+          &quot;p95&quot;: 1.1666899999999998,
+          &quot;p99&quot;: 1.552172999999999,
+          &quot;max&quot;: 1.6954
+        },
+        &quot;GET /api/products/:id&quot;: {
+          &quot;n&quot;: 85,
+          &quot;min&quot;: 0.349,
+          &quot;avg&quot;: 1.1808635294117646,
+          &quot;p50&quot;: 1.1251,
+          &quot;p95&quot;: 2.174959999999999,
+          &quot;p99&quot;: 3.7012519999999944,
+          &quot;max&quot;: 5.1332
+        },
+        &quot;POST /api/cart&quot;: {
+          &quot;n&quot;: 90,
+          &quot;min&quot;: 0.5548,
+          &quot;avg&quot;: 1.705041111111111,
+          &quot;p50&quot;: 1.74195,
+          &quot;p95&quot;: 2.4405049999999995,
+          &quot;p99&quot;: 2.6014679999999997,
+          &quot;max&quot;: 2.6894
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 94,
+          &quot;min&quot;: 4.1204,
+          &quot;avg&quot;: 6.360146808510638,
+          &quot;p50&quot;: 5.88345,
+          &quot;p95&quot;: 9.44563,
+          &quot;p99&quot;: 10.271967999999973,
+          &quot;max&quot;: 14.1616
+        },
+        &quot;POST /api/login&quot;: {
+          &quot;n&quot;: 77,
+          &quot;min&quot;: 1.8211,
+          &quot;avg&quot;: 3.3124870129870128,
+          &quot;p50&quot;: 3.2147,
+          &quot;p95&quot;: 4.5757200000000005,
+          &quot;p99&quot;: 5.394987999999997,
+          &quot;max&quot;: 5.7645
+        },
+        &quot;POST /api/register&quot;: {
+          &quot;n&quot;: 75,
+          &quot;min&quot;: 3.5328,
+          &quot;avg&quot;: 6.082214666666667,
+          &quot;p50&quot;: 5.3708,
+          &quot;p95&quot;: 8.90904,
+          &quot;p99&quot;: 13.387476000000035,
+          &quot;max&quot;: 18.451
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;read&quot;: {
+          &quot;n&quot;: 523,
+          &quot;min&quot;: 0,
+          &quot;avg&quot;: 1.164303824091778,
+          &quot;p50&quot;: 1.0949,
+          &quot;p95&quot;: 2.2602699999999993,
+          &quot;p99&quot;: 3.9708239999999995,
+          &quot;max&quot;: 5.8718
+        },
+        &quot;write&quot;: {
+          &quot;n&quot;: 336,
+          &quot;min&quot;: 0.5548,
+          &quot;avg&quot;: 4.352783035714286,
+          &quot;p50&quot;: 4.28625,
+          &quot;p95&quot;: 8.809425000000001,
+          &quot;p99&quot;: 10.465919999999983,
+          &quot;max&quot;: 18.451
+        }
+      }
+    },
+    &quot;drain&quot;: {
+      &quot;workflow_started&quot;: 0,
+      &quot;purchase_completed&quot;: 1,
+      &quot;http_reqs&quot;: 3,
+      &quot;purchase_completion_rate&quot;: {
+        &quot;n&quot;: 1,
+        &quot;true&quot;: 1,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;checks&quot;: {
+        &quot;n&quot;: 11,
+        &quot;true&quot;: 11,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;http_req_failed&quot;: {
+        &quot;n&quot;: 3,
+        &quot;true&quot;: 0,
+        &quot;rate&quot;: 0.0
+      },
+      &quot;business_correct_rate&quot;: {
+        &quot;n&quot;: 1,
+        &quot;true&quot;: 1,
+        &quot;rate&quot;: 1.0
+      },
+      &quot;workflow_duration_ms&quot;: {
+        &quot;n&quot;: 1,
+        &quot;min&quot;: 3699,
+        &quot;avg&quot;: 3699.0,
+        &quot;p50&quot;: 3699.0,
+        &quot;p95&quot;: 3699.0,
+        &quot;p99&quot;: 3699.0,
+        &quot;max&quot;: 3699
+      },
+      &quot;http_req_duration_ms&quot;: {
+        &quot;n&quot;: 3,
+        &quot;min&quot;: 1.2532,
+        &quot;avg&quot;: 3.6429000000000005,
+        &quot;p50&quot;: 1.5797,
+        &quot;p95&quot;: 7.44419,
+        &quot;p99&quot;: 7.965478,
+        &quot;max&quot;: 8.0958
+      },
+      &quot;workflow_active_duration_ms&quot;: {
+        &quot;n&quot;: 1,
+        &quot;min&quot;: 37,
+        &quot;avg&quot;: 37.0,
+        &quot;p50&quot;: 37.0,
+        &quot;p95&quot;: 37.0,
+        &quot;p99&quot;: 37.0,
+        &quot;max&quot;: 37
+      },
+      &quot;duration_seconds&quot;: null,
+      &quot;achieved_starts_per_second&quot;: null,
+      &quot;http_rps&quot;: null,
+      &quot;purchase_tps&quot;: null,
+      &quot;endpoint_latency_ms&quot;: {
+        &quot;GET /api/cart after&quot;: {
+          &quot;n&quot;: 1,
+          &quot;min&quot;: 1.2532,
+          &quot;avg&quot;: 1.2532,
+          &quot;p50&quot;: 1.2532,
+          &quot;p95&quot;: 1.2532,
+          &quot;p99&quot;: 1.2532,
+          &quot;max&quot;: 1.2532
+        },
+        &quot;GET /api/orders/my-orders&quot;: {
+          &quot;n&quot;: 1,
+          &quot;min&quot;: 1.5797,
+          &quot;avg&quot;: 1.5797,
+          &quot;p50&quot;: 1.5797,
+          &quot;p95&quot;: 1.5797,
+          &quot;p99&quot;: 1.5797,
+          &quot;max&quot;: 1.5797
+        },
+        &quot;POST /api/checkout&quot;: {
+          &quot;n&quot;: 1,
+          &quot;min&quot;: 8.0958,
+          &quot;avg&quot;: 8.0958,
+          &quot;p50&quot;: 8.0958,
+          &quot;p95&quot;: 8.0958,
+          &quot;p99&quot;: 8.0958,
+          &quot;max&quot;: 8.0958
+        }
+      },
+      &quot;operation_latency_ms&quot;: {
+        &quot;write&quot;: {
+          &quot;n&quot;: 1,
+          &quot;min&quot;: 8.0958,
+          &quot;avg&quot;: 8.0958,
+          &quot;p50&quot;: 8.0958,
+          &quot;p95&quot;: 8.0958,
+          &quot;p99&quot;: 8.0958,
+          &quot;max&quot;: 8.0958
+        },
+        &quot;read&quot;: {
+          &quot;n&quot;: 2,
+          &quot;min&quot;: 1.2532,
+          &quot;avg&quot;: 1.4164500000000002,
+          &quot;p50&quot;: 1.4164500000000002,
+          &quot;p95&quot;: 1.5633750000000002,
+          &quot;p99&quot;: 1.576435,
+          &quot;max&quot;: 1.5797
+        }
+      }
+    }
+  },
+  &quot;highest_measured_passing_rate&quot;: 40,
+  &quot;recovery_p95_ratio_to_baseline&quot;: {
+    &quot;read&quot;: 1.0561548812700774,
+    &quot;write&quot;: 1.0326899477300935
+  },
+  &quot;recovery_meets_slo&quot;: true,
+  &quot;dropped_iterations&quot;: 0,
+  &quot;peak_vus&quot;: 185,
+  &quot;native_failed_thresholds&quot;: {},
+  &quot;resources&quot;: {
+    &quot;backend&quot;: {
+      &quot;samples&quot;: 660,
+      &quot;peak_working_set_MiB&quot;: 115.390625,
+      &quot;peak_private_MiB&quot;: 142.484375,
+      &quot;peak_cpu_percent_of_16_processors&quot;: 4.146861857614459
+    },
+    &quot;k6&quot;: {
+      &quot;samples&quot;: 660,
+      &quot;peak_working_set_MiB&quot;: 232.94140625,
+      &quot;peak_private_MiB&quot;: 264.42578125,
+      &quot;peak_cpu_percent_of_16_processors&quot;: 14.034763344873818
+    }
+  },
+  &quot;min_available_ram_MiB&quot;: 1303.1640625,
+  &quot;step_failures&quot;: [],
+  &quot;timeline_10s&quot;: [
+    {
+      &quot;start_s&quot;: 0,
+      &quot;workflow_started&quot;: 50,
+      &quot;http_reqs&quot;: 389,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 31
+    },
+    {
+      &quot;start_s&quot;: 10,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 502,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 20,
+      &quot;http_reqs&quot;: 498,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 50,
+      &quot;workflow_started&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 30,
+      &quot;http_reqs&quot;: 498,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 49,
+      &quot;workflow_started&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 40,
+      &quot;http_reqs&quot;: 503,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 51,
+      &quot;workflow_started&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 50,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 501,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 51
+    },
+    {
+      &quot;start_s&quot;: 60,
+      &quot;http_reqs&quot;: 557,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 53,
+      &quot;workflow_started&quot;: 58
+    },
+    {
+      &quot;start_s&quot;: 70,
+      &quot;http_reqs&quot;: 718,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 76,
+      &quot;purchase_completed&quot;: 68
+    },
+    {
+      &quot;start_s&quot;: 80,
+      &quot;http_reqs&quot;: 872,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 92,
+      &quot;purchase_completed&quot;: 85
+    },
+    {
+      &quot;start_s&quot;: 90,
+      &quot;http_reqs&quot;: 997,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 100,
+      &quot;purchase_completed&quot;: 98
+    },
+    {
+      &quot;start_s&quot;: 100,
+      &quot;http_reqs&quot;: 1006,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 103,
+      &quot;workflow_started&quot;: 100
+    },
+    {
+      &quot;start_s&quot;: 110,
+      &quot;http_reqs&quot;: 997,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 99,
+      &quot;purchase_completed&quot;: 98
+    },
+    {
+      &quot;start_s&quot;: 120,
+      &quot;workflow_started&quot;: 101,
+      &quot;http_reqs&quot;: 1000,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 99
+    },
+    {
+      &quot;start_s&quot;: 130,
+      &quot;http_reqs&quot;: 999,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 102,
+      &quot;workflow_started&quot;: 100
+    },
+    {
+      &quot;start_s&quot;: 140,
+      &quot;http_reqs&quot;: 1003,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 99,
+      &quot;workflow_started&quot;: 100
+    },
+    {
+      &quot;start_s&quot;: 150,
+      &quot;http_reqs&quot;: 1001,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 101,
+      &quot;workflow_started&quot;: 99
+    },
+    {
+      &quot;start_s&quot;: 160,
+      &quot;workflow_started&quot;: 101,
+      &quot;http_reqs&quot;: 993,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 99
+    },
+    {
+      &quot;start_s&quot;: 170,
+      &quot;http_reqs&quot;: 1007,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 100,
+      &quot;purchase_completed&quot;: 102
+    },
+    {
+      &quot;start_s&quot;: 180,
+      &quot;http_reqs&quot;: 999,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 99,
+      &quot;workflow_started&quot;: 100
+    },
+    {
+      &quot;start_s&quot;: 190,
+      &quot;http_reqs&quot;: 999,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 99,
+      &quot;purchase_completed&quot;: 100
+    },
+    {
+      &quot;start_s&quot;: 200,
+      &quot;workflow_started&quot;: 101,
+      &quot;http_reqs&quot;: 1004,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 99
+    },
+    {
+      &quot;start_s&quot;: 210,
+      &quot;http_reqs&quot;: 1110,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 117,
+      &quot;purchase_completed&quot;: 108
+    },
+    {
+      &quot;start_s&quot;: 220,
+      &quot;http_reqs&quot;: 1426,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 151,
+      &quot;purchase_completed&quot;: 136
+    },
+    {
+      &quot;start_s&quot;: 230,
+      &quot;http_reqs&quot;: 1752,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 170,
+      &quot;workflow_started&quot;: 184
+    },
+    {
+      &quot;start_s&quot;: 240,
+      &quot;http_reqs&quot;: 1999,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 200,
+      &quot;purchase_completed&quot;: 198
+    },
+    {
+      &quot;start_s&quot;: 250,
+      &quot;http_reqs&quot;: 1993,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 198,
+      &quot;workflow_started&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 260,
+      &quot;http_reqs&quot;: 2015,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 202,
+      &quot;workflow_started&quot;: 199
+    },
+    {
+      &quot;start_s&quot;: 270,
+      &quot;workflow_started&quot;: 201,
+      &quot;http_reqs&quot;: 1996,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 202
+    },
+    {
+      &quot;start_s&quot;: 280,
+      &quot;http_reqs&quot;: 1997,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 200,
+      &quot;purchase_completed&quot;: 199
+    },
+    {
+      &quot;start_s&quot;: 290,
+      &quot;http_reqs&quot;: 1997,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 198,
+      &quot;workflow_started&quot;: 199
+    },
+    {
+      &quot;start_s&quot;: 300,
+      &quot;workflow_started&quot;: 201,
+      &quot;http_reqs&quot;: 2001,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 310,
+      &quot;http_reqs&quot;: 1994,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 199,
+      &quot;workflow_started&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 320,
+      &quot;http_reqs&quot;: 2004,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 201,
+      &quot;workflow_started&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 330,
+      &quot;http_reqs&quot;: 2000,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 200,
+      &quot;workflow_started&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 340,
+      &quot;http_reqs&quot;: 2003,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 200,
+      &quot;purchase_completed&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 350,
+      &quot;http_reqs&quot;: 1995,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 200,
+      &quot;workflow_started&quot;: 200
+    },
+    {
+      &quot;start_s&quot;: 360,
+      &quot;http_reqs&quot;: 2214,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 234,
+      &quot;purchase_completed&quot;: 212
+    },
+    {
+      &quot;start_s&quot;: 370,
+      &quot;workflow_started&quot;: 302,
+      &quot;http_reqs&quot;: 2866,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 275
+    },
+    {
+      &quot;start_s&quot;: 380,
+      &quot;http_reqs&quot;: 3541,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 345,
+      &quot;workflow_started&quot;: 368
+    },
+    {
+      &quot;start_s&quot;: 390,
+      &quot;http_reqs&quot;: 3977,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 400,
+      &quot;purchase_completed&quot;: 394
+    },
+    {
+      &quot;start_s&quot;: 400,
+      &quot;http_reqs&quot;: 3996,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 398,
+      &quot;workflow_started&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 410,
+      &quot;http_reqs&quot;: 3982,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 397,
+      &quot;workflow_started&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 420,
+      &quot;http_reqs&quot;: 4016,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 403,
+      &quot;workflow_started&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 430,
+      &quot;http_reqs&quot;: 3985,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 399,
+      &quot;purchase_completed&quot;: 398
+    },
+    {
+      &quot;start_s&quot;: 440,
+      &quot;http_reqs&quot;: 4009,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 401,
+      &quot;purchase_completed&quot;: 402
+    },
+    {
+      &quot;start_s&quot;: 450,
+      &quot;http_reqs&quot;: 4003,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 400,
+      &quot;purchase_completed&quot;: 398
+    },
+    {
+      &quot;start_s&quot;: 460,
+      &quot;http_reqs&quot;: 3995,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 400,
+      &quot;purchase_completed&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 470,
+      &quot;http_reqs&quot;: 4006,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 400,
+      &quot;purchase_completed&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 480,
+      &quot;http_reqs&quot;: 4004,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 402,
+      &quot;workflow_started&quot;: 400
+    },
+    {
+      &quot;start_s&quot;: 490,
+      &quot;http_reqs&quot;: 3987,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 399,
+      &quot;purchase_completed&quot;: 399
+    },
+    {
+      &quot;start_s&quot;: 500,
+      &quot;http_reqs&quot;: 4020,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 400,
+      &quot;purchase_completed&quot;: 404
+    },
+    {
+      &quot;start_s&quot;: 510,
+      &quot;workflow_started&quot;: 340,
+      &quot;http_reqs&quot;: 3602,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 372
+    },
+    {
+      &quot;start_s&quot;: 520,
+      &quot;http_reqs&quot;: 2487,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 222,
+      &quot;purchase_completed&quot;: 270
+    },
+    {
+      &quot;start_s&quot;: 530,
+      &quot;workflow_started&quot;: 106,
+      &quot;http_reqs&quot;: 1338,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 155
+    },
+    {
+      &quot;start_s&quot;: 540,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 542,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 60
+    },
+    {
+      &quot;start_s&quot;: 550,
+      &quot;http_reqs&quot;: 493,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 49,
+      &quot;purchase_completed&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 560,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 505,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 51
+    },
+    {
+      &quot;start_s&quot;: 570,
+      &quot;http_reqs&quot;: 496,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 49,
+      &quot;workflow_started&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 580,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 503,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 51
+    },
+    {
+      &quot;start_s&quot;: 590,
+      &quot;http_reqs&quot;: 504,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 50,
+      &quot;workflow_started&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 600,
+      &quot;http_reqs&quot;: 498,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 50,
+      &quot;purchase_completed&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 610,
+      &quot;http_reqs&quot;: 495,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 50,
+      &quot;workflow_started&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 620,
+      &quot;workflow_started&quot;: 51,
+      &quot;http_reqs&quot;: 502,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 630,
+      &quot;http_reqs&quot;: 504,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 51,
+      &quot;workflow_started&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 640,
+      &quot;http_reqs&quot;: 494,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 49,
+      &quot;workflow_started&quot;: 50
+    },
+    {
+      &quot;start_s&quot;: 650,
+      &quot;http_reqs&quot;: 500,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 50,
+      &quot;workflow_started&quot;: 49
+    },
+    {
+      &quot;start_s&quot;: 660,
+      &quot;workflow_started&quot;: 42,
+      &quot;http_reqs&quot;: 446,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 47
+    },
+    {
+      &quot;start_s&quot;: 670,
+      &quot;http_reqs&quot;: 289,
+      &quot;http_req_failed&quot;: 0,
+      &quot;workflow_started&quot;: 24,
+      &quot;purchase_completed&quot;: 32
+    },
+    {
+      &quot;start_s&quot;: 680,
+      &quot;workflow_started&quot;: 8,
+      &quot;http_reqs&quot;: 113,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 14
+    },
+    {
+      &quot;start_s&quot;: 690,
+      &quot;http_reqs&quot;: 3,
+      &quot;http_req_failed&quot;: 0,
+      &quot;purchase_completed&quot;: 1
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;HTTP phases use request start; workflow results use completion. Boundary populations differ.&quot;,
+    &quot;All-response percentiles from original samples; raw counters/rates and plateau operation p95 cross-checked against native summary.&quot;,
+    &quot;CPU normalized over 16 logical processors. Same host generator/SUT and live raw HTTP guard add overhead.&quot;,
+    &quot;Monitoring approximately 1s; free RAM approximately 5s. Unobserved peaks possible.&quot;,
+    &quot;Highest passing level is an observed bound, not maximum capacity. Correctness remains a separate gate.&quot;
+  ],
+  &quot;execution_complete&quot;: true,
+  &quot;full_target_schedule_delivered&quot;: true,
+  &quot;drops_by_approximate_stage&quot;: {},
+  &quot;drop_stage_timing_note&quot;: &quot;Dropped points assigned by time relative to first workflow start; boundaries approximate within initial scheduling/startup offset. HTTP/workflow phase tags remain authoritative for their metrics.&quot;
+}</pre><a href="../raw.ndjson.gz">Full raw gzip</a> | <a href="../summary.json">Native summary</a> | <a href="../monitoring.csv">Monitoring</a>

@@ -18,3 +18,10 @@ performance/tools/*optimization.py text eol=lf
 performance/tools/validate_bundle.py text eol=lf
 performance/tools/hold_test_awake.py text eol=lf
 performance/tests/catalog-cache.test.cjs text eol=lf
+# Submission artifacts retain stable bytes across Windows checkouts.
+*.pdf binary
+git-log.txt -text
+README.md text eol=lf
+report.md text eol=lf
+docs/submission-review-checklist.md text eol=lf
+docs/demo-environment.md text eol=lf

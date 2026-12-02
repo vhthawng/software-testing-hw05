@@ -2,6 +2,8 @@
 
 Sinh viên: **Võ Hữu Thắng — 23120355**. Ngày thực hiện: **30/11/2026**, Asia/Bangkok.
 
+**Cập nhật 02/12/2026:** sinh viên đã cung cấp [video Agent Skill](https://youtu.be/siVMF85FNkk) và [video performance testing](https://youtu.be/Zlo52LXuqNM). Trạng thái “chưa quay” dưới đây mô tả thời điểm chuẩn bị 30/11; không phải trạng thái mới nhất. Kịch bản 120s là phương án chuẩn bị, không tự coi đó là nội dung video thực. Xem [báo cáo tổng hợp](../report.md) và [checklist](submission-review-checklist.md) để kiểm tra nội dung video, review và hồ sơ cuối. Proposal vẫn là thiết kế, chưa triển khai CI.
+
 ## Kết quả bàn giao
 
 1. [Continuous Performance Testing proposal](phase10-continuous-performance-proposal.md): trigger đúng repository SUT, flowchart, lựa chọn test theo diff, môi trường/dữ liệu, thông số từng lượt, SLO và p95 regression gate, reference/promotion, retention, chi phí và false alarms. Có đoạn kết luận để đưa vào báo cáo chính. Chưa triển khai CI hoặc schedule thật; yêu cầu hiện tại là proposal.

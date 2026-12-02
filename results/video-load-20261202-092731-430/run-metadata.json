@@ -1,0 +1,29 @@
+﻿{
+    "run_id":  "video-load-20261202-092731-430",
+    "type":  "optimized-eshop-load",
+    "hostname":  "DESKTOP-3TLJCRH",
+    "started_at_utc":  "2026-12-02T02:27:34.3901883Z",
+    "backend_pid":  21380,
+    "sut_revision":  "98405519ba0f85285dadc75cc91c256a8599cbc9",
+    "script_revision":  "7cb27b9a211757ed71a9827edee87e5b93b54215",
+    "script":  "D:\\university\\software-testing\\HW05\\tmp\\performance-video-demo\\performance\\scripts\\23120355_Load_20261202.js",
+    "planned_seconds":  660,
+    "graceful_stop_seconds":  30,
+    "preallocated_vus":  64,
+    "max_vus":  128,
+    "target_workflows":  3030,
+    "soak_rate":  20,
+    "base_url":  "http://127.0.0.1:3002",
+    "safety_stop":  null,
+    "input_sha256":  {
+                         "performance/data/load.csv":  "03517BCB98A01C113841C4005CB03CEAB8A489E08927D6F4FA4612368248BAB3",
+                         "performance/workflows/csv.js":  "257993BA84529FE26B8274A3B067ED1B4855C6C58DAF268B7A86E5E60598BEA2",
+                         "performance/config/profiles.js":  "86B90F1A8A8B6B48CB2E3F8A17A82635DBE269E94E5339D27E6651C1E8DF5CAC",
+                         "performance/scripts/load.js":  "52D337C45459853F99551C1D59C6D6DFCF21A20ED96F9A5AA220E49B3A84C956",
+                         "performance/workflows/new-customer.js":  "E5F65F4021EB47B499631ACDE8D4E5BCD336150A5E9E442ED333AD091FE31AAB",
+                         "performance/scripts/23120355_Load_20261202.js":  "F7F241CC6DB0542A61D7F9EAE9AF158A6574C360296206884384F7DE0586AF7B",
+                         "performance/workflows/new-customer-core.js":  "7D2D2453444F5827033076398879EEEFFC93D16B94F07EA4296EB1411215B555"
+                     },
+    "finished_at_utc":  "2026-12-02T02:38:37.0994850Z",
+    "exit_code":  null
+}
